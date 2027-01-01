@@ -8,6 +8,10 @@
 
 An academic course planning platform for browsing and scheduling general elective courses, built with React and TanStack Router.
 
+## Add a Course
+
+Students maintain the course list. To add or correct a course, follow [Add a course](docs/add-a-course.md).
+
 ## Getting Started
 
 ### Prerequisites

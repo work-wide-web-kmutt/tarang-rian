@@ -4,6 +4,7 @@ import {
   academicTermKey,
   availableAcademicTerms,
   compareAcademicTerms,
+  currentAcademicTerm,
   latestAcademicTerm,
   prefilledAcademicTerms,
   uniqueAcademicTerms,
@@ -73,5 +74,19 @@ describe("academic terms", () => {
       { semester: "2", year: "2026" },
       { semester: "S", year: "2026" },
     ]);
+  });
+
+  it.each([
+    ["2026-07-31T23:59:59+07:00", "2025", "S"],
+    ["2026-08-01T00:00:00+07:00", "2026", "1"],
+    ["2026-12-31T23:59:59+07:00", "2026", "1"],
+    ["2027-01-01T00:00:00+07:00", "2026", "2"],
+    ["2027-05-31T23:59:59+07:00", "2026", "2"],
+    ["2027-06-01T00:00:00+07:00", "2026", "S"],
+  ])("maps %s in Bangkok to %s/%s", (now, year, semester) => {
+    expect(currentAcademicTerm(new Date(now))).toStrictEqual({
+      semester,
+      year,
+    });
   });
 });
