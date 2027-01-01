@@ -142,7 +142,7 @@
       "label": "Filter by tag",
       "chip_label_one": "{{tag}}, {{count}} course",
       "chip_label_other": "{{tag}}, {{count}} courses",
-      "browse": "All {{count}}",
+      "browse": "All {{count}} tags",
       "search": "Search tags...",
       "no_match": "No tags found",
       "match": "Show courses with",

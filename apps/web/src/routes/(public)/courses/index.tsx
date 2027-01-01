@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { exampleCourse } from "content-collections";
+import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 import { SelectButton } from "@/components/class/select-button";
@@ -23,6 +24,13 @@ function AllCoursesPage() {
     useCourseFilters();
 
   const { t } = useTranslation();
+  const tagsRef = useRef<HTMLDivElement>(null);
+
+  // The clear button disappears with the selection, so keep focus on the tags.
+  function handleClearTags(): void {
+    tagFilter.clear();
+    tagsRef.current?.querySelector("button")?.focus({ preventScroll: true });
+  }
 
   return (
     <div className="container mx-auto px-2 pb-20 md:px-12">
@@ -41,7 +49,11 @@ function AllCoursesPage() {
           <CourseFilters filters={filters} setters={setters} />
         </div>
         <div className="mt-2">
-          <TagSelector filter={tagFilter} showCounts={totalCourses > 0} />
+          <TagSelector
+            ref={tagsRef}
+            filter={tagFilter}
+            showCounts={totalCourses > 0}
+          />
         </div>
         <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 px-4">
           <p
@@ -54,7 +66,7 @@ function AllCoursesPage() {
           <div className="ml-auto md:order-last">
             <AddCourseLink />
           </div>
-          <TagSelectionBar filter={tagFilter} />
+          <TagSelectionBar filter={tagFilter} onClear={handleClearTags} />
         </div>
       </div>
 
@@ -92,12 +104,7 @@ function AllCoursesPage() {
         <NotFound
           action={
             tagFilter.selected.length > 0 ? (
-              <Button
-                onClick={() => {
-                  tagFilter.clear();
-                }}
-                variant="outline"
-              >
+              <Button onClick={handleClearTags} variant="outline">
                 {t("tags.clear", { count: tagFilter.selected.length })}
               </Button>
             ) : (

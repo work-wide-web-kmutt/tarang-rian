@@ -10,6 +10,7 @@ interface TagChipProps {
   size?: "sm" | "default";
   children?: React.ReactNode;
   label?: string;
+  muted?: boolean;
 }
 
 /** A square tag that fills from the left when chosen. */
@@ -20,13 +21,15 @@ export function TagChip({
   size = "default",
   children,
   label,
+  muted = false,
 }: TagChipProps) {
   return (
     <Toggle
       aria-label={label}
       className={cn(
         "group/chip relative isolate inline-flex shrink-0 cursor-pointer touch-manipulation items-center overflow-hidden border border-border bg-background text-xs font-medium whitespace-nowrap transition-[color,border-color,scale] duration-150 outline-none select-none hover:bg-muted focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95 data-pressed:border-primary data-pressed:text-primary-foreground motion-reduce:transition-none motion-reduce:active:scale-100 dark:bg-input/30",
-        size === "sm" ? "h-6 gap-1 px-1.5" : "h-8 gap-1.5 px-2.5"
+        size === "sm" ? "h-6 gap-1 px-1.5" : "h-8 gap-1.5 px-2.5",
+        muted && "text-muted-foreground"
       )}
       onPressedChange={onToggle}
       pressed={pressed}

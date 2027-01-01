@@ -141,7 +141,7 @@
     "tags": {
       "label": "กรองตามแท็ก",
       "chip_label_other": "{{tag}} {{count}} รายวิชา",
-      "browse": "ทั้งหมด {{count}}",
+      "browse": "ทั้ง {{count}} แท็ก",
       "search": "ค้นหาแท็ก...",
       "no_match": "ไม่พบแท็กนี้",
       "match": "แสดงรายวิชาที่มี",

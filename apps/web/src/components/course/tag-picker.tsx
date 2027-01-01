@@ -13,9 +13,10 @@ interface TagPickerProps {
 /** Every tag in a searchable list, for when there are too many for chips. */
 export function TagPicker({ filter, showCounts }: TagPickerProps) {
   const { t } = useTranslation();
+  const label = t("tags.browse", { count: filter.options.length });
 
   return (
-    <Select.FilterProvider>
+    <Select.FilterProvider autoHighlight>
       <Select.Root
         modal={false}
         multiple
@@ -24,9 +25,15 @@ export function TagPicker({ filter, showCounts }: TagPickerProps) {
         }}
         value={filter.selected}
       >
-        <Select.Trigger render={<Button variant="outline" />}>
+        <Select.Trigger
+          aria-label={label}
+          render={<Button variant="outline" />}
+        >
           <TagsIcon />
-          {t("tags.browse", { count: filter.options.length })}
+          <span className="hidden md:inline">{label}</span>
+          <span className="tabular-nums md:hidden">
+            {filter.options.length}
+          </span>
         </Select.Trigger>
         <Select.Portal>
           <Select.Positioner
@@ -56,12 +63,12 @@ export function TagPicker({ filter, showCounts }: TagPickerProps) {
               <Select.List className="min-h-0 overflow-y-auto overscroll-contain">
                 {filter.options.map(({ count, tag }) => (
                   <Select.Item
-                    className="flex min-h-9 cursor-pointer items-center gap-2 px-2.5 text-xs outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-selected:font-semibold"
+                    className="flex min-h-9 cursor-pointer items-center gap-2 px-2.5 text-xs outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-[selected]:font-semibold"
                     key={tag}
                     label={tag}
                     value={tag}
                   >
-                    <span className="flex size-4 shrink-0 items-center justify-center border border-input in-data-selected:border-primary in-data-selected:bg-primary in-data-selected:text-primary-foreground">
+                    <span className="flex size-4 shrink-0 items-center justify-center border border-input in-data-[selected]:border-primary in-data-[selected]:bg-primary in-data-[selected]:text-primary-foreground">
                       <Select.ItemIndicator>
                         <CheckIcon className="size-3" />
                       </Select.ItemIndicator>

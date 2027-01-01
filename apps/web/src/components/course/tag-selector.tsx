@@ -15,9 +15,10 @@ interface TagSelectorProps {
   filter: TagFilter;
   /** False when the term has no courses to count. */
   showCounts: boolean;
+  ref?: React.Ref<HTMLDivElement>;
 }
 
-export function TagSelector({ filter, showCounts }: TagSelectorProps) {
+export function TagSelector({ filter, showCounts, ref }: TagSelectorProps) {
   const { t } = useTranslation();
   const { options, selected, toggle } = filter;
 
@@ -32,6 +33,7 @@ export function TagSelector({ filter, showCounts }: TagSelectorProps) {
       <div
         aria-label={t("tags.label")}
         className="flex min-w-0 flex-1 [scrollbar-width:none] gap-2 overflow-x-auto overscroll-x-contain px-4 py-1 md:flex-wrap"
+        ref={ref}
         role="group"
       >
         {chips.map(({ count, tag }) => (
@@ -43,12 +45,13 @@ export function TagSelector({ filter, showCounts }: TagSelectorProps) {
             onToggle={() => {
               toggle(tag);
             }}
+            muted={showCounts && count === 0}
             pressed={selected.includes(tag)}
             tag={tag}
           >
             {showCounts && (
               <NumberFlow
-                className="text-muted-foreground tabular-nums group-data-pressed/chip:text-primary-foreground"
+                className="min-w-[2ch] text-right text-muted-foreground tabular-nums group-data-pressed/chip:text-primary-foreground"
                 value={count}
               />
             )}
@@ -65,9 +68,15 @@ export function TagSelector({ filter, showCounts }: TagSelectorProps) {
 }
 
 /** How the chosen tags combine, and one tap to drop them all. */
-export function TagSelectionBar({ filter }: { filter: TagFilter }) {
+export function TagSelectionBar({
+  filter,
+  onClear,
+}: {
+  filter: TagFilter;
+  onClear: () => void;
+}) {
   const { t } = useTranslation();
-  const { clear, match, selected, setMatch } = filter;
+  const { match, selected, setMatch } = filter;
 
   if (selected.length === 0) {
     return null;
@@ -100,7 +109,7 @@ export function TagSelectionBar({ filter }: { filter: TagFilter }) {
           ))}
         </RadioGroup>
       )}
-      <Button onClick={clear} size="sm" variant="ghost">
+      <Button onClick={onClear} size="sm" variant="ghost">
         <XIcon />
         {t("tags.clear", { count: selected.length })}
       </Button>
