@@ -33,14 +33,12 @@ yarn-error.log*
 lerna-debug.log*
 .pnpm-debug.log*
 
-# Turbo
-.turbo
-
 # Better-T-Stack
 .alchemy
 
 # Testing
 coverage
+.vitest
 .nyc_output
 
 # Misc
