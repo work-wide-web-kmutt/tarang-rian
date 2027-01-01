@@ -87,7 +87,11 @@ export function CourseVaulSheet() {
       </div>
       <Sheet onOpenChange={handleSheetOpenChange} open={open}>
         <SheetContent
-          className="flex h-full w-[80vw] flex-col rounded-l-lg border-l p-6 text-foreground sm:w-[60vw] lg:w-[40vw] xl:w-[20vw]"
+          className={cn(
+            "flex h-full w-[80vw] flex-col rounded-l-lg border-l p-6 text-foreground sm:w-[60vw] lg:w-[40vw] xl:w-[20vw]",
+            // Nested dialogs render no backdrop of their own, so the sheet covers itself.
+            "after:pointer-events-none after:absolute after:inset-0 after:z-10 after:rounded-[inherit] after:bg-black/10 after:opacity-0 after:transition-opacity after:duration-100 data-nested-dialog-open:after:opacity-100 supports-backdrop-filter:after:backdrop-blur-xs"
+          )}
           showCloseButton={false}
           side="right"
         >
