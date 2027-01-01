@@ -60,7 +60,7 @@ export function SelectDropdown({ course }: SelectDropdownProps) {
           </Button>
         )}
       />
-      <DropdownMenuContent>
+      <DropdownMenuContent className="w-auto max-w-(--available-width) min-w-(--anchor-width)">
         {course.class.map((cls) => {
           const selectedSession = isClassSelected(cls);
           const isSelected = selectedSession !== undefined;

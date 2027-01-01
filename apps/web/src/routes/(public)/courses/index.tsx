@@ -142,7 +142,7 @@ function AllCoursesPage() {
                 </div>
               </header>
 
-              <div className="mt-4 flex justify-end gap-2">
+              <div className="mt-4 flex flex-wrap justify-end gap-2">
                 {course.class.length === 1 && course.class[0] ? (
                   <SelectButton cls={course.class[0]} course={course} />
                 ) : (

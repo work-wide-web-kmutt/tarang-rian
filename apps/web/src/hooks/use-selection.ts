@@ -32,7 +32,7 @@ export function useSelection(
 
   const isSelected = selectedSession !== undefined;
 
-  const label = `${t(`days_short.${cls.day.toLowerCase()}`)} ${cls.start} - ${cls.end}`;
+  const label = formatLabel(cls, t);
 
   const toggle = useCallback(() => {
     if (isSelected && selectedSession !== undefined) {
@@ -50,9 +50,10 @@ export function useSelection(
   };
 }
 
+/** Groups can meet at the same time, so the label names the group too. */
 export function formatLabel(
   cls: GenElectiveOption["class"][number],
   t: (key: string) => string
 ): string {
-  return `${t(`days_short.${cls.day.toLowerCase()}`)} ${cls.start} - ${cls.end}`;
+  return `${t("course.group")} ${cls.group}, ${t(`days_short.${cls.day.toLowerCase()}`)} ${cls.start} - ${cls.end}`;
 }
