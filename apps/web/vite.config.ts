@@ -1,32 +1,28 @@
-/// <reference types="vitest/config" />
-
 import { fileURLToPath } from "node:url";
 
 import contentCollections from "@content-collections/vite";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
-
-const isVitest = Boolean(process.env.VITEST);
+import { defineConfig, lazyPlugins } from "vite-plus";
 
 export default defineConfig({
-  plugins: [
+  plugins: lazyPlugins(() => [
     tailwindcss(),
     tanstackRouter({}),
     react(),
-    ...(isVitest ? [] : [contentCollections()]),
-  ],
+    contentCollections(),
+  ]),
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("src", import.meta.url)),
-      ...(isVitest
-        ? {
-            "content-collections": fileURLToPath(
-              new URL(".content-collections/generated", import.meta.url)
-            ),
-          }
-        : {}),
+    },
+  },
+  run: {
+    tasks: {
+      build: "vp build",
+      generate: "node scripts/generate-content-collections.ts",
+      test: "vp test run",
     },
   },
   server: {

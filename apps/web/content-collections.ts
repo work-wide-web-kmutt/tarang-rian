@@ -29,5 +29,5 @@ const courses = defineCollection({
 });
 
 export default defineConfig({
-  collections: [courses],
+  content: [courses],
 });
