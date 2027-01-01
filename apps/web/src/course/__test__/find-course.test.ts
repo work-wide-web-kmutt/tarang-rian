@@ -52,6 +52,15 @@ describe(findSessionCourse, () => {
     ).toBeUndefined();
   });
 
+  it("finds the course that completes a cut-off name", () => {
+    expect(findSessionCourse(courses, saved("CPE494", "ERP …"))).toBe(
+      erpSystems
+    );
+    expect(
+      findSessionCourse(courses, saved("CPE494", "Robotics and …"))
+    ).toBeUndefined();
+  });
+
   it("finds a renamed course by a code used once in the term", () => {
     expect(findSessionCourse(courses, saved("CPE381", "Old name"))).toBe(
       graphics
@@ -73,6 +82,17 @@ describe(findSelectedClass, () => {
     ).toBe("ERP Systems");
     expect(
       findSelectedClass(courses, selected, aiEngineering, instructorClass)
+    ).toBeUndefined();
+  });
+
+  it("still selects a class saved under a cut-off name", () => {
+    const cutOff = [saved("CPE494", "ERP …")];
+
+    expect(
+      findSelectedClass(courses, cutOff, erpSystems, instructorClass)?.id
+    ).toBe("ERP …");
+    expect(
+      findSelectedClass(courses, cutOff, aiEngineering, instructorClass)
     ).toBeUndefined();
   });
 
