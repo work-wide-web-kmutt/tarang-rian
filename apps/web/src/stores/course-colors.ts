@@ -22,7 +22,7 @@ const courseColorAssignmentsSchema = z.record(
   )
 );
 
-// Term key -> course code -> index in COURSE_COLORS.
+// Term key -> course key -> index in COURSE_COLORS.
 export type CourseColorAssignments = z.infer<
   typeof courseColorAssignmentsSchema
 >;
@@ -39,6 +39,12 @@ export function parseCourseColorAssignments(
   return parsed.success ? parsed.data : {};
 }
 
+// Courses in a term can share a code, so the name is part of the key.
+function courseKey(session: SelectedClassSession): string {
+  return `${session.courseCode}|${session.courseName}`;
+}
+
+// Colors saved before names were part of the key are under the code alone.
 // Course codes are free text, so only own keys count: "constructor" is a valid code.
 function findColorIndex(
   assignments: CourseColorAssignments,
@@ -46,9 +52,15 @@ function findColorIndex(
 ): number | undefined {
   const colors = assignments[academicTermKey(termFromSession(session))];
 
-  return colors !== undefined && Object.hasOwn(colors, session.courseCode)
-    ? colors[session.courseCode]
-    : undefined;
+  if (colors === undefined) {
+    return undefined;
+  }
+
+  const savedKey = [courseKey(session), session.courseCode].find((key) =>
+    Object.hasOwn(colors, key)
+  );
+
+  return savedKey === undefined ? undefined : colors[savedKey];
 }
 
 function leastUsedColor(used: Iterable<number>): number {
@@ -77,15 +89,15 @@ export function assignCourseColors(
     colorsByTerm.set(term, colors);
 
     if (color !== undefined) {
-      colors.set(session.courseCode, color);
+      colors.set(courseKey(session), color);
     }
   }
 
   for (const session of sessions) {
     const colors = colorsByTerm.get(academicTermKey(termFromSession(session)));
 
-    if (colors !== undefined && !colors.has(session.courseCode)) {
-      colors.set(session.courseCode, leastUsedColor(colors.values()));
+    if (colors !== undefined && !colors.has(courseKey(session))) {
+      colors.set(courseKey(session), leastUsedColor(colors.values()));
     }
   }
 

@@ -15,6 +15,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { findSessionCourse } from "@/course/find-course";
 import type { SelectedClassSession } from "@/stores/selected";
 import { useSelectedGenElectivesActions } from "@/stores/selected";
 
@@ -31,12 +32,7 @@ export function SelectedCourseCard({ session }: SelectedCourseCardProps) {
 
   const isCustom = session.type === "custom";
 
-  const course = allCourses.find(
-    (candidate) =>
-      candidate.code === session.courseCode &&
-      candidate.year === session.year &&
-      candidate.semester === session.semester
-  );
+  const course = findSessionCourse(allCourses, session);
 
   const courseSlug = course?.slug;
 

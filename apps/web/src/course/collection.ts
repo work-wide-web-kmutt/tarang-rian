@@ -12,6 +12,11 @@ function courseError(filePath: string, message: string): TransformError {
   return new TransformError("Transform", `${filePath}\n- ${message}`);
 }
 
+/** Courses can share a code, so the code and name together identify one. */
+function courseIdentity(course: { code: string; name: string }): string {
+  return `${course.code}|${course.name}`.toLowerCase().replaceAll(/\s+/gu, " ");
+}
+
 /** Courses in `<directory>/<year>/<semester>/*.md`. */
 export function defineCourses(directory: string) {
   return defineCollection({
@@ -32,7 +37,7 @@ export function defineCourses(directory: string) {
         );
       }
 
-      const code = course.code.toLowerCase();
+      const identity = courseIdentity(course);
       // oxlint-disable-next-line typescript/no-deprecated -- the library marks the whole property, but this is its documented use in a collection
       const courses = await context.collection.documents();
 
@@ -40,13 +45,13 @@ export function defineCourses(directory: string) {
         (other) =>
           other._meta.directory === folder &&
           other._meta.filePath < filePath &&
-          other.code.toLowerCase() === code
+          courseIdentity(other) === identity
       );
 
       if (original) {
         throw courseError(
           fullPath,
-          `${course.code} is already in this term, in ${directory}/${original._meta.filePath}. Keep one file per course and list every group under class.`
+          `${course.code} "${course.name}" is already in this term, in ${directory}/${original._meta.filePath}. Keep one file per course and list every group under class. A different course with the same code needs its own name.`
         );
       }
 
