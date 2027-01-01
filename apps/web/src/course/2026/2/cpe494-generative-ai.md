@@ -14,7 +14,7 @@ class:
     day: "Wednesday"
     start: "18:00"
     end: "21:00"
-    instructor: ["Asst. Prof. Dr. Santitham Prom-"]
+    instructor: ["Asst. Prof. Dr. Santitham Prom-on"]
 ---
 
 # CPE494 Special Topic IV: Generative Artificial Intelligence
