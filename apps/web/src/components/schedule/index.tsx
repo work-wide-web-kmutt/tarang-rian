@@ -26,6 +26,7 @@ import {
   getClassesForCell,
   getClassKey,
   getMousePositionInDayRow,
+  getSessionColorClasses,
   getTimeFrom30MinuteSlot,
   getTimeSlotPosition,
   isFirstCol,
@@ -41,7 +42,9 @@ import { DAYS, getScheduleTimeSlots } from "@/constants/times";
 import type { AcademicTerm } from "@/course/academic-term";
 import type { GenElectiveOption } from "@/course/schema";
 import { cn } from "@/lib/utils";
+import { useCourseColorAssignments } from "@/stores/course-colors";
 import {
+  useScheduleColorMode,
   useScheduleSize,
   useScheduleTimeRange,
 } from "@/stores/schedule-settings";
@@ -129,6 +132,8 @@ function DroppableCell({
 export function Schedule({ sessions, term, styles }: ScheduleProps) {
   const size = useScheduleSize();
   const timeRange = useScheduleTimeRange();
+  const colorMode = useScheduleColorMode();
+  const courseColors = useCourseColorAssignments();
   const timeSlots = getScheduleTimeSlots(timeRange);
 
   const { cellSize, dayColumnWidth, rowHeight, textClass, subTextClass } =
@@ -747,6 +752,19 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
     setDragState(null);
   }
 
+  const resizeColors =
+    resizePreview &&
+    getSessionColorClasses(
+      resizePreview.session,
+      courseColors,
+      colorMode,
+      false
+    );
+
+  const dragColors =
+    activeSession &&
+    getSessionColorClasses(activeSession, courseColors, colorMode, false);
+
   return (
     <DndContext
       onDragCancel={handleDragCancel}
@@ -869,7 +887,11 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
                         resizePreview.session.day === day &&
                         timeColIndex === resizePreview.startCol && (
                           <div
-                            className={`absolute inset-y-0 z-30 m-0.5 cursor-ew-resize rounded border border-primary bg-primary p-1.5 select-none ${textClass}`}
+                            className={cn(
+                              "absolute inset-y-0 z-30 m-0.5 cursor-ew-resize rounded border p-1.5 select-none",
+                              textClass,
+                              resizeColors?.block
+                            )}
                             style={{
                               left: `${resizePreview.startOffset * 100}%`,
                               width: `calc(${resizePreview.span * 100}% - 0.25rem)`,
@@ -881,17 +903,20 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
                             {resizeState?.edge === "right" && (
                               <div className="absolute inset-y-1 -right-2 w-1 rounded-full bg-primary" />
                             )}
-                            <div className="min-w-0">
-                              <div className="truncate text-primary-foreground">
+                            <div className={cn("min-w-0", resizeColors?.text)}>
+                              <div className="truncate">
                                 {resizePreview.session.courseCode}
                               </div>
                               <div className="truncate">
-                                <span className="font-bold text-primary-foreground">
+                                <span className="font-bold">
                                   {resizePreview.session.courseName}
                                 </span>
                               </div>
                               <div
-                                className={`truncate ${subTextClass} text-primary-foreground/80`}
+                                className={cn(
+                                  "truncate opacity-80",
+                                  subTextClass
+                                )}
                               >
                                 {resizePreview.start} - {resizePreview.end}
                               </div>
@@ -991,12 +1016,15 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
       <DragOverlay dropAnimation={null}>
         {activeSession ? (
           <div
-            className={`m-0.5 rounded border border-primary bg-primary/80 p-1.5 ${textClass}`}
+            className={cn(
+              "m-0.5 rounded border p-1.5 opacity-80",
+              textClass,
+              dragColors?.block,
+              dragColors?.text
+            )}
           >
-            <div className="font-medium text-primary-foreground">
-              {activeSession.courseCode}
-            </div>
-            <div className={`${subTextClass} text-primary-foreground/80`}>
+            <div className="font-medium">{activeSession.courseCode}</div>
+            <div className={subTextClass}>
               {activeSession.start}–{activeSession.end}
             </div>
           </div>

@@ -4,6 +4,7 @@ import { v7 } from "uuid";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
+import type { ScheduleTimeRange } from "@/constants/times";
 import {
   academicTermKey,
   DEFAULT_ACADEMIC_TERM,
@@ -13,6 +14,7 @@ import {
 } from "@/course/academic-term";
 import type { AcademicTerm } from "@/course/academic-term";
 import type { GenElectiveOption } from "@/course/schema";
+import { formatTime, parseTime } from "@/lib/parser/time";
 import { useActiveAcademicTerm } from "@/stores/academic-context";
 
 export interface SelectedClassSession {
@@ -48,6 +50,11 @@ interface SelectedGenElectivesState {
       end: string
     ) => SelectedClassSession | null;
     remove: (id: string) => void;
+    duplicate: (
+      id: string,
+      day: SelectedClassSession["day"],
+      visibleRange: ScheduleTimeRange
+    ) => void;
     update: (
       id: string,
       newDay: GenElectiveOption["class"][number]["day"],
@@ -149,6 +156,64 @@ export function selectedSessionKey(session: SelectedClassSession): string {
     session.start,
     session.end,
   ].join("|");
+}
+
+const MINUTES_PER_DAY = 24 * 60;
+const FULL_DAY_RANGE: ScheduleTimeRange = { endHour: 24, startHour: 0 };
+
+function getAdjacentStart(
+  start: number,
+  end: number,
+  earliest: number,
+  latest: number
+): number | null {
+  const duration = end - start;
+
+  if (end + duration <= latest) {
+    return end;
+  }
+
+  return start - duration >= earliest ? start - duration : null;
+}
+
+// Same-day copies go right after the original, or before it when after does not
+// fit. Slots inside the visible range win, so the copy does not land off the grid.
+// The copy is custom so it can be dragged and resized into place.
+export function createDuplicateSession(
+  session: SelectedClassSession,
+  day: SelectedClassSession["day"],
+  visibleRange: ScheduleTimeRange = FULL_DAY_RANGE
+): SelectedClassSession | null {
+  let start = parseTime(session.start);
+  let end = parseTime(session.end);
+
+  if (day === session.day) {
+    const duration = end - start;
+
+    const copyStart =
+      getAdjacentStart(
+        start,
+        end,
+        visibleRange.startHour * 60,
+        visibleRange.endHour * 60
+      ) ?? getAdjacentStart(start, end, 0, MINUTES_PER_DAY);
+
+    if (copyStart === null) {
+      return null;
+    }
+
+    start = copyStart;
+    end = copyStart + duration;
+  }
+
+  return {
+    ...session,
+    day,
+    end: formatTime(end),
+    id: v7(),
+    start: formatTime(start),
+    type: "custom",
+  };
 }
 
 export function normalizeSelectedSession(
@@ -408,6 +473,30 @@ const useSelectedGenElectivesStore = create<SelectedGenElectivesState>()(
             ),
           }));
         },
+        duplicate: (id, day, visibleRange) => {
+          set((state) => {
+            const original = state.selected.find(
+              (session) => session.id === id
+            );
+
+            const copy =
+              original === undefined
+                ? null
+                : createDuplicateSession(original, day, visibleRange);
+
+            if (
+              copy === null ||
+              state.selected.some(
+                (current) =>
+                  selectedSessionKey(current) === selectedSessionKey(copy)
+              )
+            ) {
+              return state;
+            }
+
+            return { selected: [...state.selected, copy] };
+          });
+        },
         importSchedule: (term, sessions, mode) => {
           set((state) => ({
             selected: importSessionsForTerm(
@@ -458,6 +547,20 @@ const useSelectedGenElectivesStore = create<SelectedGenElectivesState>()(
 
 export function useSelectedGenElectives(): SelectedClassSession[] {
   return useSelectedGenElectivesStore((state) => state.selected);
+}
+
+export function getSelectedSessions(): SelectedClassSession[] {
+  return useSelectedGenElectivesStore.getState().selected;
+}
+
+export function subscribeToSelectedSessions(
+  listener: (sessions: SelectedClassSession[]) => void
+): () => void {
+  return useSelectedGenElectivesStore.subscribe((state, previous) => {
+    if (state.selected !== previous.selected) {
+      listener(state.selected);
+    }
+  });
 }
 
 export function useActiveSelectedSessions(): SelectedClassSession[] {
