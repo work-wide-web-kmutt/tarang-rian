@@ -91,6 +91,13 @@ export function SessionBlock({
   const durationHours =
     (parseTime(session.end) - parseTime(session.start)) / 60;
 
+  const courseLabel = `${session.courseCode} - ${session.courseName}`;
+
+  const sessionLabel =
+    session.group === ""
+      ? courseLabel
+      : `${courseLabel} (${t("course.group")} ${session.group})`;
+
   function handleDelete(e: React.MouseEvent): void {
     e.stopPropagation();
     e.preventDefault();
@@ -143,9 +150,7 @@ export function SessionBlock({
       </ContextMenuTrigger>
       <ContextMenuContent>
         <ContextMenuGroup>
-          <ContextMenuLabel>
-            {session.courseCode} - {session.courseName}
-          </ContextMenuLabel>
+          <ContextMenuLabel>{sessionLabel}</ContextMenuLabel>
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuSub>
@@ -184,8 +189,7 @@ export function SessionBlock({
               {t("schedule.remove_from_schedule")}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              {t("schedule.remove_from_schedule_description1")}{" "}
-              {session.courseCode} - {session.courseName}{" "}
+              {t("schedule.remove_from_schedule_description1")} {sessionLabel}{" "}
               {t("schedule.remove_from_schedule_description2")}
             </AlertDialogDescription>
           </AlertDialogHeader>

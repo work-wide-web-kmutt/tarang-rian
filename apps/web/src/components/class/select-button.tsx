@@ -32,11 +32,12 @@ export function SelectButton({
       return selectLabel;
     }
 
-    return showSelectPrefix ? `${t("courses.select_class")} ${label}` : label;
+    return showSelectPrefix ? `${t("courses.select_class")}: ${label}` : label;
   }
 
   return (
     <Button
+      className="h-auto min-h-9 max-w-full shrink whitespace-normal"
       onClick={toggle}
       size="lg"
       variant={isSelected ? "secondary" : "outline"}

@@ -149,6 +149,7 @@ export function selectedSessionKey(session: SelectedClassSession): string {
     academicTermKey({ semester: session.semester, year: session.year }),
     session.type,
     session.courseCode,
+    session.courseName,
     session.group,
     session.day,
     session.start,

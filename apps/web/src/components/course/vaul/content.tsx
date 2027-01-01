@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { findSessionCourse } from "@/course/find-course";
 
 export function CourseVaulContent() {
   const { session, overlappingSessions, setIsEditing, handleRemove } =
@@ -38,12 +39,7 @@ export function CourseVaulContent() {
     return null;
   }
 
-  const course = allCourses.find(
-    (candidate) =>
-      candidate.code === session.courseCode &&
-      candidate.year === session.year &&
-      candidate.semester === session.semester
-  );
+  const course = findSessionCourse(allCourses, session);
 
   const courseSlug = course?.slug;
 
@@ -145,15 +141,11 @@ export function CourseVaulContent() {
         <div className="space-y-2">
           <div className="text-sm font-medium">{t("course.overlaps")}</div>
           <div className="flex flex-wrap gap-2">
-            {overlappingSessions.map((overlapSession) => {
-              const overlapKey = `${overlapSession.courseCode}-${overlapSession.group}-${overlapSession.day}-${overlapSession.start}-${overlapSession.end}`;
-
-              return (
-                <Badge key={overlapKey} variant="outline">
-                  {overlapSession.courseCode}
-                </Badge>
-              );
-            })}
+            {overlappingSessions.map((overlapSession) => (
+              <Badge key={overlapSession.id} variant="outline">
+                {overlapSession.courseCode}
+              </Badge>
+            ))}
           </div>
         </div>
       )}

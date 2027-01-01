@@ -118,6 +118,23 @@ describe("selected schedule migration and term isolation", () => {
     ).toHaveLength(1);
   });
 
+  it("keeps classes at the same time from courses that share a code", () => {
+    const imported = [
+      session({ courseCode: "CPE494", courseName: "AI Engineering" }),
+      session({ courseCode: "CPE494", courseName: "ERP Systems" }),
+    ];
+
+    const merged = importSessionsForTerm([], term2025, imported, "merge");
+
+    expect(merged.map((item) => item.courseName)).toStrictEqual([
+      "AI Engineering",
+      "ERP Systems",
+    ]);
+    expect(
+      importSessionsForTerm(merged, term2025, imported, "merge")
+    ).toHaveLength(2);
+  });
+
   it("replace changes only active term", () => {
     const existing = [
       session(),

@@ -1,3 +1,4 @@
+import { allCourses } from "content-collections";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
@@ -7,6 +8,7 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { findSelectedClass } from "@/course/find-course";
 import type { GenElectiveOption } from "@/course/schema";
 import { formatLabel } from "@/hooks/use-selection";
 import {
@@ -26,16 +28,7 @@ export function SelectDropdown({ course }: SelectDropdownProps) {
   function isClassSelected(
     cls: GenElectiveOption["class"][number]
   ): (typeof selected)[number] | undefined {
-    return selected.find(
-      (s) =>
-        s.courseCode === course.code &&
-        s.year === course.year &&
-        s.semester === course.semester &&
-        s.group === cls.group &&
-        s.day === cls.day &&
-        s.start === cls.start &&
-        s.end === cls.end
-    );
+    return findSelectedClass(allCourses, selected, course, cls);
   }
 
   const selectedClasses = course.class.filter((cls) => isClassSelected(cls));
@@ -67,7 +60,7 @@ export function SelectDropdown({ course }: SelectDropdownProps) {
           </Button>
         )}
       />
-      <DropdownMenuContent>
+      <DropdownMenuContent className="w-auto max-w-(--available-width) min-w-(--anchor-width)">
         {course.class.map((cls) => {
           const selectedSession = isClassSelected(cls);
           const isSelected = selectedSession !== undefined;

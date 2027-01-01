@@ -1,6 +1,8 @@
+import { allCourses } from "content-collections";
 import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
+import { findSelectedClass } from "@/course/find-course";
 import type { GenElectiveOption } from "@/course/schema";
 import {
   useSelectedGenElectives,
@@ -24,32 +26,13 @@ export function useSelection(
   const { add, remove } = useSelectedGenElectivesActions();
 
   const selectedSession = useMemo(
-    () =>
-      selected.find(
-        (s) =>
-          s.courseCode === course.code &&
-          s.year === course.year &&
-          s.semester === course.semester &&
-          s.group === cls.group &&
-          s.day === cls.day &&
-          s.start === cls.start &&
-          s.end === cls.end
-      ),
-    [
-      selected,
-      course.code,
-      course.year,
-      course.semester,
-      cls.group,
-      cls.day,
-      cls.start,
-      cls.end,
-    ]
+    () => findSelectedClass(allCourses, selected, course, cls),
+    [selected, course, cls]
   );
 
   const isSelected = selectedSession !== undefined;
 
-  const label = `${t(`days_short.${cls.day.toLowerCase()}`)} ${cls.start} - ${cls.end}`;
+  const label = formatLabel(cls, t);
 
   const toggle = useCallback(() => {
     if (isSelected && selectedSession !== undefined) {
@@ -67,9 +50,10 @@ export function useSelection(
   };
 }
 
+/** Groups can meet at the same time, so the label names the group too. */
 export function formatLabel(
   cls: GenElectiveOption["class"][number],
   t: (key: string) => string
 ): string {
-  return `${t(`days_short.${cls.day.toLowerCase()}`)} ${cls.start} - ${cls.end}`;
+  return `${t("course.group")} ${cls.group}, ${t(`days_short.${cls.day.toLowerCase()}`)} ${cls.start} - ${cls.end}`;
 }
