@@ -63,7 +63,13 @@ export function SchedulePreview({
 
   return (
     <div className={cn(containerClass, "w-fit")}>
-      <div className={cn("px-2 pb-2 text-sm font-medium", mutedTextClass)}>
+      <div
+        className={cn(
+          "border border-b-0 p-2 text-sm font-medium",
+          borderClass,
+          mutedBgClass
+        )}
+      >
         {t("academic.year")} {term.year}, {t("academic.semester")}{" "}
         {term.semester}
       </div>
