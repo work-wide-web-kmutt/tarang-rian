@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+export const ADD_COURSE_GUIDE_URL =
+  "https://github.com/work-wide-web-kmutt/tarang-rian/blob/main/docs/add-a-course.md";
+
 export interface GitHubCommit {
   sha: string;
   commit: {

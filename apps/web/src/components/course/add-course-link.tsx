@@ -2,10 +2,8 @@ import { GitPullRequest } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { buttonVariants } from "@/components/ui/button";
+import { ADD_COURSE_GUIDE_URL } from "@/lib/github";
 import { cn } from "@/lib/utils";
-
-const ADD_COURSE_GUIDE_URL =
-  "https://github.com/work-wide-web-kmutt/tarang-rian/blob/main/docs/add-a-course.md";
 
 export function AddCourseLink() {
   const { t } = useTranslation();
