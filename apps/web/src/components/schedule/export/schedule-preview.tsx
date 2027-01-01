@@ -53,7 +53,7 @@ export function SchedulePreview({
   // Base classes
   const containerClass = cn(
     "flex flex-col transition-colors duration-200",
-    darkMode ? "text-foreground" : "text-slate-950"
+    darkMode ? "dark text-foreground" : "text-slate-950"
   );
 
   const borderClass = darkMode ? "border-border" : "border-slate-200";

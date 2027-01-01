@@ -106,12 +106,10 @@ export function ScheduleExportDialog({
             Math.trunc(Number(scale))
           );
 
-          if (dataUrl) {
-            downloadFile(
-              dataUrl,
-              `schedule-${term.year}-${term.semester}.${format}`
-            );
-          }
+          downloadFile(
+            dataUrl,
+            `schedule-${term.year}-${term.semester}.${format}`
+          );
         }
       }
 
