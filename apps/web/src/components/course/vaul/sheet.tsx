@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 export function CourseVaulSheet() {
   const { open, setOpen, isEditing, children, style, className, session } =
     useCourseVaulContext();
+
   const { t } = useTranslation();
 
   return (

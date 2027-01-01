@@ -17,7 +17,7 @@ export function DisclaimerAlert({ className }: DisclaimerAlertProps) {
       variant="destructive"
     >
       <AlertTriangle />
-      <AlertTitle className="font-bold text-lg">
+      <AlertTitle className="text-lg font-bold">
         {t("courses.disclaimer_head")}
       </AlertTitle>
       <AlertDescription>

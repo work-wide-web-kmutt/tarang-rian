@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { getSessionColorClasses } from "@/components/schedule/utils";
 import { COURSE_COLORS } from "@/constants/schedule";
@@ -21,27 +21,27 @@ function session(courseCode: string, id = courseCode): SelectedClassSession {
 }
 
 describe(getSessionColorClasses, () => {
-  const sessions = [
-    session("GEN101", "a"),
-    session("GEN102", "b"),
-    session("GEN101", "c"),
-  ];
+  const first = session("GEN101", "a");
+  const second = session("GEN102", "b");
+  const sessions = [first, second, session("GEN101", "c")];
 
-  test("gives every block of a course the same color, in order of first appearance", () => {
-    const [first, second, third] = sessions.map((current) =>
+  it("gives every block of a course the same color, in order of first appearance", () => {
+    const [firstColors, secondColors, thirdColors] = sessions.map((current) =>
       getSessionColorClasses(current, sessions, "course", false)
     );
 
-    expect(first?.block).toContain(COURSE_COLORS[0]);
-    expect(second?.block).toContain(COURSE_COLORS[1]);
-    expect(third).toEqual(first);
+    expect(firstColors?.block).toContain(COURSE_COLORS[0]);
+    expect(secondColors?.block).toContain(COURSE_COLORS[1]);
+    expect(thirdColors).toStrictEqual(firstColors);
   });
 
-  test("wraps around the palette when there are more courses than colors", () => {
+  it("wraps around the palette when there are more courses than colors", () => {
     const many = Array.from({ length: COURSE_COLORS.length + 1 }, (_, i) =>
       session(`C${i}`)
     );
+
     const last = many.at(-1);
+
     if (last === undefined) {
       throw new Error("expected a session");
     }
@@ -51,27 +51,22 @@ describe(getSessionColorClasses, () => {
     );
   });
 
-  test("keeps the course color but marks overlaps in course mode", () => {
-    const result = getSessionColorClasses(
-      sessions[1],
-      sessions,
-      "course",
-      true
-    );
+  it("keeps the course color but marks overlaps in course mode", () => {
+    const result = getSessionColorClasses(second, sessions, "course", true);
 
     expect(result.block).toContain(COURSE_COLORS[1]);
     expect(result.block).toContain("ring-destructive");
   });
 
-  test("uses the theme colors in single mode", () => {
+  it("uses the theme colors in single mode", () => {
     expect(
-      getSessionColorClasses(sessions[0], sessions, "single", false)
-    ).toEqual({
+      getSessionColorClasses(first, sessions, "single", false)
+    ).toStrictEqual({
       block: "border-primary bg-primary",
       text: "text-primary-foreground",
     });
-    expect(
-      getSessionColorClasses(sessions[0], sessions, "single", true).block
-    ).toBe("border-destructive bg-destructive/40");
+    expect(getSessionColorClasses(first, sessions, "single", true).block).toBe(
+      "border-destructive bg-destructive/40"
+    );
   });
 });

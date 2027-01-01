@@ -21,7 +21,7 @@ export function ColorModeSelector() {
 
   return (
     <div className="flex flex-col">
-      <span className="text-muted-foreground text-sm">
+      <span className="text-sm text-muted-foreground">
         {t("settings.color_mode")}
       </span>
       <Select

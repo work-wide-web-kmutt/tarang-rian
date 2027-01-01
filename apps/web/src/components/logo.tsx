@@ -39,7 +39,7 @@ export function Logo({ alt, className, size, ...props }: LogoProps) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // oxlint-disable-next-line react/react-compiler -- mount state prevents hydration mismatch
+    // oxlint-disable-next-line react/set-state-in-effect -- mount state prevents hydration mismatch
     setMounted(true);
   }, []);
 
@@ -47,6 +47,7 @@ export function Logo({ alt, className, size, ...props }: LogoProps) {
     mounted && resolvedTheme === "dark"
       ? "/static/logos/logo-full-dark.svg"
       : "/static/logos/logo-full-light.svg";
+
   const imageAlt = alt ?? t("brand.logo_alt");
 
   return (

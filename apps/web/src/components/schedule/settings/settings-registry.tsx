@@ -64,28 +64,24 @@ export function filterSettings(
     return groups;
   }
 
-  return groups
-    .map((group) => {
-      const filteredItems = group.items.filter((item) => {
-        const normalizedLabel = item.label.toLowerCase();
-        const normalizedKeywords = item.keywords.map((k) => k.toLowerCase());
+  return groups.flatMap((group) => {
+    const filteredItems = group.items.filter((item) => {
+      const normalizedLabel = item.label.toLowerCase();
+      const normalizedKeywords = item.keywords.map((k) => k.toLowerCase());
 
-        return (
-          normalizedLabel.includes(normalizedQuery) ||
-          normalizedKeywords.some((keyword) =>
-            keyword.includes(normalizedQuery)
-          )
-        );
-      });
+      return (
+        normalizedLabel.includes(normalizedQuery) ||
+        normalizedKeywords.some((keyword) => keyword.includes(normalizedQuery))
+      );
+    });
 
-      if (filteredItems.length === 0) {
-        return null;
-      }
+    if (filteredItems.length === 0) {
+      return [];
+    }
 
-      return {
-        ...group,
-        items: filteredItems,
-      };
-    })
-    .filter((group): group is SettingsGroup => group !== null);
+    return {
+      ...group,
+      items: filteredItems,
+    };
+  });
 }

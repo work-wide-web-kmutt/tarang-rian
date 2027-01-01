@@ -91,9 +91,11 @@ function normalizeSessionYear(value: unknown, fallback: string): string {
   if (typeof value === "string") {
     return value;
   }
+
   if (typeof value === "number") {
     return String(value);
   }
+
   return fallback;
 }
 
@@ -128,11 +130,14 @@ function normalizeInstructors(
     const instructors = value.filter(
       (instructor): instructor is string => typeof instructor === "string"
     );
+
     return instructors.length > 0 ? instructors : ["TBA"];
   }
+
   if (typeof value === "string") {
     return [value];
   }
+
   return ["TBA"];
 }
 
@@ -161,6 +166,7 @@ export function createDuplicateSession(
 
   if (day === session.day) {
     const duration = end - start;
+
     if (end + duration <= MINUTES_PER_DAY) {
       start = end;
       end += duration;
@@ -190,12 +196,15 @@ export function normalizeSelectedSession(
     return null;
   }
 
+  // SAFETY: session is a non-null object, and every field is validated below.
   const candidate = session as Partial<SelectedClassSession>;
   const year = normalizeSessionYear(candidate.year, fallbackTerm.year);
+
   const candidateTerm = {
     semester: candidate.semester,
     year,
   };
+
   const term = isAcademicTerm(candidateTerm)
     ? { semester: candidateTerm.semester, year }
     : fallbackTerm;
@@ -225,9 +234,9 @@ export function normalizeSessions(
   sessions: unknown[],
   fallbackTerm: AcademicTerm = getFallbackTerm()
 ): SelectedClassSession[] {
-  return sessions
-    .map((session) => normalizeSelectedSession(session, fallbackTerm))
-    .filter((session): session is SelectedClassSession => session !== null);
+  return sessions.flatMap(
+    (session) => normalizeSelectedSession(session, fallbackTerm) ?? []
+  );
 }
 
 export function importSessionsForTerm(
@@ -242,14 +251,17 @@ export function importSessionsForTerm(
     semester: term.semester,
     year: term.year,
   }));
+
   const next =
     mode === "replace"
       ? existing.filter((session) => !sameAcademicTerm(session, term))
       : [...existing];
+
   const keys = new Set(next.map(selectedSessionKey));
 
   for (const session of imported) {
     const key = selectedSessionKey(session);
+
     if (!keys.has(key)) {
       next.push(session);
       keys.add(key);
@@ -305,14 +317,17 @@ function createSelectedStorage() {
 
       try {
         const stored = localStorage.getItem(name);
+
         if (stored === null || stored === "") {
           return null;
         }
 
         const parsed: unknown = JSON.parse(stored);
         const migrated = migrateSelectedStorageValue(parsed);
+
         if (migrated !== null) {
           localStorage.setItem(name, migrated);
+
           return migrated;
         }
 
@@ -385,6 +400,7 @@ const useSelectedGenElectivesStore = create<SelectedGenElectivesState>()(
               (session) =>
                 session.type === "custom" && sameAcademicTerm(session, term)
             );
+
             const session: SelectedClassSession = {
               // oxlint-disable-next-line import/no-named-as-default-member -- use i18next singleton for store-generated labels
               courseCode: i18n.t("translation:schedule.unassigned_code", {
@@ -413,6 +429,7 @@ const useSelectedGenElectivesStore = create<SelectedGenElectivesState>()(
             }
 
             createdSession = session;
+
             return { selected: [...state.selected, session] };
           });
 
@@ -433,10 +450,12 @@ const useSelectedGenElectivesStore = create<SelectedGenElectivesState>()(
             const original = state.selected.find(
               (session) => session.id === id
             );
+
             const copy =
               original === undefined
                 ? null
                 : createDuplicateSession(original, day);
+
             if (
               copy === null ||
               state.selected.some(
@@ -446,6 +465,7 @@ const useSelectedGenElectivesStore = create<SelectedGenElectivesState>()(
             ) {
               return state;
             }
+
             return { selected: [...state.selected, copy] };
           });
         },
@@ -486,6 +506,7 @@ const useSelectedGenElectivesStore = create<SelectedGenElectivesState>()(
     {
       migrate: (persistedState: unknown) => {
         const selected = getSelectedArray(persistedState);
+
         return { selected: normalizeSessions(selected) };
       },
       name: "selected-gen-electives-storage",
@@ -503,6 +524,7 @@ export function useSelectedGenElectives(): SelectedClassSession[] {
 export function useActiveSelectedSessions(): SelectedClassSession[] {
   const selected = useSelectedGenElectives();
   const activeTerm = useActiveAcademicTerm();
+
   return selected.filter((session) => sameAcademicTerm(session, activeTerm));
 }
 

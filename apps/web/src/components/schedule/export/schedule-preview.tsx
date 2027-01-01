@@ -37,8 +37,10 @@ export function SchedulePreview({
   const { t } = useTranslation();
   const size = useScheduleSize();
   const colorMode = useScheduleColorMode();
+
   const { cellSize, dayColumnWidth, rowHeight, textClass, subTextClass } =
     SCHEDULE_SIZE[size];
+
   const timeSlots = getScheduleTimeSlots(timeRange);
 
   // Calculate scaled dimensions
@@ -59,7 +61,7 @@ export function SchedulePreview({
 
   return (
     <div className={cn(containerClass, "w-fit")}>
-      <div className={cn("px-2 pb-2 font-medium text-sm", mutedTextClass)}>
+      <div className={cn("px-2 pb-2 text-sm font-medium", mutedTextClass)}>
         {t("academic.year")} {term.year}, {t("academic.semester")}{" "}
         {term.semester}
       </div>
@@ -71,7 +73,7 @@ export function SchedulePreview({
       >
         <div
           className={cn(
-            "flex items-center justify-center border-r p-2 text-center font-medium text-xs",
+            "flex items-center justify-center border-r p-2 text-center text-xs font-medium",
             borderClass,
             mutedBgClass,
             mutedTextClass
@@ -82,7 +84,7 @@ export function SchedulePreview({
         {timeSlots.map((time) => (
           <div
             className={cn(
-              "flex items-center justify-center border-r p-2 text-center font-medium text-xs last:border-r-0",
+              "flex items-center justify-center border-r p-2 text-center text-xs font-medium last:border-r-0",
               borderClass,
               mutedBgClass,
               mutedTextClass
@@ -97,7 +99,7 @@ export function SchedulePreview({
           <>
             <div
               className={cn(
-                "flex items-center justify-center border-t border-r p-2 text-center font-medium text-xs",
+                "flex items-center justify-center border-t border-r p-2 text-center text-xs font-medium",
                 borderClass,
                 mutedBgClass,
                 mutedTextClass
@@ -116,6 +118,7 @@ export function SchedulePreview({
                 sessions,
                 timeRange
               );
+
               const firstColClasses = cellClasses.filter((session) =>
                 isFirstCol(session, timeColIndex, timeRange)
               );
@@ -133,6 +136,7 @@ export function SchedulePreview({
                 >
                   {firstColClasses.map((session) => {
                     const classKey = getClassKey(session);
+
                     const position = getTimeSlotPosition(
                       session.start,
                       session.end,

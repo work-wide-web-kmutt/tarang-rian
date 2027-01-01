@@ -72,6 +72,7 @@ export function SessionBlock({
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const { t } = useTranslation();
   const colorMode = useScheduleColorMode();
+
   const colors = getSessionColorClasses(
     session,
     allSessions,
@@ -84,6 +85,7 @@ export function SessionBlock({
   }
 
   const { startOffset, span } = position;
+
   const durationHours =
     (parseTime(session.end) - parseTime(session.start)) / 60;
 
@@ -152,6 +154,7 @@ export function SessionBlock({
           <ContextMenuSubContent>
             {DAYS.map((day) => {
               const dayLabel = t(`days_time.${day.toLowerCase()}`);
+
               return (
                 <ContextMenuItem
                   key={day}

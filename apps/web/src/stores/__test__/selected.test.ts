@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import type { AcademicTerm } from "@/course/academic-term";
 import {
@@ -32,7 +32,7 @@ function session(
 }
 
 describe("selected schedule migration and term isolation", () => {
-  test("normalizes legacy rows and drops malformed schedule data", () => {
+  it("normalizes legacy rows and drops malformed schedule data", () => {
     const normalized = normalizeSelectedSession(
       {
         courseCode: "GEN101",
@@ -43,6 +43,7 @@ describe("selected schedule migration and term isolation", () => {
       },
       term2026
     );
+
     expect(normalized).toMatchObject({
       courseCode: "GEN101",
       instructor: ["Teacher"],
@@ -57,35 +58,41 @@ describe("selected schedule migration and term isolation", () => {
     ).toBeNull();
   });
 
-  test("migrates raw-array and pre-persist formats", () => {
+  it("migrates raw-array and pre-persist formats", () => {
     const raw = migrateSelectedStorageValue([
       { courseCode: "GEN101", day: "Monday", end: "10:00", start: "09:00" },
     ]);
+
     expect(raw).not.toBeNull();
+
     if (raw === null) {
       throw new Error("Expected migrated storage value");
     }
+
     expect(JSON.parse(raw)).toMatchObject({
       state: { selected: [{ courseCode: "GEN101" }] },
       version: 0,
     });
 
     const prePersist = migrateSelectedStorageValue({ selected: [] });
+
     if (prePersist === null) {
       throw new Error("Expected migrated storage value");
     }
-    expect(JSON.parse(prePersist)).toEqual({
+
+    expect(JSON.parse(prePersist)).toStrictEqual({
       state: { selected: [] },
       version: 0,
     });
   });
 
-  test("keeps identical classes separate by term and deduplicates within term", () => {
+  it("keeps identical classes separate by term and deduplicates within term", () => {
     const archived = session({
       id: "archived",
       semester: term2026.semester,
       year: term2026.year,
     });
+
     const imported = { ...session(), id: "incoming" };
     const existing = [session(), archived];
 
@@ -95,6 +102,7 @@ describe("selected schedule migration and term isolation", () => {
       [imported],
       "merge"
     );
+
     expect(merged).toHaveLength(2);
 
     const secondTerm = importSessionsForTerm(
@@ -103,13 +111,14 @@ describe("selected schedule migration and term isolation", () => {
       [imported],
       "merge"
     );
+
     expect(secondTerm).toHaveLength(2);
     expect(
       secondTerm.filter((item) => item.year === term2026.year)
     ).toHaveLength(1);
   });
 
-  test("replace changes only active term", () => {
+  it("replace changes only active term", () => {
     const existing = [
       session(),
       session({
@@ -118,6 +127,7 @@ describe("selected schedule migration and term isolation", () => {
         year: term2026.year,
       }),
     ];
+
     const replacement = importSessionsForTerm(
       existing,
       term2025,
@@ -136,7 +146,7 @@ describe("selected schedule migration and term isolation", () => {
 });
 
 describe(createDuplicateSession, () => {
-  test("copies a session to another day at the same time as a movable block", () => {
+  it("copies a session to another day at the same time as a movable block", () => {
     const copy = createDuplicateSession(session(), "Wednesday");
 
     expect(copy).toMatchObject({
@@ -149,7 +159,7 @@ describe(createDuplicateSession, () => {
     expect(copy?.id).not.toBe("session-1");
   });
 
-  test("places a same-day copy right after the original", () => {
+  it("places a same-day copy right after the original", () => {
     expect(
       createDuplicateSession(
         session({ end: "12:30", start: "09:30" }),
@@ -158,7 +168,7 @@ describe(createDuplicateSession, () => {
     ).toMatchObject({ day: "Monday", end: "15:30", start: "12:30" });
   });
 
-  test("places a same-day copy before the original when after would pass midnight", () => {
+  it("places a same-day copy before the original when after would pass midnight", () => {
     expect(
       createDuplicateSession(
         session({ end: "23:00", start: "21:00" }),

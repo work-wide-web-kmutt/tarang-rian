@@ -16,22 +16,23 @@ export const Route = createFileRoute("/(public)/courses/")({
 function AllCoursesPage() {
   const { filters, setters, filteredCourses, totalCourses } =
     useCourseFilters();
+
   const { t } = useTranslation();
 
   return (
     <div className="container mx-auto px-2 pb-20 md:px-12">
-      <div className="sticky top-0 z-10 border-x-2 border-dashed bg-background pb-4 after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-screen after:-translate-x-1/2 after:border-border after:border-b-2 after:border-dashed">
+      <div className="sticky top-0 z-10 border-x-2 border-dashed bg-background pb-4 after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-screen after:-translate-x-1/2 after:border-b-2 after:border-dashed after:border-border">
         <div className="py-4">
           <DisclaimerAlert />
         </div>
 
         <div className="mb-4 px-4">
-          <h1 className="font-semibold text-3xl">{t("courses.courses")}</h1>
+          <h1 className="text-3xl font-semibold">{t("courses.courses")}</h1>
         </div>
         <div>
           <CourseFilters filters={filters} setters={setters} />
         </div>
-        <p className="mt-4 px-4 text-muted-foreground text-sm">
+        <p className="mt-4 px-4 text-sm text-muted-foreground">
           {t("courses.show")} {filteredCourses.length} {t("courses.of")}{" "}
           {totalCourses} {t("courses.courses")}
         </p>
@@ -56,10 +57,10 @@ function AllCoursesPage() {
             >
               <header className="mb-2 flex items-baseline justify-between gap-2">
                 <div>
-                  <h2 className="font-medium text-lg">
+                  <h2 className="text-lg font-medium">
                     {course.code} — {course.name}
                   </h2>
-                  <p className="text-muted-foreground text-sm">
+                  <p className="text-sm text-muted-foreground">
                     {t("academic.year")} {course.year}, {t("academic.semester")}{" "}
                     {course.semester}
                   </p>
@@ -67,7 +68,7 @@ function AllCoursesPage() {
               </header>
 
               <div className="mt-4 flex justify-end gap-2">
-                {course.class.length === 1 ? (
+                {course.class.length === 1 && course.class[0] ? (
                   <SelectButton cls={course.class[0]} course={course} />
                 ) : (
                   <SelectDropdown course={course} />

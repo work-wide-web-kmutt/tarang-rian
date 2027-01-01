@@ -3,6 +3,7 @@ export const DAY_COLUMN_WIDTH = 56;
 export const SLOT_DURATION_MINUTES = 30;
 export const MIN_DRAG_DURATION = 30;
 export const ACTIVATION_DISTANCE = 8;
+
 export const SCHEDULE_SIZE = {
   lg: {
     cellSize: 140,

@@ -9,6 +9,7 @@ import {
 import type { ScheduleTimeRange } from "@/constants/times";
 
 export type ScheduleSize = keyof typeof SCHEDULE_SIZE;
+
 export type ScheduleColorMode = (typeof SCHEDULE_COLOR_MODES)[number];
 
 export function isScheduleColorMode(
@@ -36,6 +37,7 @@ export type PersistedScheduleSettings = Pick<
 export function migrateScheduleSettings(
   persistedState: unknown
 ): PersistedScheduleSettings {
+  // SAFETY: the state is a non-null object, and every field is validated below.
   const persisted =
     persistedState !== null && typeof persistedState === "object"
       ? (persistedState as Partial<PersistedScheduleSettings>)

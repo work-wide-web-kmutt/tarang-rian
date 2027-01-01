@@ -6,9 +6,10 @@ These instructions apply to the repository. `apps/web/AGENTS.md` adds guidance f
 
 ## Project
 
-- Bun monorepo managed with Turbo.
+- Bun monorepo. Vite+ (`vp`) runs tasks, format, lint, type checks, tests, and Git hooks.
 - `apps/web`: React 19, Vite, TanStack Router, TypeScript, Tailwind CSS.
-- `packages/config`: shared TypeScript and tooling configuration.
+- `packages/config`: shared strict TypeScript configuration; every workspace extends it.
+- `vite.config.ts` (root): the only format, lint, and staged-file configuration, built on Ultracite presets. `apps/web/vite.config.ts` holds app, test, and task settings.
 - `packages/env`: typed environment access.
 - `docs/adr`: architecture decisions.
 
@@ -18,27 +19,31 @@ Use Bun. Keep changes scoped to the requested work and inspect existing patterns
 
 ```bash
 bun install          # install dependencies
-bun run dev          # develop all workspaces
-bun run dev:web      # develop web app only
-bun run check        # Oxfmt and Oxlint checks
-bun run fix          # Oxfmt and Oxlint fixes; mutates files
-bun run check-types  # TypeScript checks
+bun run dev          # develop the web app
+bun run check        # format, lint, and type checks
+bun run fix          # same checks with autofix; mutates files
+bun run check-types  # type checks only
 bun run test         # workspace tests
 bun run build        # workspace builds
 ```
 
-CI runs `bun run fix`, `bun run check-types`, `bun run test`, then `bun run build`. Run relevant checks before handoff; run full CI checks when changes affect shared configuration, dependencies, or build behavior.
+CI runs `bun run check`, `bun run test`, then `bun run build`. Run relevant checks before handoff; run full CI checks when changes affect shared configuration, dependencies, or build behavior.
+
+Cached tasks (`generate`, `test`, `build`) live in `run.tasks` in `apps/web/vite.config.ts`. Put a cacheable command there and a one-off command in `package.json` scripts; a name can exist in only one of them. Cached tasks see only the environment variables listed in their `cache.env`.
+
+Resolve lint findings in the code. Where a rule cannot apply, disable that one line and give the reason after `--`.
+
+Share versions used by more than one workspace through the `catalog` in the root `package.json`. `vite` there points to Vite+'s own build, so update it together with `vite-plus`.
 
 ## Testing with framework
 
-- Use Vitest for web tests; import test APIs from `vitest`, never `bun:test`.
+- Use Vitest for web tests; import test APIs from `vite-plus/test`, never `vitest` or `bun:test`.
 - Keep tests in domain-adjacent `__test__` directories; name files `*.test.ts` or `*.test.tsx`.
-- Run `bun run test` from repository root or `bun run --cwd apps/web test` for web-only tests.
-- Generate Content Collections before direct web tests when generated output is absent: `bun run --cwd apps/web generate-content-collections`.
+- Run `bun run test` from repository root or `bunx vp test run <path>` from `apps/web` for one file.
 - Test public behavior at agreed seams; mock external boundaries, not internal collaborators or implementation details.
 - Use Node environment by default; use a browser environment only when tests require DOM APIs.
 - Follow red-green-refactor: one failing behavior test, smallest implementation, then refactor after green.
-- Validate test-related changes with `bun run check`, `bun run check-types`, `bun run test`, and `bun run build`.
+- Validate test-related changes with `bun run check`, `bun run test`, and `bun run build`.
 
 ## TypeScript and React
 

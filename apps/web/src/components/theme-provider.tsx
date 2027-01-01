@@ -8,5 +8,4 @@ export function ThemeProvider({
   return <NextThemesProvider {...props}>{children}</NextThemesProvider>;
 }
 
-// oxlint-disable-next-line oxc/no-barrel-file -- TanStack auth generated
 export { useTheme } from "next-themes";
