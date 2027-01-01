@@ -36,7 +36,7 @@ Add one line to [`tags.ts`](../apps/web/src/course/tags.ts) in the same pull req
 
 ## 3. Open a pull request
 
-Title it like `feat(course): add GEN101 2026/2`. Replace the description with the [course template](../.github/PULL_REQUEST_TEMPLATE/course.md), or add `&template=course.md` to the end of the address of the new pull request page. Tell us where the information comes from so a reviewer can check it.
+Title it like `feat(course): add GEN101 2026/2`. In the description, say where the information comes from, so a reviewer can check it: link the official page or document, or name the source, such as NewACIS, and the date you saw it. Leave out any personal student information.
 
 GitHub then checks the file. If the check fails, open its details: it names the file, what is wrong, and how to fix it.
 

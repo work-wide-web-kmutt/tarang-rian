@@ -1,5 +1,3 @@
-<!-- Adding or correcting a course? Use the shorter template in .github/PULL_REQUEST_TEMPLATE/course.md instead. -->
-
 ## Description
 
 <!-- Provide a clear and concise description of what this PR does -->
