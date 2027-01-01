@@ -1,12 +1,7 @@
-import { allCourses } from "content-collections";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
-import {
-  DEFAULT_ACADEMIC_TERM,
-  isAcademicTerm,
-  latestAcademicTerm,
-} from "@/course/academic-term";
+import { currentAcademicTerm, isAcademicTerm } from "@/course/academic-term";
 import type { AcademicTerm } from "@/course/academic-term";
 
 interface AcademicContextState {
@@ -16,13 +11,11 @@ interface AcademicContextState {
   };
 }
 
-const latestCatalogTerm = latestAcademicTerm(
-  allCourses.map((course) => ({ semester: course.semester, year: course.year }))
-);
+const STORAGE_NAME = "academic-context-storage";
 
 export function restoreAcademicTerm(
   persistedState: unknown,
-  fallback: AcademicTerm = latestCatalogTerm ?? DEFAULT_ACADEMIC_TERM
+  fallback: AcademicTerm = currentAcademicTerm()
 ): AcademicTerm {
   if (
     persistedState !== null &&
@@ -46,13 +39,13 @@ const useAcademicContextStore = create<AcademicContextState>()(
           }
         },
       },
-      activeTerm: latestCatalogTerm,
+      activeTerm: currentAcademicTerm(),
     }),
     {
       migrate: (persistedState: unknown) => ({
         activeTerm: restoreAcademicTerm(persistedState),
       }),
-      name: "academic-context-storage",
+      name: STORAGE_NAME,
       partialize: (state) => ({ activeTerm: state.activeTerm }),
       storage: createJSONStorage(() => localStorage),
       version: 1,
@@ -74,6 +67,10 @@ export function useCurrentYear(): number {
 
 export function useCurrentSemester(): AcademicTerm["semester"] {
   return useAcademicContextStore((state) => state.activeTerm.semester);
+}
+
+export function hasSavedAcademicTerm(): boolean {
+  return localStorage.getItem(STORAGE_NAME) !== null;
 }
 
 export function getAcademicContext(): AcademicContextState {

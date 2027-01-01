@@ -4,6 +4,7 @@ import { parseAsString, useQueryState } from "nuqs";
 import { useMemo } from "react";
 
 import { sameAcademicTerm } from "@/course/academic-term";
+import { COURSE_TAGS } from "@/course/tags";
 import { useActiveAcademicTerm } from "@/stores/academic-context";
 import { useSelectedGenElectives } from "@/stores/selected";
 import type { SelectedClassSession } from "@/stores/selected";
@@ -20,10 +21,17 @@ export interface CourseFilterSetters {
   setTimeSlotFilter: (value: string) => void;
 }
 
+export interface TagFilter {
+  options: string[];
+  setValue: (value: string) => void;
+  value: string;
+}
+
 export interface UseCourseFiltersReturn {
   filters: CourseFilters;
   setters: CourseFilterSetters;
   filteredCourses: Course[];
+  tagFilter: TagFilter;
   totalCourses: number;
 }
 
@@ -115,6 +123,8 @@ export function useCourseFilters(): UseCourseFiltersReturn {
     timeSlotFilter,
   } = useCommonFilters();
 
+  const [tag, setTag] = useQueryState("tag", parseAsString.withDefault("all"));
+
   const activeCourses = useMemo(
     () =>
       allCourses
@@ -122,6 +132,17 @@ export function useCourseFilters(): UseCourseFiltersReturn {
         .toSorted((first, second) => first.code.localeCompare(second.code)),
     [activeTerm]
   );
+
+  // Offer the tags this term uses, and keep the chosen one so it can be cleared.
+  const tagOptions = useMemo(() => {
+    const used = new Set<string>(
+      activeCourses.flatMap((course) => course.tags)
+    );
+
+    const options = COURSE_TAGS.filter((option) => used.has(option));
+
+    return tag === "all" || used.has(tag) ? options : [...options, tag];
+  }, [activeCourses, tag]);
 
   const filteredCourses = useMemo(
     () =>
@@ -137,17 +158,28 @@ export function useCourseFilters(): UseCourseFiltersReturn {
           return false;
         }
 
+        if (tag !== "all" && !course.tags.some((option) => option === tag)) {
+          return false;
+        }
+
         return course.class.some((session) =>
           matchesTimeSlot(timeSlotFilter, session.start)
         );
       }),
-    [activeCourses, dayFilter, searchQuery, timeSlotFilter]
+    [activeCourses, dayFilter, searchQuery, tag, timeSlotFilter]
   );
 
   return {
     filteredCourses,
     filters,
     setters,
+    tagFilter: {
+      options: tagOptions,
+      setValue: (value) => {
+        void setTag(value);
+      },
+      value: tag,
+    },
     totalCourses: activeCourses.length,
   };
 }

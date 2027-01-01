@@ -14,6 +14,8 @@ export default defineConfig({
     ignorePatterns: [
       ...(ultraciteOxfmt.ignorePatterns ?? []),
       ...generatedFiles,
+      // Contributors add courses on github.com, where they cannot run a formatter.
+      "apps/web/src/course/*/**/*.md",
     ],
     jsdoc: true,
     sortTailwindcss: {

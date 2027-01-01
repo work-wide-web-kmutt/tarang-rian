@@ -1,4 +1,3 @@
-import { allCourses } from "content-collections";
 import i18n from "i18next";
 import { v7 } from "uuid";
 import { create } from "zustand";
@@ -6,14 +5,18 @@ import { createJSONStorage, persist } from "zustand/middleware";
 
 import {
   academicTermKey,
-  DEFAULT_ACADEMIC_TERM,
   isAcademicTerm,
   latestAcademicTerm,
   sameAcademicTerm,
+  termFromSession,
 } from "@/course/academic-term";
 import type { AcademicTerm } from "@/course/academic-term";
 import type { GenElectiveOption } from "@/course/schema";
-import { useActiveAcademicTerm } from "@/stores/academic-context";
+import {
+  getAcademicContext,
+  hasSavedAcademicTerm,
+  useActiveAcademicTerm,
+} from "@/stores/academic-context";
 
 export interface SelectedClassSession {
   id: string;
@@ -65,9 +68,8 @@ interface SelectedGenElectivesState {
   };
 }
 
-const catalogDefaultTerm = latestAcademicTerm(
-  allCourses.map((course) => ({ semester: course.semester, year: course.year }))
-);
+// Sessions saved without a term date from when 2025/2 was the only one.
+const LEGACY_SESSION_TERM: AcademicTerm = { semester: "2", year: "2025" };
 
 const DAY_VALUES = new Set([
   "Monday",
@@ -80,10 +82,6 @@ const DAY_VALUES = new Set([
 ]);
 
 const TIME_PATTERN = /^\d{2}:\d{2}$/u;
-
-function getFallbackTerm(): AcademicTerm {
-  return catalogDefaultTerm ?? DEFAULT_ACADEMIC_TERM;
-}
 
 function normalizeSessionYear(value: unknown, fallback: string): string {
   if (typeof value === "string") {
@@ -153,7 +151,7 @@ export function selectedSessionKey(session: SelectedClassSession): string {
 
 export function normalizeSelectedSession(
   session: unknown,
-  fallbackTerm: AcademicTerm = getFallbackTerm()
+  fallbackTerm: AcademicTerm = LEGACY_SESSION_TERM
 ): SelectedClassSession | null {
   if (session === null || typeof session !== "object") {
     return null;
@@ -195,7 +193,7 @@ export function normalizeSelectedSession(
 
 export function normalizeSessions(
   sessions: unknown[],
-  fallbackTerm: AcademicTerm = getFallbackTerm()
+  fallbackTerm: AcademicTerm = LEGACY_SESSION_TERM
 ): SelectedClassSession[] {
   return sessions.flatMap(
     (session) => normalizeSelectedSession(session, fallbackTerm) ?? []
@@ -324,6 +322,21 @@ function createSelectedStorage() {
   };
 }
 
+/**
+ * The term is saved only once someone picks one. Without it, open the app on
+ * the newest term in their schedule rather than on today's, which may be
+ * empty.
+ */
+function openSavedScheduleTerm(
+  selected: readonly SelectedClassSession[]
+): void {
+  if (selected.length > 0 && !hasSavedAcademicTerm()) {
+    getAcademicContext().actions.activateTerm(
+      latestAcademicTerm(selected.map(termFromSession))
+    );
+  }
+}
+
 const useSelectedGenElectivesStore = create<SelectedGenElectivesState>()(
   persist(
     (set) => ({
@@ -449,6 +462,9 @@ const useSelectedGenElectivesStore = create<SelectedGenElectivesState>()(
         return { selected: normalizeSessions(selected) };
       },
       name: "selected-gen-electives-storage",
+      onRehydrateStorage: () => (state) => {
+        openSavedScheduleTerm(state?.selected ?? []);
+      },
       partialize: (state) => ({ selected: state.selected }),
       storage: createJSONStorage(() => createSelectedStorage()),
       version: 1,
@@ -458,6 +474,10 @@ const useSelectedGenElectivesStore = create<SelectedGenElectivesState>()(
 
 export function useSelectedGenElectives(): SelectedClassSession[] {
   return useSelectedGenElectivesStore((state) => state.selected);
+}
+
+export function getSelectedGenElectives(): SelectedClassSession[] {
+  return useSelectedGenElectivesStore.getState().selected;
 }
 
 export function useActiveSelectedSessions(): SelectedClassSession[] {
