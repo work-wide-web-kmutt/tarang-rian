@@ -159,7 +159,7 @@ export function SessionBlock({
                 <ContextMenuItem
                   key={day}
                   onClick={() => {
-                    duplicate(session.id, day);
+                    duplicate(session.id, day, timeRange);
                   }}
                 >
                   {day === session.day

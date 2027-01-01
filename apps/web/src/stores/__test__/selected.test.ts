@@ -176,4 +176,14 @@ describe(createDuplicateSession, () => {
       )
     ).toMatchObject({ end: "21:00", start: "19:00" });
   });
+
+  it("places a same-day copy inside the visible range when it fits there", () => {
+    expect(
+      createDuplicateSession(
+        session({ end: "19:00", start: "16:00" }),
+        "Monday",
+        { endHour: 19, startHour: 8 }
+      )
+    ).toMatchObject({ end: "16:00", start: "13:00" });
+  });
 });

@@ -4,6 +4,7 @@ import { v7 } from "uuid";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
+import type { ScheduleTimeRange } from "@/constants/times";
 import {
   academicTermKey,
   DEFAULT_ACADEMIC_TERM,
@@ -49,7 +50,11 @@ interface SelectedGenElectivesState {
       end: string
     ) => SelectedClassSession | null;
     remove: (id: string) => void;
-    duplicate: (id: string, day: SelectedClassSession["day"]) => void;
+    duplicate: (
+      id: string,
+      day: SelectedClassSession["day"],
+      visibleRange: ScheduleTimeRange
+    ) => void;
     update: (
       id: string,
       newDay: GenElectiveOption["class"][number]["day"],
@@ -154,12 +159,30 @@ export function selectedSessionKey(session: SelectedClassSession): string {
 }
 
 const MINUTES_PER_DAY = 24 * 60;
+const FULL_DAY_RANGE: ScheduleTimeRange = { endHour: 24, startHour: 0 };
 
-// Same-day copies go right after the original (or before, if after passes midnight).
+function getAdjacentStart(
+  start: number,
+  end: number,
+  earliest: number,
+  latest: number
+): number | null {
+  const duration = end - start;
+
+  if (end + duration <= latest) {
+    return end;
+  }
+
+  return start - duration >= earliest ? start - duration : null;
+}
+
+// Same-day copies go right after the original, or before it when after does not
+// fit. Slots inside the visible range win, so the copy does not land off the grid.
 // The copy is custom so it can be dragged and resized into place.
 export function createDuplicateSession(
   session: SelectedClassSession,
-  day: SelectedClassSession["day"]
+  day: SelectedClassSession["day"],
+  visibleRange: ScheduleTimeRange = FULL_DAY_RANGE
 ): SelectedClassSession | null {
   let start = parseTime(session.start);
   let end = parseTime(session.end);
@@ -167,15 +190,20 @@ export function createDuplicateSession(
   if (day === session.day) {
     const duration = end - start;
 
-    if (end + duration <= MINUTES_PER_DAY) {
-      start = end;
-      end += duration;
-    } else if (start - duration >= 0) {
-      end = start;
-      start -= duration;
-    } else {
+    const copyStart =
+      getAdjacentStart(
+        start,
+        end,
+        visibleRange.startHour * 60,
+        visibleRange.endHour * 60
+      ) ?? getAdjacentStart(start, end, 0, MINUTES_PER_DAY);
+
+    if (copyStart === null) {
       return null;
     }
+
+    start = copyStart;
+    end = copyStart + duration;
   }
 
   return {
@@ -445,7 +473,7 @@ const useSelectedGenElectivesStore = create<SelectedGenElectivesState>()(
             ),
           }));
         },
-        duplicate: (id, day) => {
+        duplicate: (id, day, visibleRange) => {
           set((state) => {
             const original = state.selected.find(
               (session) => session.id === id
@@ -454,7 +482,7 @@ const useSelectedGenElectivesStore = create<SelectedGenElectivesState>()(
             const copy =
               original === undefined
                 ? null
-                : createDuplicateSession(original, day);
+                : createDuplicateSession(original, day, visibleRange);
 
             if (
               copy === null ||
