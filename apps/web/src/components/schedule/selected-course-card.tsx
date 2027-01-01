@@ -30,12 +30,14 @@ export function SelectedCourseCard({ session }: SelectedCourseCardProps) {
   const [defaultEditMode, setDefaultEditMode] = useState(false);
 
   const isCustom = session.type === "custom";
+
   const course = allCourses.find(
     (candidate) =>
       candidate.code === session.courseCode &&
       candidate.year === session.year &&
       candidate.semester === session.semester
   );
+
   const courseSlug = course?.slug;
 
   function handleDeleteClick(): void {
@@ -59,6 +61,7 @@ export function SelectedCourseCard({ session }: SelectedCourseCardProps) {
 
   function handleVaulOpenChange(open: boolean): void {
     setIsVaulOpen(open);
+
     if (!open) {
       setDefaultEditMode(false);
     }
@@ -69,17 +72,17 @@ export function SelectedCourseCard({ session }: SelectedCourseCardProps) {
       {/* Left: Card content */}
       <section className="flex-1 p-4">
         <header className="mb-2">
-          <h2 className="font-medium text-lg">
+          <h2 className="text-lg font-medium">
             {session.courseCode} — {session.courseName}
           </h2>
-          <p className="text-muted-foreground text-sm">
+          <p className="text-sm text-muted-foreground">
             {t("academic.year")} {session.year}, {t("academic.semester")}{" "}
             {session.semester}
           </p>
         </header>
 
         <div className="space-y-4">
-          <h3 className="font-bold text-base">
+          <h3 className="text-base font-bold">
             <span>{t("course.group")}</span> <span>{session.group}</span>{" "}
             {i18n.language !== "en" && <span>{t("days_time.day")}</span>}
             {t(`days_time.${session.day.toLowerCase()}`)} {session.start} -{" "}
@@ -88,7 +91,7 @@ export function SelectedCourseCard({ session }: SelectedCourseCardProps) {
           <table className="table-fixed text-sm">
             <tbody>
               <tr>
-                <td className="w-24 whitespace-nowrap py-1.5 pr-3 font-medium">
+                <td className="w-24 py-1.5 pr-3 font-medium whitespace-nowrap">
                   <div className="flex items-center gap-1.5 text-muted-foreground">
                     <User className="h-3.5 w-3.5" />
                     <span>{t("course.instructor")}</span>

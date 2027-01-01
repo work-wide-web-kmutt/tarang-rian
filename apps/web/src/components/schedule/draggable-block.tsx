@@ -62,6 +62,7 @@ export function DraggableBlock({
     if (!isCustom) {
       return;
     }
+
     e.stopPropagation();
     e.preventDefault();
     onResizeStart?.(session, edge);

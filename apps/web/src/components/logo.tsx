@@ -47,6 +47,7 @@ export function Logo({ alt, className, size, ...props }: LogoProps) {
     mounted && resolvedTheme === "dark"
       ? "/static/logos/logo-full-dark.svg"
       : "/static/logos/logo-full-light.svg";
+
   const imageAlt = alt ?? t("brand.logo_alt");
 
   return (

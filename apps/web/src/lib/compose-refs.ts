@@ -4,8 +4,8 @@ import type { Ref } from "react";
 type PossibleRef<T> = Ref<T> | undefined;
 
 /**
- * Set a given ref to a given value
- * This utility takes care of different types of refs: callback refs and RefObject(s)
+ * Set a given ref to a given value This utility takes care of different types
+ * of refs: callback refs and RefObject(s)
  */
 function setRef<T>(ref: PossibleRef<T>, value: T) {
   if (typeof ref === "function") {
@@ -18,17 +18,20 @@ function setRef<T>(ref: PossibleRef<T>, value: T) {
 }
 
 /**
- * A utility to compose multiple refs together
- * Accepts callback refs and RefObject(s)
+ * A utility to compose multiple refs together Accepts callback refs and
+ * RefObject(s)
  */
 function composeRefs<T>(...refs: PossibleRef<T>[]): React.RefCallback<T> {
   return (node) => {
     let hasCleanup = false;
+
     const cleanups = refs.map((ref) => {
       const cleanup = setRef(ref, node);
+
       if (!hasCleanup && typeof cleanup === "function") {
         hasCleanup = true;
       }
+
       return cleanup;
     });
 
@@ -40,6 +43,7 @@ function composeRefs<T>(...refs: PossibleRef<T>[]): React.RefCallback<T> {
       return () => {
         for (let i = 0; i < cleanups.length; i += 1) {
           const cleanup = cleanups[i];
+
           if (typeof cleanup === "function") {
             cleanup();
           } else {
@@ -48,14 +52,15 @@ function composeRefs<T>(...refs: PossibleRef<T>[]): React.RefCallback<T> {
         }
       };
     }
+
     // oxlint-disable-next-line unicorn/no-useless-undefined -- explicitly signal that ref has no cleanup
     return undefined;
   };
 }
 
 /**
- * A custom hook that composes multiple refs
- * Accepts callback refs and RefObject(s)
+ * A custom hook that composes multiple refs Accepts callback refs and
+ * RefObject(s)
  */
 // oxlint-disable react/react-compiler -- refs are intentionally a dynamic dependency list
 // oxlint-disable react-hooks/exhaustive-deps -- every supplied ref is a dependency

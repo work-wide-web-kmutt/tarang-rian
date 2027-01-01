@@ -31,7 +31,7 @@ export function RangeSlider({
     <BaseSlider.Root
       {...props}
       className={cn(
-        "relative flex w-full touch-none select-none items-center",
+        "relative flex w-full touch-none items-center select-none",
         className
       )}
       onValueChange={onValueChange}
@@ -41,13 +41,13 @@ export function RangeSlider({
         <BaseSlider.Track className="relative h-1.5 w-full grow overflow-visible rounded-full bg-muted">
           <BaseSlider.Indicator className="absolute h-full rounded-full bg-primary" />
           <BaseSlider.Thumb
-            className="block size-4 rounded-full border border-primary bg-background shadow-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
+            className="block size-4 rounded-full border border-primary bg-background shadow-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
             getAriaLabel={getAriaLabel}
             getAriaValueText={getAriaValueText}
             index={0}
           />
           <BaseSlider.Thumb
-            className="block size-4 rounded-full border border-primary bg-background shadow-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
+            className="block size-4 rounded-full border border-primary bg-background shadow-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
             getAriaLabel={getAriaLabel}
             getAriaValueText={getAriaValueText}
             index={1}

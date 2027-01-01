@@ -37,6 +37,7 @@ export function AcademicTermSelector({ className }: AcademicTermSelectorProps) {
       semester: course.semester,
       year: course.year,
     }));
+
     const newestCatalogTerm = latestAcademicTerm(catalogTerms);
 
     return availableAcademicTerms(
@@ -70,6 +71,7 @@ export function AcademicTermSelector({ className }: AcademicTermSelectorProps) {
         (candidate) =>
           candidate.year === year && candidate.semester === activeTerm.semester
       ) ?? availableTerms.find((candidate) => candidate.year === year);
+
     if (term) {
       activateTerm(term);
     }

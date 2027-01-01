@@ -41,6 +41,7 @@ export function CourseVaulForm() {
   const { setIsEditing, session } = useCourseVaulContext();
 
   const timeSlots = useMemo(() => getFullDayTimeSlots(), []);
+
   const editSchema = useMemo(
     () =>
       z.object({
@@ -83,6 +84,7 @@ export function CourseVaulForm() {
       if (!session) {
         return;
       }
+
       updateSession(session?.id, {
         courseCode: value.courseCode,
         courseName: value.courseName,
@@ -104,6 +106,7 @@ export function CourseVaulForm() {
     if (!session) {
       return;
     }
+
     form.reset({
       courseCode: session.courseCode,
       courseName: session.courseName,
@@ -127,6 +130,7 @@ export function CourseVaulForm() {
           children={(field) => {
             const isInvalid =
               field.state.meta.isTouched && !field.state.meta.isValid;
+
             return (
               <Field data-invalid={isInvalid}>
                 <FieldLabel htmlFor={field.name}>
@@ -157,6 +161,7 @@ export function CourseVaulForm() {
           children={(field) => {
             const isInvalid =
               field.state.meta.isTouched && !field.state.meta.isValid;
+
             return (
               <Field data-invalid={isInvalid}>
                 <FieldLabel htmlFor={field.name}>
@@ -184,7 +189,7 @@ export function CourseVaulForm() {
           name="courseName"
         />
         {session && (
-          <p className="text-muted-foreground text-sm">
+          <p className="text-sm text-muted-foreground">
             {t("academic.year")} {session.year}, {t("academic.semester")}{" "}
             {session.semester}
           </p>
@@ -194,6 +199,7 @@ export function CourseVaulForm() {
           children={(field) => {
             const isInvalid =
               field.state.meta.isTouched && !field.state.meta.isValid;
+
             return (
               <Field data-invalid={isInvalid}>
                 <FieldLabel htmlFor={field.name}>
@@ -235,7 +241,9 @@ export function CourseVaulForm() {
             children={(field) => {
               const isInvalid =
                 field.state.meta.isTouched && !field.state.meta.isValid;
+
               const { endTime } = form.state.values;
+
               return (
                 <Field className="flex-1" data-invalid={isInvalid}>
                   <FieldLabel htmlFor={field.name}>
@@ -261,6 +269,7 @@ export function CourseVaulForm() {
                         const isDisabled = endTime
                           ? parseTime(time) >= parseTime(endTime)
                           : false;
+
                         return (
                           <SelectItem
                             disabled={isDisabled}
@@ -283,7 +292,9 @@ export function CourseVaulForm() {
             children={(field) => {
               const isInvalid =
                 field.state.meta.isTouched && !field.state.meta.isValid;
+
               const { startTime } = form.state.values;
+
               return (
                 <Field className="flex-1" data-invalid={isInvalid}>
                   <FieldLabel htmlFor={field.name}>
@@ -309,6 +320,7 @@ export function CourseVaulForm() {
                         const isDisabled = startTime
                           ? parseTime(time) <= parseTime(startTime)
                           : false;
+
                         return (
                           <SelectItem
                             disabled={isDisabled}
@@ -332,6 +344,7 @@ export function CourseVaulForm() {
           children={(field) => {
             const isInvalid =
               field.state.meta.isTouched && !field.state.meta.isValid;
+
             return (
               <Field data-invalid={isInvalid}>
                 <FieldLabel htmlFor={field.name}>
@@ -362,6 +375,7 @@ export function CourseVaulForm() {
           children={(field) => {
             const isInvalid =
               field.state.meta.isTouched && !field.state.meta.isValid;
+
             return (
               <Field data-invalid={isInvalid}>
                 <FieldLabel htmlFor={field.name}>

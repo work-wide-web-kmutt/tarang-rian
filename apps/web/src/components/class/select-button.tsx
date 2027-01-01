@@ -27,9 +27,11 @@ export function SelectButton({
     if (isSelected) {
       return deselectLabel ?? label;
     }
+
     if (selectLabel !== undefined && selectLabel !== "") {
       return selectLabel;
     }
+
     return showSelectPrefix ? `${t("courses.select_class")} ${label}` : label;
   }
 

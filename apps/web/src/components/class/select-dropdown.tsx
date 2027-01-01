@@ -45,10 +45,13 @@ export function SelectDropdown({ course }: SelectDropdownProps) {
     if (selectedCount === 0) {
       return t("courses.select_class");
     }
+
     if (selectedCount === 1) {
       const [cls] = selectedClasses;
+
       return formatLabel(cls, t);
     }
+
     return t("courses.selected_count", { count: selectedCount });
   }
 

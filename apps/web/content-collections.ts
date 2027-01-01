@@ -13,6 +13,7 @@ const courses = defineCollection({
     const slug = data._meta.path
       .replace(MD_FILE_EXTENSION_REGEX, "")
       .replaceAll("/", "-");
+
     const normalizedClass =
       data.class?.map((cls) => ({
         ...cls,
@@ -20,6 +21,7 @@ const courses = defineCollection({
           ? cls.instructor
           : [cls.instructor],
       })) ?? [];
+
     return {
       ...data,
       class: normalizedClass,

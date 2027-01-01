@@ -9,6 +9,7 @@ export async function exportAsImage(
   scale = 2
 ): Promise<string> {
   const element = document.querySelector<HTMLElement>(`#${elementId}`);
+
   if (!element) {
     throw new Error("Element not found");
   }
@@ -32,6 +33,7 @@ export async function exportAsImage(
   if (format === "png") {
     return await toPng(element, { ...options, backgroundColor: "transparent" });
   }
+
   // JPG doesn't support transparency, so force white background.
   // This will appear behind the element if the element is transparent.
   return await toJpeg(element, { ...options, backgroundColor: "#ffffff" });
@@ -39,6 +41,7 @@ export async function exportAsImage(
 
 export async function exportAsPdf(elementId: string): Promise<jsPDF> {
   const element = document.querySelector<HTMLElement>(`#${elementId}`);
+
   if (!element) {
     throw new Error("Element not found");
   }
@@ -73,6 +76,7 @@ export async function exportAsPdf(elementId: string): Promise<jsPDF> {
   const y = (pdfHeight - imgHeight) / 2;
 
   pdf.addImage(imgData, "PNG", x, y, imgWidth, imgHeight);
+
   return pdf;
 }
 

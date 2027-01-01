@@ -49,6 +49,7 @@ function matchesSearch(
   courseName: string
 ): boolean {
   const searchLower = searchQuery.toLowerCase();
+
   return (
     searchQuery === "" ||
     courseCode.toLowerCase().includes(searchLower) ||
@@ -62,19 +63,23 @@ function matchesTimeSlot(timeSlotFilter: string, start: string): boolean {
   }
 
   const startHour = Math.trunc(Number(start.split(":")[0]));
+
   return timeSlotFilter === "morning" ? startHour < 12 : startHour >= 12;
 }
 
 function useCommonFilters(): CommonFilters {
   const activeTerm = useActiveAcademicTerm();
+
   const [searchQuery, setSearchQuery] = useQueryState(
     "q",
     parseAsString.withDefault("")
   );
+
   const [dayFilter, setDayFilter] = useQueryState(
     "day",
     parseAsString.withDefault("all")
   );
+
   const [timeSlotFilter, setTimeSlotFilter] = useQueryState(
     "time",
     parseAsString.withDefault("all")
@@ -124,12 +129,14 @@ export function useCourseFilters(): UseCourseFiltersReturn {
         if (!matchesSearch(searchQuery, course.code, course.name)) {
           return false;
         }
+
         if (
           dayFilter !== "all" &&
           !course.class.some((session) => session.day === dayFilter)
         ) {
           return false;
         }
+
         return course.class.some((session) =>
           matchesTimeSlot(timeSlotFilter, session.start)
         );
@@ -154,6 +161,7 @@ export function useSelectedCourseFilters(): UseSelectedFiltersReturn {
     setters,
     timeSlotFilter,
   } = useCommonFilters();
+
   const selected = useSelectedGenElectives();
 
   const activeSessions = useMemo(
@@ -169,9 +177,11 @@ export function useSelectedCourseFilters(): UseSelectedFiltersReturn {
         ) {
           return false;
         }
+
         if (dayFilter !== "all" && session.day !== dayFilter) {
           return false;
         }
+
         return matchesTimeSlot(timeSlotFilter, session.start);
       }),
     [activeSessions, dayFilter, searchQuery, timeSlotFilter]

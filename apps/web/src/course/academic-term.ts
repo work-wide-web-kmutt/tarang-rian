@@ -32,6 +32,7 @@ export function isAcademicTerm(value: unknown): value is AcademicTerm {
   }
 
   const candidate = value as Partial<AcademicTerm>;
+
   return (
     typeof candidate.year === "string" &&
     candidate.year.length > 0 &&
@@ -52,11 +53,13 @@ export function compareAcademicTerms(
   second: AcademicTerm
 ): number {
   const yearDifference = Number(second.year) - Number(first.year);
+
   if (!Number.isNaN(yearDifference) && yearDifference !== 0) {
     return yearDifference;
   }
 
   const yearOrder = second.year.localeCompare(first.year);
+
   if (yearOrder !== 0) {
     return yearOrder;
   }
@@ -68,6 +71,7 @@ export function uniqueAcademicTerms(
   terms: readonly AcademicTerm[]
 ): AcademicTerm[] {
   const unique = new Map<string, AcademicTerm>();
+
   for (const term of terms) {
     if (isAcademicTerm(term)) {
       unique.set(academicTermKey(term), term);
@@ -90,6 +94,7 @@ export function prefilledAcademicTerms(
   yearCount: number = PREFILLED_ACADEMIC_YEAR_COUNT
 ): AcademicTerm[] {
   const numericStartYear = Number(startYear);
+
   if (!Number.isInteger(numericStartYear) || yearCount < 1) {
     return [];
   }

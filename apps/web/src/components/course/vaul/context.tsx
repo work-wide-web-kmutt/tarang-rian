@@ -59,6 +59,7 @@ export function CourseVaulProvider({
     if (shouldOpen) {
       // oxlint-disable-next-line react/react-compiler -- synchronize controlled open state from parent props
       setOpen(true);
+
       if (defaultEditMode) {
         // oxlint-disable-next-line react/react-compiler -- synchronize controlled edit state from parent props
         setIsEditing(true);
@@ -87,6 +88,7 @@ export function CourseVaulProvider({
     if (!session) {
       return;
     }
+
     remove(session.id);
     handleSetOpen(false);
   }, [session, remove, handleSetOpen]);
@@ -126,10 +128,12 @@ export function CourseVaulProvider({
 
 export function useCourseVaulContext() {
   const context = useContext(CourseVaulContext);
+
   if (!context) {
     throw new Error(
       "useCourseVaulContext must be used within CourseVaulProvider"
     );
   }
+
   return context;
 }

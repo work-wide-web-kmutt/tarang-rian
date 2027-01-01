@@ -18,10 +18,12 @@ export const Route = createFileRoute("/(public)/courses/$id")({
   component: CourseDetailPage,
   loader: ({ params }) => {
     const course = allCourses.find((c: Course) => c.slug === params.id);
+
     if (!course) {
       // oxlint-disable-next-line typescript/only-throw-error -- TanStack Router uses notFound() as a control-flow exception
       throw notFound();
     }
+
     return { course };
   },
 });
@@ -39,12 +41,12 @@ function CourseDetailPage() {
 
   return (
     <div className="container mx-auto px-2 pb-20 md:px-12">
-      <div className="relative border-dashed pb-4 after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-screen after:-translate-x-1/2 after:border-border after:border-b-2 after:border-dashed">
+      <div className="relative border-dashed pb-4 after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-screen after:-translate-x-1/2 after:border-b-2 after:border-dashed after:border-border">
         <div className="p-4">
           <DisclaimerAlert />
         </div>
         <div className="mb-4">
-          <h1 className="px-4 font-semibold text-3xl">
+          <h1 className="px-4 text-3xl font-semibold">
             {course.code} — {course.name}
           </h1>
           <p className="px-4 text-muted-foreground">
@@ -57,15 +59,15 @@ function CourseDetailPage() {
       <div className="space-y-0 p-0 md:px-4">
         <section className="px-0 md:px-4">
           <header className="px-4 py-6 md:px-0">
-            <h2 className="font-bold text-xl">{t("courses.course_info")}</h2>
+            <h2 className="text-xl font-bold">{t("courses.course_info")}</h2>
           </header>
           <div className="border-0 md:border">
-            <div className="border-b p-4 font-semibold text-xl">
+            <div className="border-b p-4 text-xl font-semibold">
               <Markdown>
                 {H1_REGEX.exec(course.content)?.groups?.heading ?? ""}
               </Markdown>
             </div>
-            <div className="prose prose-sm dark:prose-invert max-w-none p-4">
+            <div className="prose prose-sm max-w-none p-4 dark:prose-invert">
               <Markdown>{course.content.replace(H1_REGEX, "")}</Markdown>
             </div>
           </div>
@@ -73,7 +75,7 @@ function CourseDetailPage() {
 
         <section className="px-0 md:px-4">
           <header className="px-4 py-6 md:px-0">
-            <h2 className="font-bold text-xl">
+            <h2 className="text-xl font-bold">
               {t("courses.group_section_info")}
             </h2>
           </header>

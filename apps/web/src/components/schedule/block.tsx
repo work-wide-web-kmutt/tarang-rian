@@ -70,6 +70,7 @@ export function SessionBlock({
   }
 
   const { startOffset, span } = position;
+
   const durationHours =
     (parseTime(session.end) - parseTime(session.start)) / 60;
 

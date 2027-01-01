@@ -45,6 +45,7 @@ export function TimeRangeSelector() {
         minStepsBetweenValues={SCHEDULE_TIME_RANGE_LIMITS.minDurationHours}
         onValueChange={(nextValue) => {
           const [startHour, endHour] = nextValue;
+
           if (
             typeof startHour === "number" &&
             typeof endHour === "number" &&
@@ -57,7 +58,7 @@ export function TimeRangeSelector() {
         thumbCollisionBehavior="none"
         value={value}
       />
-      <div className="flex justify-between text-muted-foreground text-xs tabular-nums">
+      <div className="flex justify-between text-xs text-muted-foreground tabular-nums">
         <span>{formatScheduleHour(SCHEDULE_TIME_RANGE_LIMITS.minHour)}</span>
         <span>{formatScheduleHour(SCHEDULE_TIME_RANGE_LIMITS.maxHour)}</span>
       </div>

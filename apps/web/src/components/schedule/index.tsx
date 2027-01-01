@@ -130,23 +130,29 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
   const size = useScheduleSize();
   const timeRange = useScheduleTimeRange();
   const timeSlots = getScheduleTimeSlots(timeRange);
+
   const { cellSize, dayColumnWidth, rowHeight, textClass, subTextClass } =
     SCHEDULE_SIZE[size];
+
   const minWidth = dayColumnWidth + timeSlots.length * cellSize + 2;
   const { t } = useTranslation();
 
   const [openClassKey, setOpenClassKey] = useState<string | null>(null);
   const [newClassKey, setNewClassKey] = useState<string | null>(null);
   const [dragState, setDragState] = useState<DragState | null>(null);
+
   const [activeSession, setActiveSession] =
     useState<SelectedClassSession | null>(null);
+
   const [snappedPreview, setSnappedPreview] = useState<SnappedPreview | null>(
     null
   );
+
   const [dragOverPosition, setDragOverPosition] = useState<{
     x: number;
     y: number;
   } | null>(null);
+
   const dragStartRef = useRef<{
     day: string;
     timeColIndex: number;
@@ -154,6 +160,7 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
   } | null>(null);
 
   const [resizeState, setResizeState] = useState<ResizeState | null>(null);
+
   const [resizePreview, setResizePreview] = useState<ResizePreview | null>(
     null
   );
@@ -186,11 +193,13 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
         dayColumnWidth,
         timeRange
       );
+
       if (!dayRowInfo || dayRowInfo.day !== resizeState.session.day) {
         return;
       }
 
       const { timeColIndex, cellX } = dayRowInfo;
+
       const { slotIndex } = get30MinuteSlotFromPosition(
         cellX,
         cellSize,
@@ -206,6 +215,7 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
       );
 
       const position = getTimeSlotPosition(newStart, newEnd, timeRange);
+
       if (!position) {
         return;
       }
@@ -280,6 +290,7 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
     if (!activeSession) {
       return;
     }
+
     const session = activeSession;
 
     function handleGlobalPointerMove(e: PointerEvent): void {
@@ -293,10 +304,12 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
       if (!dayRowInfo) {
         setSnappedPreview(null);
         setDragOverPosition({ x: e.clientX, y: e.clientY });
+
         return;
       }
 
       const { day, timeColIndex, cellX } = dayRowInfo;
+
       const { slotIndex } = get30MinuteSlotFromPosition(
         cellX,
         cellSize,
@@ -312,8 +325,10 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
       );
 
       const position = getTimeSlotPosition(newStart, newEnd, timeRange);
+
       if (!position) {
         setSnappedPreview(null);
+
         return;
       }
 
@@ -356,6 +371,7 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
       cellSize,
       dayColumnWidth
     );
+
     if (!position) {
       return;
     }
@@ -375,8 +391,10 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
     );
 
     const positionPreview = getTimeSlotPosition(newStart, newEnd, timeRange);
+
     if (!positionPreview) {
       setSnappedPreview(null);
+
       return;
     }
 
@@ -404,6 +422,7 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
       cellSize,
       dayColumnWidth
     );
+
     if (!position) {
       return;
     }
@@ -430,12 +449,15 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
       !hasClientPosition(event.activatorEvent)
     ) {
       setSnappedPreview(null);
+
       return;
     }
 
     const parsed = parseOverId(String(over.id));
+
     if (!parsed) {
       setSnappedPreview(null);
+
       return;
     }
 
@@ -485,6 +507,7 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
       cellSize,
       dayColumnWidth
     );
+
     if (!position) {
       return null;
     }
@@ -521,6 +544,7 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
 
     if (!over) {
       resetDragState();
+
       return;
     }
 
@@ -528,17 +552,21 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
 
     if (sessionData === null) {
       resetDragState();
+
       return;
     }
 
     const parsed = parseOverId(String(over.id));
+
     if (!parsed) {
       resetDragState();
+
       return;
     }
 
     const { day, timeColIndex } = parsed;
     let mouseEvent: MousePosition | null = null;
+
     if (dragOverPosition !== null) {
       mouseEvent = {
         clientX: dragOverPosition.x,
@@ -557,6 +585,7 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
 
     if (!finalPosition) {
       resetDragState();
+
       return;
     }
 
@@ -610,6 +639,7 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
 
     const rect = e.currentTarget.getBoundingClientRect();
     const x = e.clientX - rect.left;
+
     const { slotIndex } = get30MinuteSlotFromPosition(
       x,
       cellSize,
@@ -632,6 +662,7 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
     }
 
     const dayRow = e.currentTarget.closest<HTMLElement>("[data-day-row]");
+
     if (dayRow === null) {
       return;
     }
@@ -644,11 +675,13 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
     }
 
     const timeColIndex = Math.floor(x / cellSize);
+
     if (timeColIndex < 0 || timeColIndex >= timeSlots.length) {
       return;
     }
 
     const cellX = x - timeColIndex * cellSize;
+
     const { slotIndex } = get30MinuteSlotFromPosition(
       cellX,
       cellSize,
@@ -674,6 +707,7 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
     if (!(dragState && dragStartRef.current)) {
       dragStartRef.current = null;
       setDragState(null);
+
       return;
     }
 
@@ -681,6 +715,7 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
     if (openClassKey !== null) {
       dragStartRef.current = null;
       setDragState(null);
+
       return;
     }
 
@@ -719,12 +754,12 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
             gridTemplateColumns: `${dayColumnWidth}px repeat(${timeSlots.length}, ${cellSize}px)`,
           }}
         >
-          <div className="sticky left-0 z-10 border-border border-r bg-muted p-2 text-center font-medium text-muted-foreground text-xs">
+          <div className="sticky left-0 z-10 border-r border-border bg-muted p-2 text-center text-xs font-medium text-muted-foreground">
             {t("days_time.day")}
           </div>
           {timeSlots.map((time) => (
             <div
-              className="border-border border-r bg-muted/50 p-2 text-center font-medium text-muted-foreground text-xs last:border-r-0"
+              className="border-r border-border bg-muted/50 p-2 text-center text-xs font-medium text-muted-foreground last:border-r-0"
               key={time}
             >
               {time}
@@ -734,14 +769,14 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
 
         <div
           className={cn(
-            "border-border border-r border-b border-l",
+            "border-r border-b border-l border-border",
             styles?.borderBottom
           )}
         >
           {DAYS.map((day) => (
             <div
               className={cn(
-                "grid border-border border-b last:border-b-0",
+                "grid border-b border-border last:border-b-0",
                 dragState && "cursor-crosshair select-none"
               )}
               data-day-row={day}
@@ -754,7 +789,7 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
               }}
             >
               <div
-                className="sticky left-0 z-40 flex items-center justify-center border-border border-r bg-muted font-medium text-muted-foreground text-xs"
+                className="sticky left-0 z-40 flex items-center justify-center border-r border-border bg-muted text-xs font-medium text-muted-foreground"
                 data-day-label
               >
                 {t(`days_short.${day.toLowerCase()}`)}
@@ -766,16 +801,18 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
                   sessions,
                   timeRange
                 );
+
                 const firstColClasses = cellClasses.filter((session) =>
                   isFirstCol(session, timeColIndex, timeRange)
                 );
+
                 const dropId = `${day}-${timeColIndex}`;
 
                 return (
                   <DroppableCell id={dropId} key={dropId}>
                     <div
                       aria-label={`${t(`days_time.${day.toLowerCase()}`)} ${time} - ${t("schedule.drag_to_create")}`}
-                      className="relative touch-none border-border border-r bg-background last:border-r-0"
+                      className="relative touch-none border-r border-border bg-background last:border-r-0"
                       onPointerDown={(e) => {
                         handlePointerDown(e, day, timeColIndex);
                       }}
@@ -783,6 +820,7 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
                     >
                       {firstColClasses.map((session) => {
                         const classKey = getClassKey(session);
+
                         const isResizingThis =
                           resizeState?.session.id === session.id;
 
@@ -793,6 +831,7 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
 
                         function handleOpenChange(key: string | null): void {
                           setOpenClassKey(key);
+
                           if (key === null) {
                             setNewClassKey(null);
                           }
@@ -830,7 +869,7 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
                         resizePreview.session.day === day &&
                         timeColIndex === resizePreview.startCol && (
                           <div
-                            className={`absolute inset-y-0 z-30 m-0.5 cursor-ew-resize select-none rounded border border-primary bg-primary p-1.5 ${textClass}`}
+                            className={`absolute inset-y-0 z-30 m-0.5 cursor-ew-resize rounded border border-primary bg-primary p-1.5 select-none ${textClass}`}
                             style={{
                               left: `${resizePreview.startOffset * 100}%`,
                               width: `calc(${resizePreview.span * 100}% - 0.25rem)`,
@@ -867,18 +906,22 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
                             dragState.startSlot,
                             dragState.endSlot
                           );
+
                           const endSlot = Math.max(
                             dragState.startSlot,
                             dragState.endSlot
                           );
+
                           const startTime = getTimeFrom30MinuteSlot(
                             startSlot,
                             timeRange
                           );
+
                           const endTime = getTimeFrom30MinuteSlot(
                             endSlot + 1,
                             timeRange
                           );
+
                           const position = getTimeSlotPosition(
                             startTime,
                             endTime,
@@ -888,7 +931,7 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
                           if (position && timeColIndex === position.startCol) {
                             return (
                               <div
-                                className={`absolute inset-y-0 z-30 m-0.5 select-none rounded border border-primary border-dashed bg-primary/20 p-1.5 ${textClass}`}
+                                className={`absolute inset-y-0 z-30 m-0.5 rounded border border-dashed border-primary bg-primary/20 p-1.5 select-none ${textClass}`}
                                 style={{
                                   left: `${position.startOffset * 100}%`,
                                   width: `calc(${position.span * 100}% - 0.25rem)`,
@@ -907,6 +950,7 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
                               </div>
                             );
                           }
+
                           return null;
                         })()}
                       {/* Drag (move) preview */}
@@ -914,7 +958,7 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
                         snappedPreview.day === day &&
                         timeColIndex === snappedPreview.startCol && (
                           <div
-                            className={`absolute inset-y-0 z-30 m-0.5 select-none rounded border border-primary border-dashed bg-primary/20 p-1.5 ${textClass}`}
+                            className={`absolute inset-y-0 z-30 m-0.5 rounded border border-dashed border-primary bg-primary/20 p-1.5 select-none ${textClass}`}
                             style={{
                               left: `${snappedPreview.startOffset * 100}%`,
                               width: `calc(${snappedPreview.span * 100}% - 0.25rem)`,

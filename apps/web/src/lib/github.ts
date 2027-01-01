@@ -36,5 +36,6 @@ export async function fetchLatestCommit(): Promise<GitHubCommit> {
   }
 
   const data: unknown = await response.json();
+
   return githubCommitSchema.parse(data);
 }

@@ -29,6 +29,7 @@ function isScheduleDay(value: string): value is (typeof DAYS)[number] {
 function formatMinutes(totalMinutes: number): string {
   const hours = Math.floor(totalMinutes / 60);
   const minutes = totalMinutes % 60;
+
   return `${hours.toString().padStart(2, "0")}:${minutes.toString().padStart(2, "0")}`;
 }
 
@@ -69,6 +70,7 @@ export function getTimeSlotPosition(
   range: ScheduleTimeRange = DEFAULT_SCHEDULE_TIME_RANGE
 ): TimeSlotPosition | null {
   const normalizedRange = normalizeScheduleTimeRange(range);
+
   const visibleInterval = getVisibleSessionInterval(
     start,
     end,
@@ -145,6 +147,7 @@ export function get30MinuteSlotFromPosition(
   const halfSlot = xPercent < 0.5 ? 0 : 1;
   const slotIndex = timeColIndex * 2 + halfSlot;
   const time = getTimeFrom30MinuteSlot(slotIndex, range);
+
   return { slotIndex, time };
 }
 
@@ -153,8 +156,10 @@ export function getTimeFrom30MinuteSlot(
   range: ScheduleTimeRange = DEFAULT_SCHEDULE_TIME_RANGE
 ): string {
   const normalizedRange = normalizeScheduleTimeRange(range);
+
   const totalMinutes =
     normalizedRange.startHour * 60 + slotIndex * SLOT_DURATION_MINUTES;
+
   return formatMinutes(totalMinutes);
 }
 
@@ -172,6 +177,7 @@ export function calculateSnappedPreview(
   const endMinutes = parseTime(session.end);
   const duration = endMinutes - startMinutes;
   const normalizedRange = normalizeScheduleTimeRange(range);
+
   const newStartMinutes =
     normalizedRange.startHour * 60 + targetSlotIndex * SLOT_DURATION_MINUTES;
 
@@ -224,6 +230,7 @@ export function findDayRowFromMousePosition(
     }
 
     const cellX = x - timeColIndex * cellSize;
+
     return { cellX, day, timeColIndex };
   }
 
@@ -267,6 +274,7 @@ export function getMousePositionInDayRow(
   }
 
   const cellX = x - timeColIndex * cellSize;
+
   return { cellX, x };
 }
 
@@ -282,11 +290,13 @@ export function getClassesForCell(
     }
 
     const position = getTimeSlotPosition(session.start, session.end, range);
+
     if (!position) {
       return false;
     }
 
     const endCol = position.startCol + position.span;
+
     return (
       timeColIndex >= position.startCol && timeColIndex < Math.ceil(endCol)
     );
@@ -299,6 +309,7 @@ export function isFirstCol(
   range: ScheduleTimeRange = DEFAULT_SCHEDULE_TIME_RANGE
 ): boolean {
   const position = getTimeSlotPosition(session.start, session.end, range);
+
   return position !== null && timeColIndex === position.startCol;
 }
 
@@ -320,12 +331,14 @@ export function calculateResizePreview(
   if (edge === "left") {
     newStartMinutes =
       rangeStartMinutes + targetSlotIndex * SLOT_DURATION_MINUTES;
+
     if (newEndMinutes - newStartMinutes < minDuration) {
       newStartMinutes = newEndMinutes - minDuration;
     }
   } else {
     newEndMinutes =
       rangeStartMinutes + (targetSlotIndex + 1) * SLOT_DURATION_MINUTES;
+
     if (newEndMinutes - newStartMinutes < minDuration) {
       newEndMinutes = newStartMinutes + minDuration;
     }

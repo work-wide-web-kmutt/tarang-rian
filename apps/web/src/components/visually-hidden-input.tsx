@@ -13,12 +13,15 @@ function serializeValue(
   if (isCheckInput) {
     return checked;
   }
+
   if (typeof value === "object" && value !== null) {
     return JSON.stringify(value);
   }
+
   if (typeof value === "string") {
     return value;
   }
+
   return undefined;
 }
 
@@ -70,6 +73,7 @@ function VisuallyHiddenInput<T = InputValue>(
     () => type === "checkbox" || type === "radio" || type === "switch",
     [type]
   );
+
   const inputRef = useRef<HTMLInputElement>(null);
 
   const prevValueRef = useRef<{
@@ -82,10 +86,12 @@ function VisuallyHiddenInput<T = InputValue>(
 
   const prevValue = useMemo(() => {
     const currentValue = isCheckInput ? checked : value;
+
     if (prevValueRef.current.value !== currentValue) {
       prevValueRef.current.previous = prevValueRef.current.value;
       prevValueRef.current.value = currentValue;
     }
+
     return prevValueRef.current.previous;
   }, [isCheckInput, value, checked]);
 
@@ -97,6 +103,7 @@ function VisuallyHiddenInput<T = InputValue>(
   useLayoutEffect(() => {
     if (!control) {
       setControlSize({});
+
       return;
     }
 
@@ -120,6 +127,7 @@ function VisuallyHiddenInput<T = InputValue>(
       let height: number;
 
       const [borderSize] = entry.borderBoxSize;
+
       if (borderSize === undefined) {
         width = control.offsetWidth;
         height = control.offsetHeight;
@@ -132,6 +140,7 @@ function VisuallyHiddenInput<T = InputValue>(
     });
 
     resizeObserver.observe(control, { box: "border-box" });
+
     // oxlint-disable-next-line typescript/consistent-return -- effect cleanup is returned only after observer setup
     return () => {
       resizeObserver.disconnect();
@@ -140,11 +149,13 @@ function VisuallyHiddenInput<T = InputValue>(
 
   useEffect(() => {
     const input = inputRef.current;
+
     if (!input) {
       return;
     }
 
     const currentValue = isCheckInput ? checked : value;
+
     if (prevValue === currentValue) {
       return;
     }

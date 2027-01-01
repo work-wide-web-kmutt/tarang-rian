@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vite-plus/test";
+import { describe, expect, it } from "vite-plus/test";
 
 import {
   academicTermKey,
@@ -11,7 +11,7 @@ import {
 import type { AcademicTerm } from "@/course/academic-term";
 
 describe("academic terms", () => {
-  test("deduplicates catalog and archived terms", () => {
+  it("deduplicates catalog and archived terms", () => {
     const terms: AcademicTerm[] = [
       { semester: "1", year: "2025" },
       { semester: "2", year: "2025" },
@@ -26,7 +26,7 @@ describe("academic terms", () => {
     ]);
   });
 
-  test("sorts semesters newest-first as S, 2, 1", () => {
+  it("sorts semesters newest-first as S, 2, 1", () => {
     expect(
       [
         { semester: "1" as const, year: "2025" },
@@ -44,11 +44,11 @@ describe("academic terms", () => {
     });
   });
 
-  test("uses stable term key", () => {
+  it("uses stable term key", () => {
     expect(academicTermKey({ semester: "2", year: "2025" })).toBe("2025-2");
   });
 
-  test("includes catalog, archived, and active terms in selector options", () => {
+  it("includes catalog, archived, and active terms in selector options", () => {
     expect(
       availableAcademicTerms(
         [{ semester: "2", year: "2025" }],
@@ -62,7 +62,7 @@ describe("academic terms", () => {
     ]);
   });
 
-  test("prefills future academic years with all semesters", () => {
+  it("prefills future academic years with all semesters", () => {
     expect(prefilledAcademicTerms("2025", 2)).toEqual([
       { semester: "1", year: "2025" },
       { semester: "2", year: "2025" },
