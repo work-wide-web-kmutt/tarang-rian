@@ -15,13 +15,20 @@ These instructions apply to `apps/web` and supplement repository-root guidance.
 - `src/components`: feature and shared UI components.
 - `src/components/ui`: reusable shadcn-style primitives.
 - `src/stores`: client state and persistence.
-- `src/course`: course models, schemas, and academic-term logic.
+- `src/course`: course data, schema, allowed tags, and academic-term logic.
 - `src/lib`: shared utilities, parsing, i18n, and integrations.
 - `src/constants`: stable schedule and UI constants.
 - `src/locales`: English and Thai translations.
-- `scripts/generate-content-collections.ts`: content-collection generation.
+- `scripts/generate-content-collections.ts`: content-collection generation; fails on an invalid course file.
 
 Keep domain logic in the closest domain module. Keep route components focused on composition and data flow. Reuse existing schedule positioning, snapping, and normalization utilities instead of duplicating them.
+
+## Course Data
+
+- Contributors own `src/course/<year>/<semester>/*.md` through pull requests. `docs/add-a-course.md` is their guide; update it with any change to the format.
+- `src/course/example.md` is the template they copy. It belongs to no term and is read through `exampleCourse`, never `allCourses`.
+- A saved session can outlive its course, so never assume `allCourses` contains it.
+- `currentAcademicTerm` is the only mapping from a date to a term.
 
 ## Existing Patterns
 
