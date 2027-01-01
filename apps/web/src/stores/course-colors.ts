@@ -5,6 +5,7 @@ import type { StateStorage } from "zustand/middleware";
 
 import { COURSE_COLORS } from "@/constants/schedule";
 import { academicTermKey, termFromSession } from "@/course/academic-term";
+import { RENAMED_COURSES } from "@/course/renamed-courses";
 import {
   getSelectedSessions,
   subscribeToSelectedSessions,
@@ -44,7 +45,8 @@ function courseKey(session: SelectedClassSession): string {
   return `${session.courseCode}|${session.courseName}`;
 }
 
-// Colors saved before names were part of the key are under the code alone.
+// Colors saved before a course was renamed are under its old name, and those
+// saved before names were part of the key are under the code alone.
 // Course codes are free text, so only own keys count: "constructor" is a valid code.
 function findColorIndex(
   assignments: CourseColorAssignments,
@@ -56,8 +58,12 @@ function findColorIndex(
     return undefined;
   }
 
-  const savedKey = [courseKey(session), session.courseCode].find((key) =>
-    Object.hasOwn(colors, key)
+  const oldKeys = [...RENAMED_COURSES].flatMap(([oldName, newName]) =>
+    newName === session.courseName ? [`${session.courseCode}|${oldName}`] : []
+  );
+
+  const savedKey = [courseKey(session), ...oldKeys, session.courseCode].find(
+    (key) => Object.hasOwn(colors, key)
   );
 
   return savedKey === undefined ? undefined : colors[savedKey];

@@ -1,6 +1,6 @@
 ---
 code: "CPE393"
-name: "Special Topic III: Hardware Systems and …"
+name: "Special Topic III: Hardware Systems"
 year: "2026"
 semester: "2"
 tags: ["cpe-elective-2026-2"]
@@ -17,6 +17,6 @@ class:
     instructor: ["Aj. Chawisorn Samrit"]
 ---
 
-# CPE393 Special Topic III: Hardware Systems and …
+# CPE393 Special Topic III: Hardware Systems
 
 For full details, please refer to the official course information from the department.

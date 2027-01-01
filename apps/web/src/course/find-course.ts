@@ -7,19 +7,6 @@ type CourseIdentity = Pick<
   "code" | "name" | "semester" | "year"
 >;
 
-const CUT_OFF_MARK = "…";
-
-/**
- * Some names were published cut off, ending with "…", and completed later. A
- * class saved under the cut-off name matches the name that continues it.
- */
-function completesCutOffName(courseName: string, savedName: string): boolean {
-  return (
-    savedName.endsWith(CUT_OFF_MARK) &&
-    courseName.startsWith(savedName.slice(0, -CUT_OFF_MARK.length))
-  );
-}
-
 /**
  * The course a saved class came from. Courses in a term can share a code, and
  * then the name decides. Otherwise the code is enough, so a class saved before
@@ -38,10 +25,7 @@ export function findSessionCourse<Course extends CourseIdentity>(
   );
 
   return sameCode.length > 1
-    ? (sameCode.find((course) => course.name === session.courseName) ??
-        sameCode.find((course) =>
-          completesCutOffName(course.name, session.courseName)
-        ))
+    ? sameCode.find((course) => course.name === session.courseName)
     : sameCode[0];
 }
 
