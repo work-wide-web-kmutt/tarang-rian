@@ -82,8 +82,8 @@
       },
       "devDependencies": {
         "@tarang-rian/config": "workspace:*",
-        "@types/node": "catalog:",
         "typescript": "catalog:",
+        "vite": "catalog:",
       },
     },
   },

@@ -31,6 +31,7 @@ export function isAcademicTerm(value: unknown): value is AcademicTerm {
     return false;
   }
 
+  // SAFETY: value is a non-null object, and every field is validated below.
   const candidate = value as Partial<AcademicTerm>;
 
   return (

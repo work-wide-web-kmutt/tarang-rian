@@ -42,14 +42,14 @@ export function SelectDropdown({ course }: SelectDropdownProps) {
   const selectedCount = selectedClasses.length;
 
   function getButtonLabel(): string {
-    if (selectedCount === 0) {
+    const [firstSelected] = selectedClasses;
+
+    if (firstSelected === undefined) {
       return t("courses.select_class");
     }
 
     if (selectedCount === 1) {
-      const [cls] = selectedClasses;
-
-      return formatLabel(cls, t);
+      return formatLabel(firstSelected, t);
     }
 
     return t("courses.selected_count", { count: selectedCount });

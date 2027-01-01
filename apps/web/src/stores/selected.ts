@@ -159,6 +159,7 @@ export function normalizeSelectedSession(
     return null;
   }
 
+  // SAFETY: session is a non-null object, and every field is validated below.
   const candidate = session as Partial<SelectedClassSession>;
   const year = normalizeSessionYear(candidate.year, fallbackTerm.year);
 
@@ -196,9 +197,9 @@ export function normalizeSessions(
   sessions: unknown[],
   fallbackTerm: AcademicTerm = getFallbackTerm()
 ): SelectedClassSession[] {
-  return sessions
-    .map((session) => normalizeSelectedSession(session, fallbackTerm))
-    .filter((session): session is SelectedClassSession => session !== null);
+  return sessions.flatMap(
+    (session) => normalizeSelectedSession(session, fallbackTerm) ?? []
+  );
 }
 
 export function importSessionsForTerm(

@@ -36,11 +36,33 @@ export default defineConfig({
     ],
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     options: {
+      reportUnusedDisableDirectives: "error",
       typeAware: true,
       typeCheck: true,
     },
+    overrides: [
+      {
+        // These modules narrow values the app does not control: persisted
+        // storage, imported files, and refs or form values of any shape.
+        files: [
+          "apps/web/src/components/schedule/export/import-dialog.tsx",
+          "apps/web/src/components/schedule/settings/time-range-selector.tsx",
+          "apps/web/src/components/visually-hidden-input.tsx",
+          "apps/web/src/constants/times.ts",
+          "apps/web/src/lib/compose-refs.ts",
+          "apps/web/src/stores/**",
+        ],
+        rules: {
+          "anti-slop/no-runtime-typeof": "off",
+          "anti-slop/no-unknown-parameters": "off",
+        },
+      },
+    ],
     rules: {
       "func-style": ["error", "declaration"],
+      // UI primitives use group roles and forward clicks to their input.
+      "jsx-a11y/no-noninteractive-element-interactions": "off",
+      "jsx-a11y/prefer-tag-over-role": "off",
       "no-restricted-imports": [
         "error",
         {
@@ -54,6 +76,8 @@ export default defineConfig({
         },
       ],
       "no-use-before-define": ["error", { functions: false }],
+      // TanStack Form passes its render function through the children prop.
+      "react/no-children-prop": "off",
       "vite-plus/prefer-vite-plus-imports": "error",
     },
   },

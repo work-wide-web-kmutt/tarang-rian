@@ -261,6 +261,14 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
     };
   }, [resizeState, handleResizePointerMove, handleResizePointerUp]);
 
+  function handleOpenChange(key: string | null): void {
+    setOpenClassKey(key);
+
+    if (key === null) {
+      setNewClassKey(null);
+    }
+  }
+
   function handleResizeStart(
     session: SelectedClassSession,
     edge: "left" | "right"
@@ -827,14 +835,6 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
                         // Hide the block being resized - we'll show a preview instead
                         if (isResizingThis) {
                           return null;
-                        }
-
-                        function handleOpenChange(key: string | null): void {
-                          setOpenClassKey(key);
-
-                          if (key === null) {
-                            setNewClassKey(null);
-                          }
                         }
 
                         return session.type === "custom" ? (

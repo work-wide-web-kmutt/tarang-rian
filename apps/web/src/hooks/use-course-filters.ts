@@ -117,9 +117,9 @@ export function useCourseFilters(): UseCourseFiltersReturn {
 
   const activeCourses = useMemo(
     () =>
-      [...allCourses]
+      allCourses
         .filter((course) => sameAcademicTerm(course, activeTerm))
-        .sort((first, second) => first.code.localeCompare(second.code)),
+        .toSorted((first, second) => first.code.localeCompare(second.code)),
     [activeTerm]
   );
 

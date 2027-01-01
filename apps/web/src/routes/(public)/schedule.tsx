@@ -11,6 +11,7 @@ import { ScheduleImportDialog } from "@/components/schedule/export/import-dialog
 import { SelectedCourseCard } from "@/components/schedule/selected-course-card";
 import { ScheduleSettings } from "@/components/schedule/settings";
 import { useSelectedCourseFilters } from "@/hooks/use-course-filters";
+import { parseTime } from "@/lib/parser/time";
 import { useActiveAcademicTerm } from "@/stores/academic-context";
 import { useActiveSelectedSessions } from "@/stores/selected";
 
@@ -31,9 +32,7 @@ function SelectedCoursesPage() {
     let total = 0;
 
     for (const session of selected) {
-      const [startH, startM] = session.start.split(":").map(Number);
-      const [endH, endM] = session.end.split(":").map(Number);
-      total += endH - startH + (endM - startM) / 60;
+      total += (parseTime(session.end) - parseTime(session.start)) / 60;
     }
 
     return total;

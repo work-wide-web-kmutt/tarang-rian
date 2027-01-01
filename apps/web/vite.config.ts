@@ -6,6 +6,10 @@ import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, lazyPlugins } from "vite-plus";
 
+// Both tasks rewrite the generated collections, and Tailwind scans the build
+// output. The course files and config behind them are still tracked.
+const taskInputs = [{ auto: true }, "!.content-collections/**", "!dist/**"];
+
 export default defineConfig({
   plugins: lazyPlugins(() => [
     tailwindcss(),
@@ -20,9 +24,9 @@ export default defineConfig({
   },
   run: {
     tasks: {
-      build: "vp build",
+      build: { cache: { input: taskInputs }, command: "vp build" },
       generate: "node scripts/generate-content-collections.ts",
-      test: "vp test run",
+      test: { cache: { input: taskInputs }, command: "vp test run" },
     },
   },
   server: {

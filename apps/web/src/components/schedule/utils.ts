@@ -17,6 +17,20 @@ export interface TimeSlotPosition {
   endOffset: number;
 }
 
+interface TimeSlot {
+  slotIndex: number;
+  time: string;
+}
+
+interface PreviewTimes {
+  newStart: string;
+  newEnd: string;
+}
+
+interface ResizePreviewTimes extends PreviewTimes {
+  isValid: boolean;
+}
+
 interface VisibleSessionInterval {
   startMinutes: number;
   endMinutes: number;
@@ -142,7 +156,7 @@ export function get30MinuteSlotFromPosition(
   cellWidth: number,
   timeColIndex: number,
   range: ScheduleTimeRange = DEFAULT_SCHEDULE_TIME_RANGE
-): { slotIndex: number; time: string } {
+): TimeSlot {
   const xPercent = x / cellWidth;
   const halfSlot = xPercent < 0.5 ? 0 : 1;
   const slotIndex = timeColIndex * 2 + halfSlot;
@@ -172,7 +186,7 @@ export function calculateSnappedPreview(
   _targetDay: GenElectiveOption["class"][number]["day"],
   targetSlotIndex: number,
   range: ScheduleTimeRange = DEFAULT_SCHEDULE_TIME_RANGE
-): { newStart: string; newEnd: string } {
+): PreviewTimes {
   const startMinutes = parseTime(session.start);
   const endMinutes = parseTime(session.end);
   const duration = endMinutes - startMinutes;
@@ -241,7 +255,7 @@ export function parseOverId(overId: string): {
   day: (typeof DAYS)[number];
   timeColIndex: number;
 } | null {
-  const [day, timeColIndexStr] = overId.split("-");
+  const [day = "", timeColIndexStr] = overId.split("-");
   const timeColIndex = Math.trunc(Number(timeColIndexStr));
 
   if (Number.isNaN(timeColIndex) || !isScheduleDay(day)) {
@@ -318,7 +332,7 @@ export function calculateResizePreview(
   edge: "left" | "right",
   targetSlotIndex: number,
   range: ScheduleTimeRange = DEFAULT_SCHEDULE_TIME_RANGE
-): { newStart: string; newEnd: string; isValid: boolean } {
+): ResizePreviewTimes {
   const startMinutes = parseTime(session.start);
   const endMinutes = parseTime(session.end);
   const minDuration = SLOT_DURATION_MINUTES;

@@ -86,7 +86,6 @@ export function ScheduleSettings({
                 setSearchQuery(e.target.value);
               }}
               placeholder={t("settings.search_placeholder")}
-              role="searchbox"
               type="search"
               value={searchQuery}
             />

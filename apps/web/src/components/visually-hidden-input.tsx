@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, InputHTMLAttributes } from "react";
 
-// oxlint-disable react/react-compiler -- this low-level bridge intentionally reads refs and measures DOM synchronously
+// oxlint-disable react/refs, react/set-state-in-effect -- this low-level bridge intentionally reads refs and measures DOM synchronously
 
 type InputValue = string[] | string;
 
@@ -42,7 +42,7 @@ function dispatchInputEvent(
   }
 
   const event = new Event(eventType, { bubbles });
-  Reflect.apply(setter, input, [serializedValue]);
+  setter.call(input, serializedValue);
   input.dispatchEvent(event);
 }
 
@@ -117,11 +117,11 @@ function VisuallyHiddenInput<T = InputValue>(
     }
 
     const resizeObserver = new ResizeObserver((entries) => {
-      if (entries.length === 0) {
+      const [entry] = entries;
+
+      if (entry === undefined) {
         return;
       }
-
-      const [entry] = entries;
 
       let width: number;
       let height: number;
@@ -176,9 +176,7 @@ function VisuallyHiddenInput<T = InputValue>(
   const composedStyle = useMemo<CSSProperties>(
     () => ({
       ...style,
-      ...(controlSize.width !== undefined && controlSize.height !== undefined
-        ? controlSize
-        : {}),
+      ...controlSize,
       border: 0,
       clipPath: "inset(50%)",
       height: "1px",
@@ -207,4 +205,4 @@ function VisuallyHiddenInput<T = InputValue>(
 
 export { VisuallyHiddenInput };
 
-// oxlint-enable react/react-compiler
+// oxlint-enable react/refs, react/set-state-in-effect

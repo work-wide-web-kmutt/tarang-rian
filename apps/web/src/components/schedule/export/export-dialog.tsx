@@ -119,9 +119,9 @@ export function ScheduleExportDialog({
     } catch (error) {
       console.error(error);
       toast.error(t("export.error"));
-    } finally {
-      setIsExporting(false);
     }
+
+    setIsExporting(false);
   }
 
   async function handleCopyToClipboard(): Promise<void> {

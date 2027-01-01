@@ -79,7 +79,7 @@ describe("selected schedule migration and term isolation", () => {
       throw new Error("Expected migrated storage value");
     }
 
-    expect(JSON.parse(prePersist)).toEqual({
+    expect(JSON.parse(prePersist)).toStrictEqual({
       state: { selected: [] },
       version: 0,
     });

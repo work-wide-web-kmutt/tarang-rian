@@ -27,6 +27,7 @@ export type PersistedScheduleSettings = Pick<
 export function migrateScheduleSettings(
   persistedState: unknown
 ): PersistedScheduleSettings {
+  // SAFETY: the state is a non-null object, and every field is validated below.
   const persisted =
     persistedState !== null && typeof persistedState === "object"
       ? (persistedState as Partial<PersistedScheduleSettings>)

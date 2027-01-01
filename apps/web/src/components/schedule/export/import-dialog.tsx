@@ -2,7 +2,7 @@ import { FileUp, Upload } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import z from "zod";
+import { z } from "zod";
 
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
@@ -89,6 +89,18 @@ export function ScheduleImportDialog({
     }
   }
 
+  function resetState(): void {
+    setSessions([]);
+    setFileName(null);
+    setError(null);
+    setPastedJson("");
+    setActiveTab("paste");
+
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  }
+
   async function handleFileChange(
     e: React.ChangeEvent<HTMLInputElement>
   ): Promise<void> {
@@ -122,18 +134,6 @@ export function ScheduleImportDialog({
       resetState();
     } catch {
       toast.error(t("import.error"));
-    }
-  }
-
-  function resetState(): void {
-    setSessions([]);
-    setFileName(null);
-    setError(null);
-    setPastedJson("");
-    setActiveTab("paste");
-
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
     }
   }
 

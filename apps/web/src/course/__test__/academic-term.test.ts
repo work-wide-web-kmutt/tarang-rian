@@ -19,7 +19,7 @@ describe("academic terms", () => {
       { semester: "S", year: "2024" },
     ];
 
-    expect(uniqueAcademicTerms(terms)).toEqual([
+    expect(uniqueAcademicTerms(terms)).toStrictEqual([
       { semester: "2", year: "2025" },
       { semester: "1", year: "2025" },
       { semester: "S", year: "2024" },
@@ -33,15 +33,17 @@ describe("academic terms", () => {
         { semester: "S" as const, year: "2025" },
         { semester: "2" as const, year: "2025" },
       ].toSorted(compareAcademicTerms)
-    ).toEqual([
+    ).toStrictEqual([
       { semester: "S", year: "2025" },
       { semester: "2", year: "2025" },
       { semester: "1", year: "2025" },
     ]);
-    expect(latestAcademicTerm([{ semester: "2", year: "2023" }])).toEqual({
-      semester: "2",
-      year: "2023",
-    });
+    expect(latestAcademicTerm([{ semester: "2", year: "2023" }])).toStrictEqual(
+      {
+        semester: "2",
+        year: "2023",
+      }
+    );
   });
 
   it("uses stable term key", () => {
@@ -55,7 +57,7 @@ describe("academic terms", () => {
         [{ semester: "1", year: "2024" }],
         { semester: "S", year: "2023" }
       )
-    ).toEqual([
+    ).toStrictEqual([
       { semester: "2", year: "2025" },
       { semester: "1", year: "2024" },
       { semester: "S", year: "2023" },
@@ -63,7 +65,7 @@ describe("academic terms", () => {
   });
 
   it("prefills future academic years with all semesters", () => {
-    expect(prefilledAcademicTerms("2025", 2)).toEqual([
+    expect(prefilledAcademicTerms("2025", 2)).toStrictEqual([
       { semester: "1", year: "2025" },
       { semester: "2", year: "2025" },
       { semester: "S", year: "2025" },

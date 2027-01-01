@@ -30,6 +30,7 @@ export function normalizeScheduleTimeRange(value: unknown): ScheduleTimeRange {
     return DEFAULT_SCHEDULE_TIME_RANGE;
   }
 
+  // SAFETY: value is a non-null object, and every field is validated below.
   const range = value as Partial<ScheduleTimeRange>;
   const { startHour, endHour } = range;
 

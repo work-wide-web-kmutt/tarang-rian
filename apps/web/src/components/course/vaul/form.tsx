@@ -1,9 +1,9 @@
 import { useForm } from "@tanstack/react-form";
 import { BookOpen, GraduationCap, UsersIcon } from "lucide-react";
 import { useEffect, useMemo } from "react";
-import type { FormEvent } from "react";
+import type { SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
-import z from "zod";
+import { z } from "zod";
 
 import { useCourseVaulContext } from "@/components/course/vaul/context";
 import { Button } from "@/components/ui/button";
@@ -118,7 +118,7 @@ export function CourseVaulForm() {
     });
   }, [session, form]);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>): void {
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>): void {
     event.preventDefault();
     void form.handleSubmit();
   }
