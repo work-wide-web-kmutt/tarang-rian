@@ -1,10 +1,21 @@
-import { allCourses } from "content-collections";
+import { allCourses, exampleCourse } from "content-collections";
 import type { Course } from "content-collections";
-import { parseAsString, useQueryState } from "nuqs";
+import {
+  parseAsArrayOf,
+  parseAsString,
+  parseAsStringLiteral,
+  useQueryState,
+} from "nuqs";
 import { useMemo } from "react";
 
 import { sameAcademicTerm } from "@/course/academic-term";
-import { COURSE_TAGS } from "@/course/tags";
+import {
+  matchesTags,
+  TAG_MATCHES,
+  tagOptions,
+  toggleTag,
+} from "@/course/tag-filter";
+import type { TagMatch, TagOption } from "@/course/tag-filter";
 import { useActiveAcademicTerm } from "@/stores/academic-context";
 import { useSelectedGenElectives } from "@/stores/selected";
 import type { SelectedClassSession } from "@/stores/selected";
@@ -22,9 +33,13 @@ export interface CourseFilterSetters {
 }
 
 export interface TagFilter {
-  options: string[];
-  setValue: (value: string) => void;
-  value: string;
+  clear: () => void;
+  match: TagMatch;
+  options: TagOption[];
+  selected: string[];
+  setMatch: (match: TagMatch) => void;
+  setSelected: (tags: string[]) => void;
+  toggle: (tag: string) => void;
 }
 
 export interface UseCourseFiltersReturn {
@@ -123,7 +138,29 @@ export function useCourseFilters(): UseCourseFiltersReturn {
     timeSlotFilter,
   } = useCommonFilters();
 
-  const [tag, setTag] = useQueryState("tag", parseAsString.withDefault("all"));
+  // Links with one tag, such as ?tag=GenEd, are a list of one.
+  const [tagParam, setTagParam] = useQueryState(
+    "tag",
+    parseAsArrayOf(parseAsString)
+  );
+
+  const [match, setMatch] = useQueryState(
+    "match",
+    parseAsStringLiteral(TAG_MATCHES).withDefault("any")
+  );
+
+  const selectedTags = useMemo(
+    () => [...new Set(tagParam)].filter((tag) => tag !== ""),
+    [tagParam]
+  );
+
+  function setSelectedTags(tags: string[]): void {
+    void setTagParam(tags.length > 0 ? tags : null);
+
+    if (tags.length === 0) {
+      void setMatch(null);
+    }
+  }
 
   const activeCourses = useMemo(
     () =>
@@ -133,18 +170,7 @@ export function useCourseFilters(): UseCourseFiltersReturn {
     [activeTerm]
   );
 
-  // Offer the tags this term uses, and keep the chosen one so it can be cleared.
-  const tagOptions = useMemo(() => {
-    const used = new Set<string>(
-      activeCourses.flatMap((course) => course.tags)
-    );
-
-    const options = COURSE_TAGS.filter((option) => used.has(option));
-
-    return tag === "all" || used.has(tag) ? options : [...options, tag];
-  }, [activeCourses, tag]);
-
-  const filteredCourses = useMemo(
+  const candidates = useMemo(
     () =>
       activeCourses.filter((course) => {
         if (!matchesSearch(searchQuery, course.code, course.name)) {
@@ -158,15 +184,29 @@ export function useCourseFilters(): UseCourseFiltersReturn {
           return false;
         }
 
-        if (tag !== "all" && !course.tags.some((option) => option === tag)) {
-          return false;
-        }
-
         return course.class.some((session) =>
           matchesTimeSlot(timeSlotFilter, session.start)
         );
       }),
-    [activeCourses, dayFilter, searchQuery, tag, timeSlotFilter]
+    [activeCourses, dayFilter, searchQuery, timeSlotFilter]
+  );
+
+  const filteredCourses = useMemo(
+    () =>
+      candidates.filter((course) => matchesTags(course, selectedTags, match)),
+    [candidates, match, selectedTags]
+  );
+
+  const options = useMemo(
+    () =>
+      tagOptions({
+        candidates,
+        match,
+        selected: selectedTags,
+        // A term without courses shows the example, so offer its tags.
+        termCourses: activeCourses.length > 0 ? activeCourses : [exampleCourse],
+      }),
+    [activeCourses, candidates, match, selectedTags]
   );
 
   return {
@@ -174,11 +214,19 @@ export function useCourseFilters(): UseCourseFiltersReturn {
     filters,
     setters,
     tagFilter: {
-      options: tagOptions,
-      setValue: (value) => {
-        void setTag(value);
+      clear: () => {
+        setSelectedTags([]);
       },
-      value: tag,
+      match,
+      options,
+      selected: selectedTags,
+      setMatch: (value) => {
+        void setMatch(value);
+      },
+      setSelected: setSelectedTags,
+      toggle: (tag) => {
+        setSelectedTags(toggleTag(selectedTags, tag));
+      },
     },
     totalCourses: activeCourses.length,
   };

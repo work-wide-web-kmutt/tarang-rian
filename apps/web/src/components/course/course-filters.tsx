@@ -18,28 +18,19 @@ import { DAYS } from "@/constants/times";
 import type {
   CourseFilterSetters,
   CourseFilters as CourseFiltersType,
-  TagFilter,
 } from "@/hooks/use-course-filters";
-import { cn } from "@/lib/utils";
 
 const TIME_SLOTS = ["all", "morning", "afternoon"] as const;
 
 interface CourseFiltersProps {
   filters: CourseFiltersType;
   setters: CourseFilterSetters;
-  tagFilter?: TagFilter;
 }
 
-export function CourseFilters({
-  filters,
-  setters,
-  tagFilter,
-}: CourseFiltersProps) {
+export function CourseFilters({ filters, setters }: CourseFiltersProps) {
   const { t } = useTranslation();
   const { searchQuery, dayFilter, timeSlotFilter } = filters;
   const { setSearchQuery, setDayFilter, setTimeSlotFilter } = setters;
-
-  const hasTagFilter = tagFilter !== undefined && tagFilter.options.length > 0;
 
   function getDayLabel(value: string): string {
     return value === "all"
@@ -52,18 +43,8 @@ export function CourseFilters({
   }
 
   return (
-    <div
-      className={cn(
-        "flex flex-col md:flex-row",
-        hasTagFilter && "md:flex-wrap lg:flex-nowrap"
-      )}
-    >
-      <InputGroup
-        className={cn(
-          "border-r-0 border-l-0 md:border-r",
-          hasTagFilter && "md:basis-full lg:basis-auto"
-        )}
-      >
+    <div className="flex flex-col md:flex-row">
+      <InputGroup className="border-r-0 border-l-0 md:border-r">
         <InputGroupInput
           onChange={(event) => {
             setSearchQuery(event.target.value);
@@ -119,44 +100,9 @@ export function CourseFilters({
             ))}
           </SelectContent>
         </Select>
-
-        {hasTagFilter && (
-          <Select
-            onValueChange={(value) => {
-              if (value !== null && value !== "") {
-                tagFilter.setValue(value);
-              }
-            }}
-            value={tagFilter.value}
-          >
-            <SelectTrigger
-              aria-label={t("course.tags")}
-              className="w-full border-r-0 md:w-35 md:border"
-            >
-              <SelectValue>
-                {tagFilter.value === "all"
-                  ? t("filter.tags.all")
-                  : tagFilter.value}
-              </SelectValue>
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">{t("filter.tags.all")}</SelectItem>
-              {tagFilter.options.map((tag) => (
-                <SelectItem key={tag} value={tag}>
-                  {tag}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        )}
       </div>
 
-      <AcademicTermSelector
-        className={cn(
-          "w-full md:w-96",
-          hasTagFilter && "md:w-56 md:shrink-0 md:grow lg:grow-0"
-        )}
-      />
+      <AcademicTermSelector className="w-full md:w-96" />
     </div>
   );
 }

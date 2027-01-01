@@ -79,9 +79,6 @@
         "1": "Semester 1",
         "2": "Semester 2",
         "S": "Summer"
-      },
-      "tags": {
-        "all": "All Tags"
       }
     },
     "schedule": {
@@ -138,6 +135,19 @@
       "overlaps": "Overlaps:",
       "add_instructor": "Add instructor...",
       "tags": "Tags"
+    },
+    "tags": {
+      "label": "Filter by tag",
+      "chip_label_one": "{{tag}}, {{count}} course",
+      "chip_label_other": "{{tag}}, {{count}} courses",
+      "browse": "All {{count}}",
+      "search": "Search tags...",
+      "no_match": "No tags found",
+      "match": "Show courses with",
+      "match_any": "Any tag",
+      "match_all": "All tags",
+      "clear_one": "Clear tag",
+      "clear_other": "Clear {{count}} tags"
     },
     "brand": {
       "logo_alt": "Tarang Rian KMUTT logo",

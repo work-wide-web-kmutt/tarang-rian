@@ -7,6 +7,7 @@ import { SelectDropdown } from "@/components/class/select-dropdown";
 import { AddCourseLink } from "@/components/course/add-course-link";
 import { CourseFilters } from "@/components/course/course-filters";
 import { CourseTags } from "@/components/course/course-tags";
+import { TagSelectionBar, TagSelector } from "@/components/course/tag-selector";
 import { DisclaimerAlert } from "@/components/disclaimer-alert";
 import { NotFound } from "@/components/not-found";
 import { Badge } from "@/components/ui/badge";
@@ -25,7 +26,7 @@ function AllCoursesPage() {
 
   return (
     <div className="container mx-auto px-2 pb-20 md:px-12">
-      <div className="sticky top-0 z-10 border-x-2 border-dashed bg-background pb-4 after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-screen after:-translate-x-1/2 after:border-b-2 after:border-dashed after:border-border">
+      <div className="border-x-2 border-dashed bg-background">
         <div className="py-4">
           <DisclaimerAlert />
         </div>
@@ -33,19 +34,27 @@ function AllCoursesPage() {
         <div className="mb-4 px-4">
           <h1 className="text-3xl font-semibold">{t("courses.courses")}</h1>
         </div>
+      </div>
+
+      <div className="sticky top-0 z-10 border-x-2 border-dashed bg-background pb-4 after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-screen after:-translate-x-1/2 after:border-b-2 after:border-dashed after:border-border">
         <div>
-          <CourseFilters
-            filters={filters}
-            setters={setters}
-            tagFilter={tagFilter}
-          />
+          <CourseFilters filters={filters} setters={setters} />
         </div>
-        <div className="mt-4 flex items-center justify-between gap-2 px-4">
-          <p className="text-sm text-muted-foreground">
+        <div className="mt-2">
+          <TagSelector filter={tagFilter} showCounts={totalCourses > 0} />
+        </div>
+        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 px-4">
+          <p
+            className="text-sm text-muted-foreground tabular-nums"
+            role="status"
+          >
             {t("courses.show")} {filteredCourses.length} {t("courses.of")}{" "}
             {totalCourses} {t("courses.courses")}
           </p>
-          <AddCourseLink />
+          <div className="ml-auto md:order-last">
+            <AddCourseLink />
+          </div>
+          <TagSelectionBar filter={tagFilter} />
         </div>
       </div>
 
@@ -64,7 +73,11 @@ function AllCoursesPage() {
               <p className="text-sm text-muted-foreground">
                 {t("courses.example_hint")}
               </p>
-              <CourseTags className="mt-2" tags={exampleCourse.tags} />
+              <CourseTags
+                className="mt-2"
+                tags={exampleCourse.tags}
+                filter={tagFilter}
+              />
             </header>
             <div className="mt-4 flex justify-end gap-2">
               <Link params={{ id: exampleCourse.slug }} to="/courses/$id">
@@ -78,9 +91,20 @@ function AllCoursesPage() {
       {totalCourses > 0 && filteredCourses.length === 0 && (
         <NotFound
           action={
-            <Link to="/schedule">
-              <Button variant="outline">{t("nav.schedule")}</Button>
-            </Link>
+            tagFilter.selected.length > 0 ? (
+              <Button
+                onClick={() => {
+                  tagFilter.clear();
+                }}
+                variant="outline"
+              >
+                {t("tags.clear", { count: tagFilter.selected.length })}
+              </Button>
+            ) : (
+              <Link to="/schedule">
+                <Button variant="outline">{t("nav.schedule")}</Button>
+              </Link>
+            )
           }
           className="mt-8"
           description={t("not_found.no_courses")}
@@ -103,7 +127,11 @@ function AllCoursesPage() {
                     {t("academic.year")} {course.year}, {t("academic.semester")}{" "}
                     {course.semester}
                   </p>
-                  <CourseTags className="mt-2" tags={course.tags} />
+                  <CourseTags
+                    className="mt-2"
+                    tags={course.tags}
+                    filter={tagFilter}
+                  />
                 </div>
               </header>
 
