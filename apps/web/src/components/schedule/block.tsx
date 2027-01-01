@@ -36,6 +36,7 @@ import { DAYS } from "@/constants/times";
 import type { ScheduleTimeRange } from "@/constants/times";
 import { parseTime } from "@/lib/parser/time";
 import { cn } from "@/lib/utils";
+import { useCourseColorAssignments } from "@/stores/course-colors";
 import { useScheduleColorMode } from "@/stores/schedule-settings";
 import type { SelectedClassSession } from "@/stores/selected";
 import { useSelectedGenElectivesActions } from "@/stores/selected";
@@ -72,10 +73,11 @@ export function SessionBlock({
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const { t } = useTranslation();
   const colorMode = useScheduleColorMode();
+  const courseColors = useCourseColorAssignments();
 
   const colors = getSessionColorClasses(
     session,
-    allSessions,
+    courseColors,
     colorMode,
     hasOverlapping
   );

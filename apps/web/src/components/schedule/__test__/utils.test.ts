@@ -21,52 +21,44 @@ function session(courseCode: string, id = courseCode): SelectedClassSession {
 }
 
 describe(getSessionColorClasses, () => {
-  const first = session("GEN101", "a");
-  const second = session("GEN102", "b");
-  const sessions = [first, second, session("GEN101", "c")];
+  const courseColors = { "2025-2": { GEN101: 0, GEN102: 4 } };
 
-  it("gives every block of a course the same color, in order of first appearance", () => {
-    const [firstColors, secondColors, thirdColors] = sessions.map((current) =>
-      getSessionColorClasses(current, sessions, "course", false)
+  it("gives every block of a course its assigned color", () => {
+    const [first, second, third] = [
+      session("GEN101", "a"),
+      session("GEN102", "b"),
+      session("GEN101", "c"),
+    ].map((current) =>
+      getSessionColorClasses(current, courseColors, "course", false)
     );
 
-    expect(firstColors?.block).toContain(COURSE_COLORS[0]);
-    expect(secondColors?.block).toContain(COURSE_COLORS[1]);
-    expect(thirdColors).toStrictEqual(firstColors);
-  });
-
-  it("wraps around the palette when there are more courses than colors", () => {
-    const many = Array.from({ length: COURSE_COLORS.length + 1 }, (_, i) =>
-      session(`C${i}`)
-    );
-
-    const last = many.at(-1);
-
-    if (last === undefined) {
-      throw new Error("expected a session");
-    }
-
-    expect(getSessionColorClasses(last, many, "course", false).block).toContain(
-      COURSE_COLORS[0]
-    );
+    expect(first?.block).toContain(COURSE_COLORS[0]);
+    expect(second?.block).toContain(COURSE_COLORS[4]);
+    expect(third).toStrictEqual(first);
   });
 
   it("keeps the course color but marks overlaps in course mode", () => {
-    const result = getSessionColorClasses(second, sessions, "course", true);
+    const result = getSessionColorClasses(
+      session("GEN102"),
+      courseColors,
+      "course",
+      true
+    );
 
-    expect(result.block).toContain(COURSE_COLORS[1]);
+    expect(result.block).toContain(COURSE_COLORS[4]);
     expect(result.block).toContain("ring-destructive");
   });
 
   it("uses the theme colors in single mode", () => {
     expect(
-      getSessionColorClasses(first, sessions, "single", false)
+      getSessionColorClasses(session("GEN101"), courseColors, "single", false)
     ).toStrictEqual({
       block: "border-primary bg-primary",
       text: "text-primary-foreground",
     });
-    expect(getSessionColorClasses(first, sessions, "single", true).block).toBe(
-      "border-destructive bg-destructive/40"
-    );
+    expect(
+      getSessionColorClasses(session("GEN101"), courseColors, "single", true)
+        .block
+    ).toBe("border-destructive bg-destructive/40");
   });
 });

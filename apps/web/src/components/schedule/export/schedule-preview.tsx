@@ -13,6 +13,7 @@ import { DAYS, getScheduleTimeSlots } from "@/constants/times";
 import type { ScheduleTimeRange } from "@/constants/times";
 import type { AcademicTerm } from "@/course/academic-term";
 import { cn } from "@/lib/utils";
+import { useCourseColorAssignments } from "@/stores/course-colors";
 import {
   useScheduleColorMode,
   useScheduleSize,
@@ -37,6 +38,7 @@ export function SchedulePreview({
   const { t } = useTranslation();
   const size = useScheduleSize();
   const colorMode = useScheduleColorMode();
+  const courseColors = useCourseColorAssignments();
 
   const { cellSize, dayColumnWidth, rowHeight, textClass, subTextClass } =
     SCHEDULE_SIZE[size];
@@ -152,7 +154,7 @@ export function SchedulePreview({
                     const { block: blockBg, text: blockText } =
                       getSessionColorClasses(
                         session,
-                        sessions,
+                        courseColors,
                         colorMode,
                         hasOverlap(session, sessions)
                       );

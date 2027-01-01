@@ -549,6 +549,20 @@ export function useSelectedGenElectives(): SelectedClassSession[] {
   return useSelectedGenElectivesStore((state) => state.selected);
 }
 
+export function getSelectedSessions(): SelectedClassSession[] {
+  return useSelectedGenElectivesStore.getState().selected;
+}
+
+export function subscribeToSelectedSessions(
+  listener: (sessions: SelectedClassSession[]) => void
+): () => void {
+  return useSelectedGenElectivesStore.subscribe((state, previous) => {
+    if (state.selected !== previous.selected) {
+      listener(state.selected);
+    }
+  });
+}
+
 export function useActiveSelectedSessions(): SelectedClassSession[] {
   const selected = useSelectedGenElectives();
   const activeTerm = useActiveAcademicTerm();

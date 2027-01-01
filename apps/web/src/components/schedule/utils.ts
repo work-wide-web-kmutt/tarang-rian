@@ -8,6 +8,8 @@ import {
 import type { ScheduleTimeRange } from "@/constants/times";
 import type { GenElectiveOption } from "@/course/schema";
 import { formatTime, parseTime } from "@/lib/parser/time";
+import { getCourseColorIndex } from "@/stores/course-colors";
+import type { CourseColorAssignments } from "@/stores/course-colors";
 import type { ScheduleColorMode } from "@/stores/schedule-settings";
 import type { SelectedClassSession } from "@/stores/selected";
 
@@ -367,11 +369,9 @@ export interface SessionColorClasses {
   text: string;
 }
 
-// Colors follow the order courses first appear, so nothing extra is persisted;
-// removing a course shifts the colors of courses added after it.
 export function getSessionColorClasses(
   session: SelectedClassSession,
-  sessions: readonly SelectedClassSession[],
+  courseColors: CourseColorAssignments,
   colorMode: ScheduleColorMode,
   isOverlapping: boolean
 ): SessionColorClasses {
@@ -384,9 +384,9 @@ export function getSessionColorClasses(
       : { block: "border-primary bg-primary", text: "text-primary-foreground" };
   }
 
-  const courseCodes = [...new Set(sessions.map((s) => s.courseCode))];
-  const index = Math.max(courseCodes.indexOf(session.courseCode), 0);
-  const color = COURSE_COLORS[index % COURSE_COLORS.length] ?? COURSE_COLORS[0];
+  const color =
+    COURSE_COLORS[getCourseColorIndex(courseColors, session)] ??
+    COURSE_COLORS[0];
 
   return {
     block: isOverlapping
