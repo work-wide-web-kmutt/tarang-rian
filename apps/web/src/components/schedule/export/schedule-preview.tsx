@@ -151,12 +151,14 @@ export function SchedulePreview({
 
                     const { startOffset, span } = position;
 
+                    const isOverlapping = hasOverlap(session, sessions);
+
                     const { block: blockBg, text: blockText } =
                       getSessionColorClasses(
                         session,
                         courseColors,
                         colorMode,
-                        hasOverlap(session, sessions)
+                        isOverlapping
                       );
 
                     return (
@@ -164,7 +166,11 @@ export function SchedulePreview({
                         className={cn(
                           "absolute inset-y-0 z-10 m-0.5 overflow-hidden rounded border p-1.5",
                           textClass,
-                          blockBg
+                          blockBg,
+                          // WebKit drops inset rings from exported images.
+                          isOverlapping &&
+                            colorMode === "course" &&
+                            "ring-0 outline-2 -outline-offset-3 outline-destructive"
                         )}
                         key={classKey}
                         style={{
