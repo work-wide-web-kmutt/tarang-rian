@@ -50,12 +50,12 @@ async function openApp(saved: Record<string, string>) {
   vi.stubGlobal("localStorage", storage);
   vi.stubGlobal("window", { localStorage: storage });
 
-  const { getSelectedGenElectives } = await import("@/stores/selected");
+  const { getSelectedSessions } = await import("@/stores/selected");
   const { getAcademicContext } = await import("@/stores/academic-context");
 
   return {
     activeTerm: getAcademicContext().activeTerm,
-    selected: getSelectedGenElectives(),
+    selected: getSelectedSessions(),
   };
 }
 
