@@ -3,6 +3,15 @@ import { jsPDF } from "jspdf";
 
 export type ExportFormat = "png" | "jpg" | "pdf" | "json";
 
+// Browsers return "data:," instead of throwing when a canvas cannot be encoded.
+function requireImageData(dataUrl: string): string {
+  if (!dataUrl.startsWith("data:image/")) {
+    throw new Error("Browser returned an empty image");
+  }
+
+  return dataUrl;
+}
+
 export async function exportAsImage(
   elementId: string,
   format: "png" | "jpg",
@@ -31,12 +40,16 @@ export async function exportAsImage(
   };
 
   if (format === "png") {
-    return await toPng(element, { ...options, backgroundColor: "transparent" });
+    return requireImageData(
+      await toPng(element, { ...options, backgroundColor: "transparent" })
+    );
   }
 
   // JPG doesn't support transparency, so force white background.
   // This will appear behind the element if the element is transparent.
-  return await toJpeg(element, { ...options, backgroundColor: "#ffffff" });
+  return requireImageData(
+    await toJpeg(element, { ...options, backgroundColor: "#ffffff" })
+  );
 }
 
 export async function exportAsPdf(elementId: string): Promise<jsPDF> {
@@ -47,7 +60,7 @@ export async function exportAsPdf(elementId: string): Promise<jsPDF> {
   }
 
   // Generate high-quality image first
-  const imgData = await toPng(element, { pixelRatio: 2 });
+  const imgData = requireImageData(await toPng(element, { pixelRatio: 2 }));
 
   // A4 size in mm
   // Landscape A4.
