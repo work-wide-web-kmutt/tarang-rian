@@ -12,6 +12,7 @@ import {
   termFromSession,
 } from "@/course/academic-term";
 import type { AcademicTerm } from "@/course/academic-term";
+import { RENAMED_COURSES } from "@/course/renamed-courses";
 import type { GenElectiveOption } from "@/course/schema";
 import { formatTime, parseTime } from "@/lib/parser/time";
 import {
@@ -240,11 +241,13 @@ export function normalizeSelectedSession(
     return null;
   }
 
+  const courseName =
+    typeof candidate.courseName === "string" ? candidate.courseName : "";
+
   return {
     courseCode:
       typeof candidate.courseCode === "string" ? candidate.courseCode : "",
-    courseName:
-      typeof candidate.courseName === "string" ? candidate.courseName : "",
+    courseName: RENAMED_COURSES.get(courseName) ?? courseName,
     day: candidate.day,
     end: candidate.end,
     group: typeof candidate.group === "string" ? candidate.group : "",
@@ -557,7 +560,8 @@ const useSelectedGenElectivesStore = create<SelectedGenElectivesState>()(
       },
       partialize: (state) => ({ selected: state.selected }),
       storage: createJSONStorage(() => createSelectedStorage()),
-      version: 1,
+      // Raise this after adding to RENAMED_COURSES, so saved classes are renamed.
+      version: 2,
     }
   )
 );

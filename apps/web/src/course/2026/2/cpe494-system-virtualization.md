@@ -1,6 +1,6 @@
 ---
 code: "CPE494"
-name: "Special Topic IV: System Virtualization and …"
+name: "Special Topic IV: System Virtualization and Platform Engineering"
 year: "2026"
 semester: "2"
 tags: ["cpe-elective-2026-2"]
@@ -17,6 +17,6 @@ class:
     instructor: ["Mr. Warit Tenpipat", "Dr. Aung Myo Htut", "Dr. A S M Asadujjaman"]
 ---
 
-# CPE494 Special Topic IV: System Virtualization and …
+# CPE494 Special Topic IV: System Virtualization and Platform Engineering
 
 For full details, please refer to the official course information from the department.

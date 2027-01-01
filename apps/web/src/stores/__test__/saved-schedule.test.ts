@@ -34,6 +34,24 @@ function savedTerm(year: string, semester: string): string {
   });
 }
 
+const renamedCourses = [
+  {
+    code: "CPE393",
+    newName: "Special Topic III: Hardware Systems",
+    oldName: "Special Topic III: Hardware Systems and …",
+  },
+  {
+    code: "CPE494",
+    newName: "Special Topic IV: System Virtualization and Platform Engineering",
+    oldName: "Special Topic IV: System Virtualization and …",
+  },
+  {
+    code: "CPE494",
+    newName: "Special Topic IV: Problem-Based Learning and Career Development",
+    oldName: "Special Topic IV: Problem-Based Learning and …",
+  },
+];
+
 async function openApp(saved: Record<string, string>) {
   const entries = new Map(Object.entries(saved));
 
@@ -94,4 +112,36 @@ describe("opening the app with saved data", () => {
       selected: [],
     });
   });
+
+  it.each(renamedCourses)(
+    "renames a class saved as $oldName and keeps its color",
+    async ({ code, newName, oldName }) => {
+      const savedClass = {
+        ...removedCourseSession,
+        courseCode: code,
+        courseName: oldName,
+        year: "2026",
+      };
+
+      const { selected } = await openApp({
+        "course-colors-storage": JSON.stringify({
+          state: { assignments: { "2026-2": { [`${code}|${oldName}`]: 4 } } },
+          version: 1,
+        }),
+        "selected-gen-electives-storage": JSON.stringify({
+          state: { selected: [savedClass] },
+          version: 1,
+        }),
+      });
+
+      await import("@/stores/course-colors");
+
+      expect(selected).toStrictEqual([{ ...savedClass, courseName: newName }]);
+      expect(
+        JSON.parse(localStorage.getItem("course-colors-storage") ?? "")
+      ).toMatchObject({
+        state: { assignments: { "2026-2": { [`${code}|${newName}`]: 4 } } },
+      });
+    }
+  );
 });
