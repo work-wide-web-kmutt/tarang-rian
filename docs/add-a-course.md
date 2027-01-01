@@ -28,7 +28,7 @@ Keep the double quotes around every value.
 | `class` | One entry per group and day. A group that meets twice a week has two entries. |
 | `day` | English day name, such as `"Monday"`. |
 | `start`, `end` | 24-hour time, such as `"09:30"`. |
-| `instructor` | One or more names, such as `["Name One", "Name Two"]`. |
+| `instructor` | One or more names, such as `["Name One", "Name Two"]`. Write each person the same way in every course: English title and full name, such as `"Asst. Prof. Dr. Santitham Prom-on"`, as listed on the [department staff page](https://www.cpe.kmutt.ac.th/en/about-us/staff/) or another official KMUTT page. |
 
 Below the second `---`, write the course description in Markdown. Use official information only, and leave out anything you cannot confirm.
 

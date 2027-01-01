@@ -9,12 +9,12 @@ class:
     day: "Tuesday"
     start: "17:00"
     end: "20:00"
-    instructor: ["รศ.สุเทพ มาดารัศมี"]
+    instructor: ["Assoc. Prof. Dr. Suthep Madarasmi"]
   - group: "International"
     day: "Tuesday"
     start: "17:00"
     end: "20:00"
-    instructor: ["Assoc. Dr. Suthep Madarasmi"]
+    instructor: ["Assoc. Prof. Dr. Suthep Madarasmi"]
 ---
 
 # CPE494 Special Topic IV: ERP Systems with AI Enhancements

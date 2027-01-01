@@ -9,7 +9,7 @@ class:
     day: "Monday"
     start: "09:30"
     end: "12:30"
-    instructor: ["ผศ.สนั่น สระแก้ว"]
+    instructor: ["Asst. Prof. Sanan Srakaew"]
   - group: "International"
     day: "Monday"
     start: "09:30"

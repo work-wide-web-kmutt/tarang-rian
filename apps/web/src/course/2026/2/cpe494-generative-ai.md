@@ -9,7 +9,7 @@ class:
     day: "Wednesday"
     start: "18:00"
     end: "21:00"
-    instructor: ["ผศ.ดร.สันติธรรม พรหมอ่อน"]
+    instructor: ["Asst. Prof. Dr. Santitham Prom-on"]
   - group: "International"
     day: "Wednesday"
     start: "18:00"

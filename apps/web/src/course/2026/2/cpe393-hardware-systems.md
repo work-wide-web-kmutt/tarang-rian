@@ -9,7 +9,7 @@ class:
     day: "Thursday"
     start: "13:30"
     end: "16:30"
-    instructor: ["อ.ชวิศร สัมฤทธิ์"]
+    instructor: ["Aj. Chawisorn Samrit"]
   - group: "International"
     day: "Thursday"
     start: "13:30"

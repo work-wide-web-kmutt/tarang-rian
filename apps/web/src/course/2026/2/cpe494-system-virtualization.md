@@ -9,7 +9,7 @@ class:
     day: "Thursday"
     start: "13:30"
     end: "16:30"
-    instructor: ["นายวริทธิ์ เต็นพิพัฒน์", "Dr. Aung Myo Htut", "Dr. A S M Asadujjaman"]
+    instructor: ["Mr. Warit Tenpipat", "Dr. Aung Myo Htut", "Dr. A S M Asadujjaman"]
   - group: "International"
     day: "Thursday"
     start: "13:30"

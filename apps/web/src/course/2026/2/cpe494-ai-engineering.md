@@ -9,12 +9,12 @@ class:
     day: "Tuesday"
     start: "13:30"
     end: "16:30"
-    instructor: ["ดร.ทศพล เศรษฐวัชราวนิช", "Ms. Aye Hninn Khine"]
+    instructor: ["Dr. Tossaphol Settawatcharawanit", "Dr. Aye Hninn Khine"]
   - group: "International"
     day: "Tuesday"
     start: "13:30"
     end: "16:30"
-    instructor: ["Dr. Aye Hninn Khine", "Dr. Tossaphol"]
+    instructor: ["Dr. Aye Hninn Khine", "Dr. Tossaphol Settawatcharawanit"]
 ---
 
 # CPE494 Special Topic IV: AI Engineering

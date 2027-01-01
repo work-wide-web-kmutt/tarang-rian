@@ -9,12 +9,12 @@ class:
     day: "Tuesday"
     start: "13:30"
     end: "16:30"
-    instructor: ["ผศ.ดร.ณัฐนาถ เหมือนสุวรรณ"]
+    instructor: ["Asst. Prof. Dr. Nuttanart Muansuwan"]
   - group: "International"
     day: "Tuesday"
     start: "13:30"
     end: "16:30"
-    instructor: ["Asst. Prof. Dr. Nuttanart"]
+    instructor: ["Asst. Prof. Dr. Nuttanart Muansuwan"]
 ---
 
 # CPE393 Special Topic III: Humanities Computing
