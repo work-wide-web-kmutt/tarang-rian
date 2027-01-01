@@ -16,7 +16,7 @@ function Footer() {
         <div className="flex flex-col gap-1">
           <h1>Tarang Rian (ตารางเรียน)</h1>
           <div className="flex items-center gap-2">
-            <span className="text-muted-foreground text-sm">
+            <span className="text-sm text-muted-foreground">
               {t("footer.contribute_message")}
             </span>
             <a
@@ -50,4 +50,5 @@ function Footer() {
     </div>
   );
 }
+
 export default Footer;

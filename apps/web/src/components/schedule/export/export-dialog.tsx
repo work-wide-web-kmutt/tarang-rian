@@ -105,6 +105,7 @@ export function ScheduleExportDialog({
             format,
             Math.trunc(Number(scale))
           );
+
           if (dataUrl) {
             downloadFile(
               dataUrl,
@@ -113,13 +114,14 @@ export function ScheduleExportDialog({
           }
         }
       }
+
       toast.success(t("export.success"));
     } catch (error) {
       console.error(error);
       toast.error(t("export.error"));
-    } finally {
-      setIsExporting(false);
     }
+
+    setIsExporting(false);
   }
 
   async function handleCopyToClipboard(): Promise<void> {
@@ -180,7 +182,7 @@ export function ScheduleExportDialog({
                   className={cn(
                     "min-w-fit origin-top scale-[0.45] shadow-lg transition-all sm:scale-[0.6] lg:scale-[0.75]",
                     !showBackground &&
-                      "bg-[repeating-conic-gradient(#e2e8f0_0%_25%,transparent_0%_50%)] bg-size-[20px_20px] bg-white"
+                      "bg-white bg-[repeating-conic-gradient(#e2e8f0_0%_25%,transparent_0%_50%)] bg-size-[20px_20px]"
                   )}
                 >
                   <div
@@ -334,7 +336,7 @@ export function ScheduleExportDialog({
                   {showBackground && (
                     <div className="flex flex-col gap-2 rounded-md border p-3">
                       <div className="flex items-center justify-between">
-                        <span className="font-medium text-muted-foreground text-xs">
+                        <span className="text-xs font-medium text-muted-foreground">
                           {t("export.color")}
                         </span>
                         <div className="group relative h-8 w-8 cursor-pointer overflow-hidden rounded-full border bg-linear-to-br from-indigo-100 via-purple-100 to-pink-100 ring-primary hover:ring-2">
@@ -384,7 +386,7 @@ export function ScheduleExportDialog({
                 <Label>{t("export.settings")}</Label>
                 <div className="grid gap-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground text-sm">
+                    <span className="text-sm text-muted-foreground">
                       {t("export.padding")}
                     </span>
                     <Select
@@ -408,7 +410,7 @@ export function ScheduleExportDialog({
                     </Select>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground text-sm">
+                    <span className="text-sm text-muted-foreground">
                       {t("export.scale")}
                     </span>
                     <Select

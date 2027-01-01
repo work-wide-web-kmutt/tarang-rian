@@ -30,8 +30,10 @@ export function normalizeScheduleTimeRange(value: unknown): ScheduleTimeRange {
     return DEFAULT_SCHEDULE_TIME_RANGE;
   }
 
+  // SAFETY: value is a non-null object, and every field is validated below.
   const range = value as Partial<ScheduleTimeRange>;
   const { startHour, endHour } = range;
+
   const isValid =
     typeof startHour === "number" &&
     typeof endHour === "number" &&
@@ -64,6 +66,7 @@ export function getFullDayTimeSlots(): string[] {
     const totalMinutes = slotIndex * 30;
     const hour = Math.floor(totalMinutes / 60);
     const minutes = totalMinutes % 60;
+
     return `${hour.toString().padStart(2, "0")}:${minutes
       .toString()
       .padStart(2, "0")}`;

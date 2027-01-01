@@ -52,7 +52,7 @@ body:
         - OS: [e.g. macOS, Windows, Linux]
         - Browser: [e.g. Chrome, Firefox, Safari]
         - Browser Version: [e.g. 120]
-        - Node/Bun Version: [e.g. Bun 1.3.5]
+        - Node/Bun Version: [e.g. Bun 1.5.0]
     validations:
       required: true
   - type: textarea

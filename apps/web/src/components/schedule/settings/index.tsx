@@ -36,9 +36,11 @@ export function ScheduleSettings({
 
   function handleOpenChange(newOpen: boolean): void {
     setOpen(newOpen);
+
     if (!newOpen) {
       setSearchQuery("");
     }
+
     onOpenChange?.(newOpen);
   }
 
@@ -73,7 +75,7 @@ export function ScheduleSettings({
           <SheetTitle>{t("settings.title")}</SheetTitle>
         </SheetHeader>
 
-        <div className="mt-6 flex flex-1 flex-col gap-4 overflow-y-auto overflow-x-hidden">
+        <div className="mt-6 flex flex-1 flex-col gap-4 overflow-x-hidden overflow-y-auto">
           <InputGroup>
             <InputGroupAddon align="inline-start">
               <Search className="size-4" />
@@ -84,7 +86,6 @@ export function ScheduleSettings({
                 setSearchQuery(e.target.value);
               }}
               placeholder={t("settings.search_placeholder")}
-              role="searchbox"
               type="search"
               value={searchQuery}
             />
@@ -96,7 +97,7 @@ export function ScheduleSettings({
                 <div className="space-y-6">
                   {filteredSettings.map((group) => (
                     <div className="space-y-3" key={group.id}>
-                      <h3 className="font-medium text-muted-foreground text-sm">
+                      <h3 className="text-sm font-medium text-muted-foreground">
                         {t(group.header)}
                       </h3>
                       {group.items.map((item) => (
@@ -111,7 +112,7 @@ export function ScheduleSettings({
             if (hasQuery) {
               return (
                 <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center">
-                  <p className="text-muted-foreground text-sm">
+                  <p className="text-sm text-muted-foreground">
                     {t("settings.search_no_results")}
                   </p>
                   <Button
@@ -130,7 +131,7 @@ export function ScheduleSettings({
               <div className="space-y-6">
                 {settingsRegistry.map((group) => (
                   <div className="space-y-3" key={group.id}>
-                    <h3 className="font-medium text-muted-foreground text-sm">
+                    <h3 className="text-sm font-medium text-muted-foreground">
                       {t(group.header)}
                     </h3>
                     {group.items.map((item) => (

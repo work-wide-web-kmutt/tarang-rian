@@ -30,6 +30,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 export function CourseVaulContent() {
   const { session, overlappingSessions, setIsEditing, handleRemove } =
     useCourseVaulContext();
+
   const [showRemoveDialog, setShowRemoveDialog] = useState(false);
   const { t } = useTranslation();
 
@@ -43,6 +44,7 @@ export function CourseVaulContent() {
       candidate.year === session.year &&
       candidate.semester === session.semester
   );
+
   const courseSlug = course?.slug;
 
   function handleConfirmRemove(e?: React.MouseEvent<HTMLButtonElement>): void {
@@ -56,7 +58,7 @@ export function CourseVaulContent() {
       <div>
         <div className="flex items-start gap-2">
           <div className="flex flex-col gap-2">
-            <h2 className="font-semibold text-2xl">{session.courseName}</h2>
+            <h2 className="text-2xl font-semibold">{session.courseName}</h2>
             <Badge>{session.courseCode}</Badge>
             <p className="mt-1 flex gap-2 text-muted-foreground">
               {t("academic.year")}{" "}
@@ -89,7 +91,7 @@ export function CourseVaulContent() {
       <table className="table-fixed text-sm">
         <tbody>
           <tr>
-            <td className="w-24 whitespace-nowrap py-1.5 pr-3 font-medium">
+            <td className="w-24 py-1.5 pr-3 font-medium whitespace-nowrap">
               <div className="flex items-center gap-1.5 text-muted-foreground">
                 <CalendarIcon className="h-3.5 w-3.5" />
                 <span>{t("days_time.day")}</span>
@@ -100,7 +102,7 @@ export function CourseVaulContent() {
             </td>
           </tr>
           <tr>
-            <td className="w-24 whitespace-nowrap py-1.5 pr-3 font-medium">
+            <td className="w-24 py-1.5 pr-3 font-medium whitespace-nowrap">
               <div className="flex items-center gap-1.5 text-muted-foreground">
                 <ClockIcon className="h-3.5 w-3.5" />
                 <span>{t("days_time.time")}</span>
@@ -111,7 +113,7 @@ export function CourseVaulContent() {
             </td>
           </tr>
           <tr>
-            <td className="w-24 whitespace-nowrap py-1.5 pr-3 font-medium">
+            <td className="w-24 py-1.5 pr-3 font-medium whitespace-nowrap">
               <div className="flex items-center gap-1.5 text-muted-foreground">
                 <UsersIcon className="h-3.5 w-3.5" />
                 <span>{t("course.group")}</span>
@@ -120,7 +122,7 @@ export function CourseVaulContent() {
             <td className="py-1.5">{session.group}</td>
           </tr>
           <tr>
-            <td className="w-24 whitespace-nowrap py-1.5 pr-3 font-medium">
+            <td className="w-24 py-1.5 pr-3 font-medium whitespace-nowrap">
               <div className="flex items-center gap-1.5 text-muted-foreground">
                 <User className="h-3.5 w-3.5" />
                 <span>{t("course.instructor")}</span>
@@ -141,10 +143,11 @@ export function CourseVaulContent() {
 
       {overlappingSessions.length > 0 && (
         <div className="space-y-2">
-          <div className="font-medium text-sm">{t("course.overlaps")}</div>
+          <div className="text-sm font-medium">{t("course.overlaps")}</div>
           <div className="flex flex-wrap gap-2">
             {overlappingSessions.map((overlapSession) => {
               const overlapKey = `${overlapSession.courseCode}-${overlapSession.group}-${overlapSession.day}-${overlapSession.start}-${overlapSession.end}`;
+
               return (
                 <Badge key={overlapKey} variant="outline">
                   {overlapSession.courseCode}

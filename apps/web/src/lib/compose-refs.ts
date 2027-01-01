@@ -4,31 +4,36 @@ import type { Ref } from "react";
 type PossibleRef<T> = Ref<T> | undefined;
 
 /**
- * Set a given ref to a given value
- * This utility takes care of different types of refs: callback refs and RefObject(s)
+ * Set a given ref to a given value.
+ *
+ * Accepts callback refs and RefObject(s).
  */
 function setRef<T>(ref: PossibleRef<T>, value: T) {
-  if (typeof ref === "function") {
-    return ref(value);
-  }
+  const cleanup = typeof ref === "function" ? ref(value) : undefined;
 
-  if (ref !== null && ref !== undefined) {
+  if (typeof ref === "object" && ref !== null) {
     ref.current = value;
   }
+
+  return cleanup;
 }
 
 /**
- * A utility to compose multiple refs together
- * Accepts callback refs and RefObject(s)
+ * Compose multiple refs into one callback ref.
+ *
+ * Accepts callback refs and RefObject(s).
  */
 function composeRefs<T>(...refs: PossibleRef<T>[]): React.RefCallback<T> {
   return (node) => {
     let hasCleanup = false;
+
     const cleanups = refs.map((ref) => {
       const cleanup = setRef(ref, node);
+
       if (!hasCleanup && typeof cleanup === "function") {
         hasCleanup = true;
       }
+
       return cleanup;
     });
 
@@ -40,6 +45,7 @@ function composeRefs<T>(...refs: PossibleRef<T>[]): React.RefCallback<T> {
       return () => {
         for (let i = 0; i < cleanups.length; i += 1) {
           const cleanup = cleanups[i];
+
           if (typeof cleanup === "function") {
             cleanup();
           } else {
@@ -48,21 +54,23 @@ function composeRefs<T>(...refs: PossibleRef<T>[]): React.RefCallback<T> {
         }
       };
     }
+
     // oxlint-disable-next-line unicorn/no-useless-undefined -- explicitly signal that ref has no cleanup
     return undefined;
   };
 }
 
 /**
- * A custom hook that composes multiple refs
- * Accepts callback refs and RefObject(s)
+ * Hook version of `composeRefs`.
+ *
+ * Accepts callback refs and RefObject(s).
  */
-// oxlint-disable react/react-compiler -- refs are intentionally a dynamic dependency list
+// oxlint-disable react/use-memo -- refs are intentionally a dynamic dependency list
 // oxlint-disable react-hooks/exhaustive-deps -- every supplied ref is a dependency
 function useComposedRefs<T>(...refs: PossibleRef<T>[]): React.RefCallback<T> {
   return useMemo(() => composeRefs(...refs), [...refs]);
 }
 // oxlint-enable react-hooks/exhaustive-deps
-// oxlint-enable react/react-compiler
+// oxlint-enable react/use-memo
 
 export { composeRefs, useComposedRefs };

@@ -24,7 +24,7 @@ export function SizeSelector() {
 
   return (
     <div className="flex flex-col">
-      <span className="text-muted-foreground text-sm">
+      <span className="text-sm text-muted-foreground">
         {t("settings.size")}
       </span>
       <Select
@@ -41,6 +41,7 @@ export function SizeSelector() {
         <SelectContent>
           {Object.keys(SCHEDULE_SIZE).map((sizeKey) => {
             const translatedName = t(`settings.size_${sizeKey}`);
+
             return (
               <SelectItem key={sizeKey} value={sizeKey}>
                 {`${translatedName} (${sizeKey})`}

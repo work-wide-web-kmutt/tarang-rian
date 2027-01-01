@@ -57,10 +57,10 @@ export function CourseVaulProvider({
 
   useEffect(() => {
     if (shouldOpen) {
-      // oxlint-disable-next-line react/react-compiler -- synchronize controlled open state from parent props
+      // oxlint-disable-next-line react/set-state-in-effect -- synchronize controlled open state from parent props
       setOpen(true);
+
       if (defaultEditMode) {
-        // oxlint-disable-next-line react/react-compiler -- synchronize controlled edit state from parent props
         setIsEditing(true);
       }
     } else if (!shouldOpen && open) {
@@ -70,7 +70,7 @@ export function CourseVaulProvider({
 
   useEffect(() => {
     if (!open) {
-      // oxlint-disable-next-line react/react-compiler -- reset edit state when controlled sheet closes
+      // oxlint-disable-next-line react/set-state-in-effect -- reset edit state when controlled sheet closes
       setIsEditing(false);
     }
   }, [open]);
@@ -87,6 +87,7 @@ export function CourseVaulProvider({
     if (!session) {
       return;
     }
+
     remove(session.id);
     handleSetOpen(false);
   }, [session, remove, handleSetOpen]);
@@ -126,10 +127,12 @@ export function CourseVaulProvider({
 
 export function useCourseVaulContext() {
   const context = useContext(CourseVaulContext);
+
   if (!context) {
     throw new Error(
       "useCourseVaulContext must be used within CourseVaulProvider"
     );
   }
+
   return context;
 }

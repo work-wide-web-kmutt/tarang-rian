@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, InputHTMLAttributes } from "react";
 
-// oxlint-disable react/react-compiler -- this low-level bridge intentionally reads refs and measures DOM synchronously
+// oxlint-disable react/refs, react/set-state-in-effect -- this low-level bridge intentionally reads refs and measures DOM synchronously
 
 type InputValue = string[] | string;
 
@@ -13,12 +13,15 @@ function serializeValue(
   if (isCheckInput) {
     return checked;
   }
+
   if (typeof value === "object" && value !== null) {
     return JSON.stringify(value);
   }
+
   if (typeof value === "string") {
     return value;
   }
+
   return undefined;
 }
 
@@ -39,7 +42,7 @@ function dispatchInputEvent(
   }
 
   const event = new Event(eventType, { bubbles });
-  Reflect.apply(setter, input, [serializedValue]);
+  setter.call(input, serializedValue);
   input.dispatchEvent(event);
 }
 
@@ -70,6 +73,7 @@ function VisuallyHiddenInput<T = InputValue>(
     () => type === "checkbox" || type === "radio" || type === "switch",
     [type]
   );
+
   const inputRef = useRef<HTMLInputElement>(null);
 
   const prevValueRef = useRef<{
@@ -82,10 +86,12 @@ function VisuallyHiddenInput<T = InputValue>(
 
   const prevValue = useMemo(() => {
     const currentValue = isCheckInput ? checked : value;
+
     if (prevValueRef.current.value !== currentValue) {
       prevValueRef.current.previous = prevValueRef.current.value;
       prevValueRef.current.value = currentValue;
     }
+
     return prevValueRef.current.previous;
   }, [isCheckInput, value, checked]);
 
@@ -97,6 +103,7 @@ function VisuallyHiddenInput<T = InputValue>(
   useLayoutEffect(() => {
     if (!control) {
       setControlSize({});
+
       return;
     }
 
@@ -110,16 +117,17 @@ function VisuallyHiddenInput<T = InputValue>(
     }
 
     const resizeObserver = new ResizeObserver((entries) => {
-      if (entries.length === 0) {
+      const [entry] = entries;
+
+      if (entry === undefined) {
         return;
       }
-
-      const [entry] = entries;
 
       let width: number;
       let height: number;
 
       const [borderSize] = entry.borderBoxSize;
+
       if (borderSize === undefined) {
         width = control.offsetWidth;
         height = control.offsetHeight;
@@ -132,6 +140,7 @@ function VisuallyHiddenInput<T = InputValue>(
     });
 
     resizeObserver.observe(control, { box: "border-box" });
+
     // oxlint-disable-next-line typescript/consistent-return -- effect cleanup is returned only after observer setup
     return () => {
       resizeObserver.disconnect();
@@ -140,11 +149,13 @@ function VisuallyHiddenInput<T = InputValue>(
 
   useEffect(() => {
     const input = inputRef.current;
+
     if (!input) {
       return;
     }
 
     const currentValue = isCheckInput ? checked : value;
+
     if (prevValue === currentValue) {
       return;
     }
@@ -165,9 +176,7 @@ function VisuallyHiddenInput<T = InputValue>(
   const composedStyle = useMemo<CSSProperties>(
     () => ({
       ...style,
-      ...(controlSize.width !== undefined && controlSize.height !== undefined
-        ? controlSize
-        : {}),
+      ...controlSize,
       border: 0,
       clipPath: "inset(50%)",
       height: "1px",
@@ -196,4 +205,4 @@ function VisuallyHiddenInput<T = InputValue>(
 
 export { VisuallyHiddenInput };
 
-// oxlint-enable react/react-compiler
+// oxlint-enable react/refs, react/set-state-in-effect

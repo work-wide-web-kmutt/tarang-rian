@@ -2,7 +2,7 @@ import { FileUp, Upload } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import z from "zod";
+import { z } from "zod";
 
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
@@ -40,12 +40,15 @@ function parseImportedSessions(
   term: AcademicTerm
 ): SelectedClassSession[] {
   const parsed = importSchema.parse(value);
+
   const normalized = parsed.map((session) =>
     normalizeSelectedSession(session, term)
   );
+
   if (normalized.some((session) => session === null)) {
     throw new Error("Invalid format");
   }
+
   return normalized.filter(
     (session): session is SelectedClassSession => session !== null
   );
@@ -73,6 +76,7 @@ export function ScheduleImportDialog({
 
     if (!value.trim()) {
       setSessions([]);
+
       return;
     }
 
@@ -85,10 +89,23 @@ export function ScheduleImportDialog({
     }
   }
 
+  function resetState(): void {
+    setSessions([]);
+    setFileName(null);
+    setError(null);
+    setPastedJson("");
+    setActiveTab("paste");
+
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  }
+
   async function handleFileChange(
     e: React.ChangeEvent<HTMLInputElement>
   ): Promise<void> {
     const file = e.target.files?.[0];
+
     if (!file) {
       return;
     }
@@ -120,21 +137,11 @@ export function ScheduleImportDialog({
     }
   }
 
-  function resetState(): void {
-    setSessions([]);
-    setFileName(null);
-    setError(null);
-    setPastedJson("");
-    setActiveTab("paste");
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
-    }
-  }
-
   return (
     <Dialog
       onOpenChange={(open) => {
         setIsOpen(open);
+
         if (!open) {
           resetState();
         }
@@ -183,7 +190,7 @@ export function ScheduleImportDialog({
                 value={pastedJson}
               />
               {error !== null && error !== "" && (
-                <p className="text-destructive text-sm">{error}</p>
+                <p className="text-sm text-destructive">{error}</p>
               )}
             </TabsPanel>
 
@@ -191,14 +198,14 @@ export function ScheduleImportDialog({
               <Label>{t("import.file")}</Label>
               <button
                 className={cn(
-                  "flex h-32 w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-md border-2 border-muted-foreground/25 border-dashed bg-muted/30 transition-colors hover:border-primary/50 hover:bg-muted/50",
+                  "flex h-32 w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed border-muted-foreground/25 bg-muted/30 transition-colors hover:border-primary/50 hover:bg-muted/50",
                   error !== null && error !== "" && "border-destructive/50"
                 )}
                 onClick={() => fileInputRef.current?.click()}
                 type="button"
               >
                 <FileUp className="h-8 w-8 text-muted-foreground" />
-                <span className="text-muted-foreground text-sm">
+                <span className="text-sm text-muted-foreground">
                   {fileName !== null && fileName !== ""
                     ? fileName
                     : t("import.dropzone")}
@@ -214,14 +221,14 @@ export function ScheduleImportDialog({
                 type="file"
               />
               {error !== null && error !== "" && (
-                <p className="text-destructive text-sm">{error}</p>
+                <p className="text-sm text-destructive">{error}</p>
               )}
             </TabsPanel>
 
             {sessions.length > 0 && (
               <>
                 <div className="rounded-md border bg-muted/30 p-3">
-                  <p className="font-medium text-sm">
+                  <p className="text-sm font-medium">
                     {t("import.sessions_count", {
                       count: sessions.length,
                     })}
@@ -252,7 +259,7 @@ export function ScheduleImportDialog({
                       {t("import.merge")}
                     </Button>
                   </div>
-                  <p className="text-muted-foreground text-xs">
+                  <p className="text-xs text-muted-foreground">
                     {mode === "replace"
                       ? t("import.replace_hint")
                       : t("import.merge_hint")}

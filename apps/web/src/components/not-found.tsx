@@ -25,7 +25,7 @@ export function NotFound({ description, action, className }: NotFoundProps) {
         src="/static/icons/not-found.png"
       />
       <div className="flex flex-col items-center text-center md:items-start md:text-left">
-        <h2 className="font-semibold text-xl">{t("not_found.title")}</h2>
+        <h2 className="text-xl font-semibold">{t("not_found.title")}</h2>
         <p className="text-muted-foreground">{description}</p>
         {action !== null && action !== undefined && action !== false && (
           <div className="mt-4">{action}</div>

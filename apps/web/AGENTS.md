@@ -4,7 +4,7 @@
 
 These instructions apply to `apps/web` and supplement repository-root guidance.
 
-- React 19 application built with Vite and TanStack Router.
+- React 19 application built with Vite+ and TanStack Router.
 - TypeScript uses strict mode and `@/*` aliases to `apps/web/src/*`.
 - Use existing components under `src/components/ui` before adding primitives.
 - Use i18next translation keys for user-facing copy.
@@ -37,12 +37,11 @@ From repository root, use:
 
 ```bash
 bun run check
-bun run check-types
 bun run test
 bun run build
 ```
 
-`check-types` generates content collections before invoking TypeScript. Run the focused web test or type check first during iteration, then the relevant root checks before handoff.
+`check` generates content collections first, because the type check reads them. After changing `src/course/schema.ts` or `content-collections.ts`, run `bun run check` rather than `vp check` so the types are current. Run the focused web test or type check first during iteration, then the relevant root checks before handoff.
 
 ## Task Skills
 

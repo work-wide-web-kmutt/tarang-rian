@@ -23,7 +23,8 @@ function Toaster({ ...props }: ToasterProps) {
         warning: <TriangleAlertIcon className="size-4" />,
       }}
       style={
-        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+        // SAFETY: React passes CSS custom properties through; CSSProperties omits them.
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- custom properties are not part of CSSProperties
         {
           "--border-radius": "var(--radius)",
           "--normal-bg": "var(--popover)",
@@ -31,7 +32,8 @@ function Toaster({ ...props }: ToasterProps) {
           "--normal-text": "var(--popover-foreground)",
         } as React.CSSProperties
       }
-      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+      // SAFETY: ThemeProvider only configures the light, dark, and system themes.
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- next-themes types the theme as string
       theme={theme as ToasterProps["theme"]}
       toastOptions={{
         classNames: {

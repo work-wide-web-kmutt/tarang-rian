@@ -1,18 +1,13 @@
 {
+  "extends": "@tarang-rian/config/tsconfig.base.json",
   "compilerOptions": {
-    "strict": true,
-    "esModuleInterop": true,
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "jsx": "react-jsx",
-    "target": "ESNext",
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "verbatimModuleSyntax": true,
-    "skipLibCheck": true,
-    "types": ["vite/client"],
-    "rootDirs": ["."],
+    "types": ["node", "vite/client"],
     "paths": {
       "@/*": ["./src/*"],
       "content-collections": ["./.content-collections/generated"]
     }
-  }
+  },
+  "include": ["src", "scripts", "*.ts"]
 }

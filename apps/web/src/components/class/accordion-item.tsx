@@ -55,11 +55,11 @@ export function AccordionItem({
       <AccordionContent
         className={cn(
           "px-4 transition-all",
-          isSelected && "border border-primary border-t-0"
+          isSelected && "border border-t-0 border-primary"
         )}
       >
         <div className="space-y-4">
-          <h2 className="font-bold text-xl">
+          <h2 className="text-xl font-bold">
             <span>{t("course.group")}</span> <span>{cls.group}</span>{" "}
             {i18n.language !== "en" && <span>{t("days_time.day")}</span>}
             {t(`days_time.${cls.day.toLowerCase()}`)}
@@ -67,7 +67,7 @@ export function AccordionItem({
           <table className="table-fixed text-sm">
             <tbody>
               <tr>
-                <td className="w-24 whitespace-nowrap py-1.5 pr-3 font-medium">
+                <td className="w-24 py-1.5 pr-3 font-medium whitespace-nowrap">
                   <div className="flex items-center gap-1.5 text-muted-foreground">
                     <ClockIcon className="h-3.5 w-3.5" />
                     <span>{t("days_time.time")}</span>
@@ -78,7 +78,7 @@ export function AccordionItem({
                 </td>
               </tr>
               <tr>
-                <td className="w-24 whitespace-nowrap py-1.5 pr-3 font-medium">
+                <td className="w-24 py-1.5 pr-3 font-medium whitespace-nowrap">
                   <div className="flex items-center gap-1.5 text-muted-foreground">
                     <User className="h-3.5 w-3.5" />
                     <span>{t("course.instructor")}</span>

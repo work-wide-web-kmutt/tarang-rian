@@ -11,6 +11,7 @@ import { ScheduleImportDialog } from "@/components/schedule/export/import-dialog
 import { SelectedCourseCard } from "@/components/schedule/selected-course-card";
 import { ScheduleSettings } from "@/components/schedule/settings";
 import { useSelectedCourseFilters } from "@/hooks/use-course-filters";
+import { parseTime } from "@/lib/parser/time";
 import { useActiveAcademicTerm } from "@/stores/academic-context";
 import { useActiveSelectedSessions } from "@/stores/selected";
 
@@ -21,25 +22,27 @@ export const Route = createFileRoute("/(public)/schedule")({
 function SelectedCoursesPage() {
   const activeTerm = useActiveAcademicTerm();
   const selected = useActiveSelectedSessions();
+
   const { filters, setters, filteredSessions, totalSessions } =
     useSelectedCourseFilters();
+
   const { t } = useTranslation();
 
   const totalHours = useMemo(() => {
     let total = 0;
+
     for (const session of selected) {
-      const [startH, startM] = session.start.split(":").map(Number);
-      const [endH, endM] = session.end.split(":").map(Number);
-      total += endH - startH + (endM - startM) / 60;
+      total += (parseTime(session.end) - parseTime(session.start)) / 60;
     }
+
     return total;
   }, [selected]);
 
   return (
     <div className="container mx-auto px-2 pb-20 md:px-12">
-      <div className="relative flex w-full items-stretch justify-between border-dashed after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-screen after:-translate-x-1/2 after:border-border after:border-b-2 after:border-dashed">
+      <div className="relative flex w-full items-stretch justify-between border-dashed after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-screen after:-translate-x-1/2 after:border-b-2 after:border-dashed after:border-border">
         <div className="flex items-center px-4">
-          <h1 className="font-semibold text-xl md:text-2xl">
+          <h1 className="text-xl font-semibold md:text-2xl">
             {t("nav.schedule")}
           </h1>
         </div>
@@ -57,7 +60,7 @@ function SelectedCoursesPage() {
         </div>
       </div>
 
-      <div className="relative flex w-full items-center justify-center px-2 after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-screen after:-translate-x-1/2 after:border-border after:border-b-2 after:border-dashed">
+      <div className="relative flex w-full items-center justify-center px-2 after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-screen after:-translate-x-1/2 after:border-b-2 after:border-dashed after:border-border">
         <div className="min-w-0 overflow-x-auto">
           <Schedule
             key={`${activeTerm.year}-${activeTerm.semester}`}
@@ -71,26 +74,26 @@ function SelectedCoursesPage() {
         </div>
       </div>
 
-      <div className="relative flex w-full items-stretch justify-between border-dashed after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-screen after:-translate-x-1/2 after:border-border after:border-b-2 after:border-dashed">
-        <h1 className="flex items-center pl-4 font-semibold text-xl md:text-2xl">
+      <div className="relative flex w-full items-stretch justify-between border-dashed after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-screen after:-translate-x-1/2 after:border-b-2 after:border-dashed after:border-border">
+        <h1 className="flex items-center pl-4 text-xl font-semibold md:text-2xl">
           {t("nav.selected_classes")}
         </h1>
         <div className="flex items-center pr-4">
           <div className="flex size-18 flex-col items-center justify-center border border-y-0 border-r-0">
             <NumberFlow
-              className="font-bold text-2xl tabular-nums"
+              className="text-2xl font-bold tabular-nums"
               value={selected.length}
             />
-            <span className="text-muted-foreground text-xs">
+            <span className="text-xs text-muted-foreground">
               {t("courses.courses")}
             </span>
           </div>
           <div className="flex size-18 flex-col items-center justify-center border border-y-0">
             <NumberFlow
-              className="font-bold text-2xl tabular-nums"
+              className="text-2xl font-bold tabular-nums"
               value={totalHours}
             />
-            <span className="text-muted-foreground text-xs">
+            <span className="text-xs text-muted-foreground">
               {t("academic.hours")}
             </span>
           </div>
@@ -99,13 +102,13 @@ function SelectedCoursesPage() {
 
       <div className="mt-4">
         <CourseFilters filters={filters} setters={setters} />
-        <p className="mt-4 px-4 text-muted-foreground text-sm">
+        <p className="mt-4 px-4 text-sm text-muted-foreground">
           {t("courses.show")} {filteredSessions.length} {t("courses.of")}{" "}
           {totalSessions} {t("courses.courses")}
         </p>
       </div>
 
-      <div className="relative flex w-full items-stretch justify-between border-dashed after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-screen after:-translate-x-1/2 after:border-border after:border-b-2 after:border-dashed">
+      <div className="relative flex w-full items-stretch justify-between border-dashed after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-screen after:-translate-x-1/2 after:border-b-2 after:border-dashed after:border-border">
         {filteredSessions.length === 0 ? (
           <div className="flex w-full items-center justify-center">
             <NotFound
