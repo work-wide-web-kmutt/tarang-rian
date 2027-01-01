@@ -8,7 +8,7 @@ import { defineConfig, lazyPlugins } from "vite-plus";
 
 // Both tasks rewrite the generated collections, and Tailwind scans the build
 // output. The course files and config behind them are still tracked.
-const taskInputs = [{ auto: true }, "!.content-collections/**", "!dist/**"];
+const taskInputs = [{ auto: true }, "!**/.content-collections/**", "!dist/**"];
 
 export default defineConfig({
   plugins: lazyPlugins(() => [

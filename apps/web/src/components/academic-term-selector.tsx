@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/select";
 import {
   availableAcademicTerms,
-  latestAcademicTerm,
+  currentAcademicTerm,
   prefilledAcademicTerms,
   SEMESTERS,
 } from "@/course/academic-term";
@@ -38,10 +38,8 @@ export function AcademicTermSelector({ className }: AcademicTermSelectorProps) {
       year: course.year,
     }));
 
-    const newestCatalogTerm = latestAcademicTerm(catalogTerms);
-
     return availableAcademicTerms(
-      [...catalogTerms, ...prefilledAcademicTerms(newestCatalogTerm.year)],
+      [...catalogTerms, ...prefilledAcademicTerms(currentAcademicTerm().year)],
       selected.map((session) => ({
         semester: session.semester,
         year: session.year,

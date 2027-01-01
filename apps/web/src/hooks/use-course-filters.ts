@@ -1,9 +1,21 @@
-import { allCourses } from "content-collections";
+import { allCourses, exampleCourse } from "content-collections";
 import type { Course } from "content-collections";
-import { parseAsString, useQueryState } from "nuqs";
+import {
+  parseAsArrayOf,
+  parseAsString,
+  parseAsStringLiteral,
+  useQueryState,
+} from "nuqs";
 import { useMemo } from "react";
 
 import { sameAcademicTerm } from "@/course/academic-term";
+import {
+  matchesTags,
+  TAG_MATCHES,
+  tagOptions,
+  toggleTag,
+} from "@/course/tag-filter";
+import type { TagMatch, TagOption } from "@/course/tag-filter";
 import { useActiveAcademicTerm } from "@/stores/academic-context";
 import { useSelectedGenElectives } from "@/stores/selected";
 import type { SelectedClassSession } from "@/stores/selected";
@@ -20,10 +32,21 @@ export interface CourseFilterSetters {
   setTimeSlotFilter: (value: string) => void;
 }
 
+export interface TagFilter {
+  clear: () => void;
+  match: TagMatch;
+  options: TagOption[];
+  selected: string[];
+  setMatch: (match: TagMatch) => void;
+  setSelected: (tags: string[]) => void;
+  toggle: (tag: string) => void;
+}
+
 export interface UseCourseFiltersReturn {
   filters: CourseFilters;
   setters: CourseFilterSetters;
   filteredCourses: Course[];
+  tagFilter: TagFilter;
   totalCourses: number;
 }
 
@@ -115,6 +138,30 @@ export function useCourseFilters(): UseCourseFiltersReturn {
     timeSlotFilter,
   } = useCommonFilters();
 
+  // Links with one tag, such as ?tag=GenEd, are a list of one.
+  const [tagParam, setTagParam] = useQueryState(
+    "tag",
+    parseAsArrayOf(parseAsString)
+  );
+
+  const [match, setMatch] = useQueryState(
+    "match",
+    parseAsStringLiteral(TAG_MATCHES).withDefault("any")
+  );
+
+  const selectedTags = useMemo(
+    () => [...new Set(tagParam)].filter((tag) => tag !== ""),
+    [tagParam]
+  );
+
+  function setSelectedTags(tags: string[]): void {
+    void setTagParam(tags.length > 0 ? tags : null);
+
+    if (tags.length === 0) {
+      void setMatch(null);
+    }
+  }
+
   const activeCourses = useMemo(
     () =>
       allCourses
@@ -123,7 +170,7 @@ export function useCourseFilters(): UseCourseFiltersReturn {
     [activeTerm]
   );
 
-  const filteredCourses = useMemo(
+  const candidates = useMemo(
     () =>
       activeCourses.filter((course) => {
         if (!matchesSearch(searchQuery, course.code, course.name)) {
@@ -144,10 +191,43 @@ export function useCourseFilters(): UseCourseFiltersReturn {
     [activeCourses, dayFilter, searchQuery, timeSlotFilter]
   );
 
+  const filteredCourses = useMemo(
+    () =>
+      candidates.filter((course) => matchesTags(course, selectedTags, match)),
+    [candidates, match, selectedTags]
+  );
+
+  const options = useMemo(
+    () =>
+      tagOptions({
+        candidates,
+        match,
+        selected: selectedTags,
+        // A term without courses shows the example, so offer its tags.
+        termCourses: activeCourses.length > 0 ? activeCourses : [exampleCourse],
+      }),
+    [activeCourses, candidates, match, selectedTags]
+  );
+
   return {
     filteredCourses,
     filters,
     setters,
+    tagFilter: {
+      clear: () => {
+        setSelectedTags([]);
+      },
+      match,
+      options,
+      selected: selectedTags,
+      setMatch: (value) => {
+        void setMatch(value);
+      },
+      setSelected: setSelectedTags,
+      toggle: (tag) => {
+        setSelectedTags(toggleTag(selectedTags, tag));
+      },
+    },
     totalCourses: activeCourses.length,
   };
 }

@@ -15,12 +15,26 @@ const SEMESTER_ORDER: Record<Semester, number> = {
   S: 2,
 };
 
-export const DEFAULT_ACADEMIC_TERM: AcademicTerm = {
-  semester: "2",
-  year: "2025",
-};
+const BANGKOK_OFFSET_MS = 7 * 60 * 60 * 1000;
 
 export const PREFILLED_ACADEMIC_YEAR_COUNT = 5;
+
+/**
+ * The term in progress in Bangkok: August to December is semester 1, January to
+ * May is semester 2, and June to July is summer. January to July belongs to the
+ * academic year that started the previous August.
+ */
+export function currentAcademicTerm(now: Date = new Date()): AcademicTerm {
+  const bangkok = new Date(now.getTime() + BANGKOK_OFFSET_MS);
+  const year = bangkok.getUTCFullYear();
+  const month = bangkok.getUTCMonth() + 1;
+
+  if (month >= 8) {
+    return { semester: "1", year: String(year) };
+  }
+
+  return { semester: month >= 6 ? "S" : "2", year: String(year - 1) };
+}
 
 export function academicTermKey(term: AcademicTerm): string {
   return `${term.year}-${term.semester}`;
@@ -110,7 +124,7 @@ export function prefilledAcademicTerms(
 
 export function latestAcademicTerm(
   terms: readonly AcademicTerm[],
-  fallback: AcademicTerm = DEFAULT_ACADEMIC_TERM
+  fallback: AcademicTerm = currentAcademicTerm()
 ): AcademicTerm {
   return uniqueAcademicTerms(terms)[0] ?? fallback;
 }

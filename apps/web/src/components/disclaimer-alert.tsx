@@ -2,6 +2,7 @@ import { AlertTriangle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { ADD_COURSE_GUIDE_URL } from "@/lib/github";
 import { cn } from "@/lib/utils";
 
 interface DisclaimerAlertProps {
@@ -36,11 +37,21 @@ export function DisclaimerAlert({ className }: DisclaimerAlertProps) {
           <li>
             {t("courses.disclaimer_text4")}{" "}
             <a
-              href="https://sinfo.kmutt.ac.th/"
+              href={ADD_COURSE_GUIDE_URL}
               rel="noopener noreferrer"
               target="_blank"
             >
               {t("courses.disclaimer_text5")}
+            </a>
+          </li>
+          <li>
+            {t("courses.disclaimer_text6")}{" "}
+            <a
+              href="https://sinfo.kmutt.ac.th/"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              {t("courses.disclaimer_text7")}
             </a>
           </li>
         </ul>

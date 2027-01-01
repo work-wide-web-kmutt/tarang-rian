@@ -107,7 +107,7 @@
     "not_found": {
       "title": "Sorry!",
       "no_courses": "We couldn't find any courses matching your filters.",
-      "no_courses_for_term": "No course data is available for this academic term.",
+      "no_courses_for_term": "No one has added courses for this term yet.",
       "no_selected_classes": "We couldn't find any selected classes yet."
     },
     "courses": {
@@ -117,17 +117,22 @@
       "view": "Learn more",
       "no_result": "No courses found matching your filters.",
       "disclaimer_head": "Course Information Disclaimer",
-      "disclaimer_text1": "Course information displayed here may not be accurate. Always verify details by checking",
+      "disclaimer_text1": "Courses are added by students and contributors, not our team or the university. Details may be wrong or outdated, so check",
       "disclaimer_text2": "the official Facebook page",
-      "disclaimer_text3": "and official course documents.",
-      "disclaimer_text4": "This is not an app to select actual classes. Please visit",
-      "disclaimer_text5": "the official registration system",
+      "disclaimer_text3": "and course documents.",
+      "disclaimer_text4": "Spotted a mistake or a missing course?",
+      "disclaimer_text5": "Fix it or add it",
+      "disclaimer_text6": "This is not the registration system. To register, use",
+      "disclaimer_text7": "the official registration system",
       "course_info": "Course Information",
       "group_section_info": "Group/Section Information",
       "no_course_info": "No course information available",
       "select_class": "Select class",
       "deselect_class": "Deselect class",
-      "selected_count": "{{count}} selected"
+      "selected_count": "{{count}} selected",
+      "example": "Example",
+      "example_hint": "This is an example, not a real course. Courses here are added by students.",
+      "add_course": "Add a course"
     },
     "course": {
       "course_code": "Course Code",
@@ -136,7 +141,21 @@
       "instructor": "Instructor",
       "edit": "Edit course information",
       "overlaps": "Overlaps:",
-      "add_instructor": "Add instructor..."
+      "add_instructor": "Add instructor...",
+      "tags": "Tags"
+    },
+    "tags": {
+      "label": "Filter by tag",
+      "chip_label_one": "{{tag}}, {{count}} course",
+      "chip_label_other": "{{tag}}, {{count}} courses",
+      "browse": "All {{count}} tags",
+      "search": "Search tags...",
+      "no_match": "No tags found",
+      "match": "Show courses with",
+      "match_any": "Any tag",
+      "match_all": "All tags",
+      "clear_one": "Clear tag",
+      "clear_other": "Clear {{count}} tags"
     },
     "brand": {
       "logo_alt": "Tarang Rian KMUTT logo",

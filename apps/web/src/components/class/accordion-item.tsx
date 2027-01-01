@@ -17,6 +17,7 @@ interface AccordionItemProps {
   cls: GenElectiveOption["class"][number];
   index: number;
   openIndexs?: number[];
+  selectable?: boolean;
 }
 
 export function AccordionItem({
@@ -24,6 +25,7 @@ export function AccordionItem({
   cls,
   index,
   openIndexs,
+  selectable = true,
 }: AccordionItemProps) {
   const { t, i18n } = useTranslation();
   const { isSelected } = useSelection(course, cls);
@@ -96,15 +98,17 @@ export function AccordionItem({
               </tr>
             </tbody>
           </table>
-          <div className="flex justify-end">
-            <SelectButton
-              cls={cls}
-              course={course}
-              deselectLabel={t("courses.deselect_class")}
-              selectLabel={t("courses.select_class")}
-              showSelectPrefix={false}
-            />
-          </div>
+          {selectable && (
+            <div className="flex justify-end">
+              <SelectButton
+                cls={cls}
+                course={course}
+                deselectLabel={t("courses.deselect_class")}
+                selectLabel={t("courses.select_class")}
+                showSelectPrefix={false}
+              />
+            </div>
+          )}
         </div>
       </AccordionContent>
     </AccordionItemPrimitive>
