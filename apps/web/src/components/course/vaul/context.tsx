@@ -4,18 +4,24 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties, ReactNode, RefObject } from "react";
 
 import type { SelectedClassSession } from "@/stores/selected";
 import { useSelectedGenElectivesActions } from "@/stores/selected";
+
+export interface CourseDraftHandle {
+  hasUnsavedChanges: () => boolean;
+}
 
 interface CourseVaulContextValue {
   open: boolean;
   setOpen: (open: boolean) => void;
   isEditing: boolean;
   setIsEditing: (isEditing: boolean) => void;
+  draftRef: RefObject<CourseDraftHandle | null>;
   children: ReactNode;
   style?: CSSProperties;
   className?: string;
@@ -53,6 +59,7 @@ export function CourseVaulProvider({
 }: CourseVaulProviderProps) {
   const [open, setOpen] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
+  const draftRef = useRef<CourseDraftHandle | null>(null);
   const { remove } = useSelectedGenElectivesActions();
 
   useEffect(() => {
@@ -96,6 +103,7 @@ export function CourseVaulProvider({
     () => ({
       children: triggerChildren,
       className,
+      draftRef,
       handleRemove,
       isEditing,
       open,

@@ -1,6 +1,6 @@
 import { useForm } from "@tanstack/react-form";
 import { BookOpen, GraduationCap, UsersIcon } from "lucide-react";
-import { useEffect, useMemo } from "react";
+import { useEffect, useImperativeHandle, useMemo, useRef } from "react";
 import type { SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
@@ -38,7 +38,8 @@ import { useSelectedGenElectivesActions } from "@/stores/selected";
 export function CourseVaulForm() {
   const { t } = useTranslation();
   const { updateSession } = useSelectedGenElectivesActions();
-  const { setIsEditing, session } = useCourseVaulContext();
+  const { setIsEditing, session, draftRef } = useCourseVaulContext();
+  const instructorInputRef = useRef<HTMLInputElement>(null);
 
   const timeSlots = useMemo(() => getFullDayTimeSlots(), []);
 
@@ -117,6 +118,18 @@ export function CourseVaulForm() {
       startTime: session.start,
     });
   }, [session, form]);
+
+  useImperativeHandle(
+    draftRef,
+    () => ({
+      hasUnsavedChanges: () => {
+        const pendingInstructor = instructorInputRef.current?.value.trim();
+
+        return !form.state.isDefaultValue || Boolean(pendingInstructor);
+      },
+    }),
+    [form]
+  );
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>): void {
     event.preventDefault();
@@ -399,6 +412,7 @@ export function CourseVaulForm() {
                       id={field.name}
                       onBlur={field.handleBlur}
                       placeholder={t("course.add_instructor")}
+                      ref={instructorInputRef}
                     />
                   </TagsInputList>
                 </TagsInput>

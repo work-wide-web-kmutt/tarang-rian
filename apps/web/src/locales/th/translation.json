@@ -27,6 +27,12 @@
       "save": "บันทึก",
       "saving": "กำลังบรรทึก...",
       "cancel": "ยกเลิก",
+      "unsaved_changes": {
+        "title": "ละทิ้งการเปลี่ยนแปลงหรือไม่",
+        "description": "การแก้ไขรายวิชานี้ยังไม่ได้บันทึก",
+        "stay": "แก้ไขต่อ",
+        "discard": "ละทิ้งการเปลี่ยนแปลง"
+      },
       "validation": {
         "course_code_required": "กรุณาระบุรหัสวิชา",
         "course_name_required": "กรุณาระบุชื่อวิชา",

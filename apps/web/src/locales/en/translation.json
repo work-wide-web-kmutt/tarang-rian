@@ -27,6 +27,12 @@
       "save": "Save",
       "saving": "Saving...",
       "cancel": "Cancel",
+      "unsaved_changes": {
+        "title": "Discard unsaved changes?",
+        "description": "Your changes to this course have not been saved.",
+        "stay": "Stay editing",
+        "discard": "Discard changes"
+      },
       "validation": {
         "course_code_required": "Course code is required.",
         "course_name_required": "Course name is required.",
