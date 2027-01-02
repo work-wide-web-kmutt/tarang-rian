@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { ComponentProps } from "react";
 import { useTranslation } from "react-i18next";
 
 import { CourseVaulContent } from "@/components/course/vaul/content";
@@ -15,8 +16,12 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Sheet, SheetContent } from "@/components/ui/sheet";
+import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer";
 import { cn } from "@/lib/utils";
+
+type DrawerChangeEventDetails = Parameters<
+  NonNullable<ComponentProps<typeof Drawer>["onOpenChange"]>
+>[1];
 
 export function CourseVaulSheet() {
   const {
@@ -34,7 +39,10 @@ export function CourseVaulSheet() {
   const [showDiscardDialog, setShowDiscardDialog] = useState(false);
   const { t } = useTranslation();
 
-  function handleSheetOpenChange(nextOpen: boolean): void {
+  function handleDrawerOpenChange(
+    nextOpen: boolean,
+    { cancel }: DrawerChangeEventDetails
+  ): void {
     if (nextOpen) {
       setOpen(true);
 
@@ -46,12 +54,19 @@ export function CourseVaulSheet() {
       isEditing,
     });
 
+    if (action === "close") {
+      setOpen(false);
+
+      return;
+    }
+
+    // Tells a swipe that the panel stays, so it moves back instead of out.
+    cancel();
+
     if (action === "confirm-discard") {
       setShowDiscardDialog(true);
-    } else if (action === "exit-edit") {
-      setIsEditing(false);
     } else {
-      setOpen(false);
+      setIsEditing(false);
     }
   }
 
@@ -85,19 +100,20 @@ export function CourseVaulSheet() {
       >
         {children}
       </div>
-      <Sheet onOpenChange={handleSheetOpenChange} open={open}>
-        <SheetContent
-          className={cn(
-            "flex h-full w-[80vw] flex-col rounded-l-lg border-l p-6 text-foreground sm:w-[60vw] lg:w-[40vw] xl:w-[20vw]",
-            // Nested dialogs render no backdrop of their own, so the sheet covers itself.
-            "after:pointer-events-none after:absolute after:inset-0 after:z-10 after:rounded-[inherit] after:bg-black/10 after:opacity-0 after:transition-opacity after:duration-100 data-nested-dialog-open:after:opacity-100 supports-backdrop-filter:after:backdrop-blur-xs"
-          )}
-          showCloseButton={false}
-          side="right"
-        >
+      <Drawer onOpenChange={handleDrawerOpenChange} open={open}>
+        <DrawerContent showCloseButton={false}>
           {session ? (
-            <div className="flex h-full flex-col space-y-6 overflow-y-auto">
-              {isEditing ? <CourseVaulForm /> : <CourseVaulContent />}
+            <div className="flex flex-1 flex-col space-y-6 overflow-y-auto overscroll-contain">
+              {isEditing ? (
+                <>
+                  <DrawerTitle className="sr-only">
+                    {t("course.edit")}
+                  </DrawerTitle>
+                  <CourseVaulForm />
+                </>
+              ) : (
+                <CourseVaulContent />
+              )}
             </div>
           ) : (
             <div className="flex h-full items-center justify-center">
@@ -132,8 +148,8 @@ export function CourseVaulSheet() {
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
-        </SheetContent>
-      </Sheet>
+        </DrawerContent>
+      </Drawer>
     </>
   );
 }
