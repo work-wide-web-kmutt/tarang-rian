@@ -49,11 +49,3 @@ bun run build
 ```
 
 `check` generates content collections first, because the type check reads them. After changing `src/course/schema.ts` or `content-collections.ts`, run `bun run check` rather than `vp check` so the types are current. Run the focused web test or type check first during iteration, then the relevant root checks before handoff.
-
-## Task Skills
-
-- `$keyboard-shortcuts` for `@reecelucas/react-use-hotkeys` work.
-- `$forms` for TanStack Form, Zod, and Field component work.
-- `$dnd-kit` for drag, drop, drag-to-create, and resize work.
-- `$zustand` for stores, selectors, persistence, and migrations.
-- `$react-context` for typed providers and custom context hooks.

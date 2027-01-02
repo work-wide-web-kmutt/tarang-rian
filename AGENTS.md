@@ -69,16 +69,6 @@ Share versions used by more than one workspace through the `catalog` in the root
 - Avoid gradients, glow effects, large blur/backdrop surfaces, and custom easing unless explicitly requested.
 - Use text balancing for headings, text prettifying for body copy, tabular numbers for data, a fixed z-index scale, and square size utilities where appropriate.
 
-## Skills
-
-Use task-specific skills only when their trigger matches the work:
-
-- `$keyboard-shortcuts`: add or change web keyboard shortcuts.
-- `$forms`: create or change forms in `apps/web`.
-- `$dnd-kit`: add or change drag-and-drop or resize interactions.
-- `$zustand`: add or change Zustand stores, persistence, or migrations.
-- `$react-context`: add or change React Context providers or consumers.
-
 ## Change Workflow
 
 1. Read the nearest applicable AGENTS.md and inspect related code.
