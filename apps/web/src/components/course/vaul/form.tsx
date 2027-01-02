@@ -32,12 +32,14 @@ import {
   TagsInputList,
 } from "@/components/ui/tags-input";
 import { DAYS, getFullDayTimeSlots } from "@/constants/times";
+import { useRevealDays } from "@/hooks/use-reveal-days";
 import { parseTime } from "@/lib/parser/time";
 import { useSelectedGenElectivesActions } from "@/stores/selected";
 
 export function CourseVaulForm() {
   const { t } = useTranslation();
   const { updateSession } = useSelectedGenElectivesActions();
+  const revealDays = useRevealDays();
   const { setIsEditing, session, draftRef } = useCourseVaulContext();
   const instructorInputRef = useRef<HTMLInputElement>(null);
 
@@ -95,6 +97,11 @@ export function CourseVaulForm() {
         instructor: value.instructor,
         start: value.startTime,
       });
+
+      if (value.day !== session.day) {
+        revealDays([value.day]);
+      }
+
       setIsEditing(false);
     },
     validators: {

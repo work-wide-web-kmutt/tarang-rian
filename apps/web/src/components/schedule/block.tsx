@@ -34,6 +34,7 @@ import {
 } from "@/components/ui/context-menu";
 import { DAYS } from "@/constants/times";
 import type { ScheduleTimeRange } from "@/constants/times";
+import { useRevealDays } from "@/hooks/use-reveal-days";
 import { parseTime } from "@/lib/parser/time";
 import { cn } from "@/lib/utils";
 import { useCourseColorAssignments } from "@/stores/course-colors";
@@ -70,6 +71,7 @@ export function SessionBlock({
   const hasOverlapping = hasOverlap(session, allSessions);
   const overlappingSessions = getOverlappingSessions(session, allSessions);
   const { duplicate, remove } = useSelectedGenElectivesActions();
+  const revealDays = useRevealDays();
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const { t } = useTranslation();
   const colorMode = useScheduleColorMode();
@@ -167,6 +169,7 @@ export function SessionBlock({
                   key={day}
                   onClick={() => {
                     duplicate(session.id, day, timeRange);
+                    revealDays([day]);
                   }}
                 >
                   {day === session.day

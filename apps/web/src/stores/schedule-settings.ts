@@ -3,10 +3,13 @@ import { createJSONStorage, persist } from "zustand/middleware";
 
 import { SCHEDULE_COLOR_MODES, SCHEDULE_SIZE } from "@/constants/schedule";
 import {
+  DAYS,
   DEFAULT_SCHEDULE_TIME_RANGE,
+  DEFAULT_VISIBLE_DAYS,
   normalizeScheduleTimeRange,
+  normalizeVisibleDays,
 } from "@/constants/times";
-import type { ScheduleTimeRange } from "@/constants/times";
+import type { ScheduleDay, ScheduleTimeRange } from "@/constants/times";
 
 export type ScheduleSize = keyof typeof SCHEDULE_SIZE;
 
@@ -22,16 +25,22 @@ interface ScheduleSettingsState {
   size: ScheduleSize;
   colorMode: ScheduleColorMode;
   timeRange: ScheduleTimeRange;
+  visibleDays: readonly ScheduleDay[];
   actions: {
     setSize: (size: ScheduleSize) => void;
     setColorMode: (colorMode: ScheduleColorMode) => void;
     setTimeRange: (range: ScheduleTimeRange) => void;
+    /** Ignores an empty list, so at least one day always stays on. */
+    setVisibleDays: (days: readonly ScheduleDay[]) => void;
+    hideDays: (days: readonly ScheduleDay[]) => void;
+    /** Returns the days that were hidden until now. */
+    showDays: (days: readonly ScheduleDay[]) => ScheduleDay[];
   };
 }
 
 export type PersistedScheduleSettings = Pick<
   ScheduleSettingsState,
-  "size" | "colorMode" | "timeRange"
+  "size" | "colorMode" | "timeRange" | "visibleDays"
 >;
 
 export function migrateScheduleSettings(
@@ -54,13 +63,20 @@ export function migrateScheduleSettings(
       : "course",
     size,
     timeRange: normalizeScheduleTimeRange(persisted.timeRange),
+    visibleDays: normalizeVisibleDays(persisted.visibleDays),
   };
 }
 
 const useScheduleSettingsStore = create<ScheduleSettingsState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       actions: {
+        hideDays: (days) => {
+          const { actions, visibleDays } = get();
+          actions.setVisibleDays(
+            visibleDays.filter((day) => !days.includes(day))
+          );
+        },
         setColorMode: (colorMode: ScheduleColorMode) => {
           set({ colorMode });
         },
@@ -70,10 +86,31 @@ const useScheduleSettingsStore = create<ScheduleSettingsState>()(
         setTimeRange: (range: ScheduleTimeRange) => {
           set({ timeRange: normalizeScheduleTimeRange(range) });
         },
+        setVisibleDays: (days) => {
+          if (days.length > 0) {
+            set({ visibleDays: normalizeVisibleDays(days) });
+          }
+        },
+        showDays: (days) => {
+          const { actions, visibleDays } = get();
+
+          const hidden = new Set(
+            days.filter((day) => !visibleDays.includes(day))
+          );
+
+          const added = DAYS.filter((day) => hidden.has(day));
+
+          if (added.length > 0) {
+            actions.setVisibleDays([...visibleDays, ...added]);
+          }
+
+          return added;
+        },
       },
       colorMode: "course",
       size: "md",
       timeRange: DEFAULT_SCHEDULE_TIME_RANGE,
+      visibleDays: DEFAULT_VISIBLE_DAYS,
     }),
     {
       merge: (persistedState, currentState) => ({
@@ -86,9 +123,10 @@ const useScheduleSettingsStore = create<ScheduleSettingsState>()(
         colorMode: state.colorMode,
         size: state.size,
         timeRange: state.timeRange,
+        visibleDays: state.visibleDays,
       }),
       storage: createJSONStorage(() => localStorage),
-      version: 1,
+      version: 2,
     }
   )
 );
@@ -103,6 +141,10 @@ export function useScheduleColorMode(): ScheduleColorMode {
 
 export function useScheduleTimeRange(): ScheduleTimeRange {
   return useScheduleSettingsStore((state) => state.timeRange);
+}
+
+export function useVisibleDays(): readonly ScheduleDay[] {
+  return useScheduleSettingsStore((state) => state.visibleDays);
 }
 
 export function useScheduleSettingsActions(): ScheduleSettingsState["actions"] {

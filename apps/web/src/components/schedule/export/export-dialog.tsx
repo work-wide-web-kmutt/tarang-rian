@@ -20,6 +20,7 @@ import {
   exportAsPdf,
 } from "@/components/schedule/export/utils";
 import type { ExportFormat } from "@/components/schedule/export/utils";
+import { getHiddenDaysWithClasses } from "@/components/schedule/utils";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Dialog,
@@ -40,13 +41,36 @@ import {
 import { Separator } from "@/components/ui/separator";
 import type { AcademicTerm } from "@/course/academic-term";
 import { cn } from "@/lib/utils";
-import { useScheduleTimeRange } from "@/stores/schedule-settings";
+import {
+  useScheduleTimeRange,
+  useVisibleDays,
+} from "@/stores/schedule-settings";
 import type { SelectedClassSession } from "@/stores/selected";
 
 interface ScheduleExportDialogProps {
   sessions: SelectedClassSession[];
   term: AcademicTerm;
   triggerClassName?: string;
+}
+
+function HiddenClassesHint({ sessions }: { sessions: SelectedClassSession[] }) {
+  const { t } = useTranslation();
+  const hiddenDays = getHiddenDaysWithClasses(sessions, useVisibleDays());
+
+  if (hiddenDays.length === 0) {
+    return null;
+  }
+
+  return (
+    <p className="border border-primary bg-primary/10 p-2 text-xs text-pretty">
+      {t("export.hidden_classes", {
+        count: hiddenDays.reduce((total, { count }) => total + count, 0),
+        days: hiddenDays
+          .map(({ day }) => t(`days_time.${day.toLowerCase()}`))
+          .join(", "),
+      })}
+    </p>
+  );
 }
 
 export function ScheduleExportDialog({
@@ -56,6 +80,7 @@ export function ScheduleExportDialog({
 }: ScheduleExportDialogProps) {
   const { t } = useTranslation();
   const timeRange = useScheduleTimeRange();
+  const visibleDays = useVisibleDays();
 
   const [format, setFormat] = useState<ExportFormat>("png");
   const [darkMode, setDarkMode] = useState(false);
@@ -199,6 +224,7 @@ export function ScheduleExportDialog({
                       shorthand={isShorthand}
                       term={term}
                       timeRange={timeRange}
+                      visibleDays={visibleDays}
                     />
                   </div>
                 </div>
@@ -252,6 +278,7 @@ export function ScheduleExportDialog({
                     JSON
                   </Button>
                 </div>
+                {format !== "json" && <HiddenClassesHint sessions={sessions} />}
               </div>
 
               <Separator />
@@ -489,6 +516,7 @@ export function ScheduleExportDialog({
                 shorthand={isShorthand}
                 term={term}
                 timeRange={timeRange}
+                visibleDays={visibleDays}
               />
             </div>
           </div>

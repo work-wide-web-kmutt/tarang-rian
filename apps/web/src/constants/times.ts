@@ -5,7 +5,28 @@ export const DAYS = [
   "Thursday",
   "Friday",
   "Saturday",
+  "Sunday",
 ] as const;
+
+export type ScheduleDay = (typeof DAYS)[number];
+
+export const WEEKDAYS: readonly ScheduleDay[] = DAYS.slice(0, 5);
+export const DEFAULT_VISIBLE_DAYS: readonly ScheduleDay[] = DAYS.slice(0, 6);
+
+export function isScheduleDay(value: unknown): value is ScheduleDay {
+  return DAYS.some((day) => day === value);
+}
+
+/** Days in week order. Anything without a single valid day gives the default. */
+export function normalizeVisibleDays(value: unknown): readonly ScheduleDay[] {
+  if (!Array.isArray(value)) {
+    return DEFAULT_VISIBLE_DAYS;
+  }
+
+  const days = DAYS.filter((day) => value.includes(day));
+
+  return days.length > 0 ? days : DEFAULT_VISIBLE_DAYS;
+}
 
 export interface ScheduleTimeRange {
   // inclusive, 0–23

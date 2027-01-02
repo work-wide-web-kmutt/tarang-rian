@@ -3,9 +3,10 @@ import {
   DAYS,
   DEFAULT_SCHEDULE_TIME_RANGE,
   getScheduleTimeSlots,
+  isScheduleDay,
   normalizeScheduleTimeRange,
 } from "@/constants/times";
-import type { ScheduleTimeRange } from "@/constants/times";
+import type { ScheduleDay, ScheduleTimeRange } from "@/constants/times";
 import type { GenElectiveOption } from "@/course/schema";
 import { formatTime, parseTime } from "@/lib/parser/time";
 import { getCourseColorIndex } from "@/stores/course-colors";
@@ -39,8 +40,21 @@ interface VisibleSessionInterval {
   endMinutes: number;
 }
 
-function isScheduleDay(value: string): value is (typeof DAYS)[number] {
-  return DAYS.some((day) => day === value);
+export interface HiddenDay {
+  day: ScheduleDay;
+  count: number;
+}
+
+/** Hidden days that have classes, in week order. */
+export function getHiddenDaysWithClasses(
+  sessions: readonly SelectedClassSession[],
+  visibleDays: readonly ScheduleDay[]
+): HiddenDay[] {
+  return DAYS.flatMap((day) => {
+    const count = sessions.filter((session) => session.day === day).length;
+
+    return visibleDays.includes(day) || count === 0 ? [] : { count, day };
+  });
 }
 
 export function getVisibleSessionInterval(

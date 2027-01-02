@@ -102,7 +102,14 @@
       "cancel": "Cancel",
       "resize_start": "Drag to change start time",
       "resize_end": "Drag to change end time",
-      "duration": "({{duration}}h)"
+      "duration": "({{duration}}h)",
+      "hidden_classes": "Hidden classes",
+      "hidden_classes_count_one": "{{count}} class is hidden",
+      "hidden_classes_count_other": "{{count}} classes are hidden",
+      "show_day": "Show {{day}} ({{count}})",
+      "days_revealed": "Now showing {{days}}",
+      "days_revealed_reason": "You placed a class on a hidden day.",
+      "hide_again": "Hide again"
     },
     "not_found": {
       "title": "Sorry!",
@@ -180,6 +187,19 @@
       "time_range_end": "End time",
       "time_range_start_aria": "Visible range start time",
       "time_range_end_aria": "Visible range end time",
+      "visible_days": "Visible days",
+      "visible_days_count": "{{count}} of {{total}}",
+      "visible_days_weekdays": "Mon–Fri",
+      "visible_days_default": "Mon–Sat",
+      "visible_days_all": "All days",
+      "visible_days_day_zero": "{{day}}, no classes",
+      "visible_days_day_one": "{{day}}, {{count}} class",
+      "visible_days_day_other": "{{day}}, {{count}} classes",
+      "visible_days_hidden": "Hidden",
+      "visible_days_hidden_classes_one": "{{count}} class hidden",
+      "visible_days_hidden_classes_other": "{{count}} classes hidden",
+      "visible_days_hint": "Tap a day to show or hide it. Hidden classes stay in your schedule.",
+      "visible_days_minimum": "At least one day always stays on.",
       "group": {
         "appearance": "Appearance",
         "schedule": "Schedule"
@@ -232,7 +252,9 @@
         "red": "Red",
         "rose": "Rose",
         "black": "Black"
-      }
+      },
+      "hidden_classes_one": "{{count}} hidden class ({{days}}) is left out. JSON includes every class.",
+      "hidden_classes_other": "{{count}} hidden classes ({{days}}) are left out. JSON includes every class."
     },
     "import": {
       "title": "Import Schedule",

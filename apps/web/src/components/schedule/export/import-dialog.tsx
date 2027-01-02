@@ -19,6 +19,7 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import type { AcademicTerm } from "@/course/academic-term";
+import { useRevealDays } from "@/hooks/use-reveal-days";
 import { cn } from "@/lib/utils";
 import {
   normalizeSelectedSession,
@@ -60,6 +61,7 @@ export function ScheduleImportDialog({
 }: ScheduleImportDialogProps) {
   const { t } = useTranslation();
   const { importSchedule } = useSelectedGenElectivesActions();
+  const revealDays = useRevealDays();
 
   const [isOpen, setIsOpen] = useState(false);
   const [mode, setMode] = useState<ImportMode>("replace");
@@ -130,6 +132,7 @@ export function ScheduleImportDialog({
     try {
       importSchedule(term, sessions, mode);
       toast.success(t("import.success"));
+      revealDays(sessions.map((session) => session.day));
       setIsOpen(false);
       resetState();
     } catch {

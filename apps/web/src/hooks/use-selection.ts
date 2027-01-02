@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { findSelectedClass } from "@/course/find-course";
 import type { GenElectiveOption } from "@/course/schema";
+import { useRevealDays } from "@/hooks/use-reveal-days";
 import {
   useSelectedGenElectives,
   useSelectedGenElectivesActions,
@@ -24,6 +25,7 @@ export function useSelection(
   const { t } = useTranslation();
   const selected = useSelectedGenElectives();
   const { add, remove } = useSelectedGenElectivesActions();
+  const revealDays = useRevealDays();
 
   const selectedSession = useMemo(
     () => findSelectedClass(allCourses, selected, course, cls),
@@ -39,8 +41,9 @@ export function useSelection(
       remove(selectedSession.id);
     } else {
       add(course, cls);
+      revealDays([cls.day]);
     }
-  }, [isSelected, selectedSession, remove, add, course, cls]);
+  }, [isSelected, selectedSession, remove, add, course, cls, revealDays]);
 
   return {
     isSelected,
