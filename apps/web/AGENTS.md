@@ -34,6 +34,7 @@ Keep domain logic in the closest domain module. Keep route components focused on
 
 - Forms use TanStack Form, Zod, and `Field` components.
 - Stores use Zustand selectors, grouped actions, persistence, and migrations where state must survive reloads.
+- Saved data must survive updates: when the shape of a store's saved data changes, raise its `version` and handle the old shape in `migrate`; never rename a store's storage `name`.
 - Context providers are component-scoped when state needs isolated instances.
 - Drag interactions use dnd-kit; schedule-specific creation and resizing may use pointer handlers plus existing schedule utilities.
 - User-facing text belongs in `src/locales/en` and `src/locales/th`.
