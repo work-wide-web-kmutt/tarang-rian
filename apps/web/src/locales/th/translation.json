@@ -102,7 +102,13 @@
       "cancel": "ยกเลิก",
       "resize_start": "ลากเพื่อเปลี่ยนเวลาเริ่มต้น",
       "resize_end": "ลากเพื่อเปลี่ยนเวลาสิ้นสุด",
-      "duration": "({{duration}} ชม.)"
+      "duration": "({{duration}} ชม.)",
+      "hidden_classes": "คาบเรียนที่ซ่อนอยู่",
+      "hidden_classes_count_other": "มี {{count}} คาบเรียนที่ซ่อนอยู่",
+      "show_day": "แสดงวัน{{day}} ({{count}})",
+      "days_revealed": "แสดงวัน{{days}}แล้ว",
+      "days_revealed_reason": "คุณวางคาบเรียนลงในวันที่ซ่อนไว้",
+      "hide_again": "ซ่อนอีกครั้ง"
     },
     "not_found": {
       "title": "ขออภัย!",
@@ -178,6 +184,17 @@
       "time_range_end": "เวลาสิ้นสุด",
       "time_range_start_aria": "เวลาเริ่มต้นของช่วงที่แสดง",
       "time_range_end_aria": "เวลาสิ้นสุดของช่วงที่แสดง",
+      "visible_days": "วันที่แสดง",
+      "visible_days_count": "{{count}} จาก {{total}}",
+      "visible_days_weekdays": "จ.–ศ.",
+      "visible_days_default": "จ.–ส.",
+      "visible_days_all": "ทุกวัน",
+      "visible_days_day_zero": "วัน{{day}} ไม่มีคาบเรียน",
+      "visible_days_day_other": "วัน{{day}} {{count}} คาบเรียน",
+      "visible_days_hidden": "ซ่อนอยู่",
+      "visible_days_hidden_classes_other": "ซ่อน {{count}} คาบ",
+      "visible_days_hint": "แตะที่วันเพื่อแสดงหรือซ่อน คาบเรียนที่ซ่อนยังอยู่ในตารางของคุณ",
+      "visible_days_minimum": "ต้องแสดงอย่างน้อยหนึ่งวันเสมอ",
       "group": {
         "appearance": "รูปแบบตาราง",
         "schedule": "ตารางเรียน"
@@ -230,7 +247,8 @@
         "red": "แดง",
         "rose": "กุหลาบ",
         "black": "ดำ"
-      }
+      },
+      "hidden_classes_other": "ไม่รวม {{count}} คาบเรียนในวันที่ซ่อนไว้ ({{days}}) ส่วน JSON มีครบทุกคาบ"
     },
     "import": {
       "title": "นำเข้าตารางเรียน",

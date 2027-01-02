@@ -9,8 +9,8 @@ import {
   isFirstCol,
 } from "@/components/schedule/utils";
 import { SCHEDULE_SIZE } from "@/constants/schedule";
-import { DAYS, getScheduleTimeSlots } from "@/constants/times";
-import type { ScheduleTimeRange } from "@/constants/times";
+import { getScheduleTimeSlots } from "@/constants/times";
+import type { ScheduleDay, ScheduleTimeRange } from "@/constants/times";
 import type { AcademicTerm } from "@/course/academic-term";
 import { cn } from "@/lib/utils";
 import { useCourseColorAssignments } from "@/stores/course-colors";
@@ -26,6 +26,7 @@ interface SchedulePreviewProps {
   darkMode: boolean;
   shorthand: boolean;
   timeRange: ScheduleTimeRange;
+  visibleDays: readonly ScheduleDay[];
 }
 
 export function SchedulePreview({
@@ -34,6 +35,7 @@ export function SchedulePreview({
   darkMode,
   shorthand,
   timeRange,
+  visibleDays,
 }: SchedulePreviewProps) {
   const { t } = useTranslation();
   const size = useScheduleSize();
@@ -103,7 +105,7 @@ export function SchedulePreview({
           </div>
         ))}
 
-        {DAYS.map((day) => (
+        {visibleDays.map((day) => (
           <>
             <div
               className={cn(

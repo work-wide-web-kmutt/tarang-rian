@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { findSelectedClass } from "@/course/find-course";
 import type { GenElectiveOption } from "@/course/schema";
+import { useRevealDays } from "@/hooks/use-reveal-days";
 import { formatLabel } from "@/hooks/use-selection";
 import {
   useSelectedGenElectives,
@@ -24,6 +25,7 @@ export function SelectDropdown({ course }: SelectDropdownProps) {
   const { t } = useTranslation();
   const selected = useSelectedGenElectives();
   const { add, remove } = useSelectedGenElectivesActions();
+  const revealDays = useRevealDays();
 
   function isClassSelected(
     cls: GenElectiveOption["class"][number]
@@ -74,6 +76,7 @@ export function SelectDropdown({ course }: SelectDropdownProps) {
                   remove(selectedSession.id);
                 } else {
                   add(course, cls);
+                  revealDays([cls.day]);
                 }
               }}
             >

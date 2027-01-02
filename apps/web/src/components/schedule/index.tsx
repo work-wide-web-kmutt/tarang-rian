@@ -17,6 +17,7 @@ import { useTranslation } from "react-i18next";
 
 import { SessionBlock } from "@/components/schedule/block";
 import { DraggableBlock } from "@/components/schedule/draggable-block";
+import { useRowTransitions } from "@/components/schedule/use-row-transitions";
 import {
   calculateResizePreview,
   calculateSnappedPreview,
@@ -38,7 +39,8 @@ import {
   SCHEDULE_SIZE,
   SLOT_DURATION_MINUTES,
 } from "@/constants/schedule";
-import { DAYS, getScheduleTimeSlots } from "@/constants/times";
+import { getScheduleTimeSlots } from "@/constants/times";
+import type { ScheduleDay } from "@/constants/times";
 import type { AcademicTerm } from "@/course/academic-term";
 import type { GenElectiveOption } from "@/course/schema";
 import { cn } from "@/lib/utils";
@@ -47,6 +49,7 @@ import {
   useScheduleColorMode,
   useScheduleSize,
   useScheduleTimeRange,
+  useVisibleDays,
 } from "@/stores/schedule-settings";
 import {
   normalizeSelectedSession,
@@ -132,6 +135,8 @@ function DroppableCell({
 export function Schedule({ sessions, term, styles }: ScheduleProps) {
   const size = useScheduleSize();
   const timeRange = useScheduleTimeRange();
+  const visibleDays = useVisibleDays();
+  const { gridRef, leavingRef } = useRowTransitions(visibleDays);
   const colorMode = useScheduleColorMode();
   const courseColors = useCourseColorAssignments();
   const timeSlots = getScheduleTimeSlots(timeRange);
@@ -373,7 +378,7 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
 
   function handleSessionDragOver(
     sessionData: SelectedClassSession,
-    day: (typeof DAYS)[number],
+    day: ScheduleDay,
     timeColIndex: number,
     mouseEvent: MousePosition
   ): void {
@@ -420,7 +425,7 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
   }
 
   function handleCreateDragOver(
-    day: (typeof DAYS)[number],
+    day: ScheduleDay,
     timeColIndex: number,
     mouseEvent: MousePosition
   ): void {
@@ -493,7 +498,7 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
 
   function calculateFinalPosition(
     sessionData: SelectedClassSession,
-    day: (typeof DAYS)[number],
+    day: ScheduleDay,
     timeColIndex: number,
     mouseEvent: MousePosition | null
   ): {
@@ -795,11 +800,17 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
 
         <div
           className={cn(
-            "border-r border-b border-l border-border",
+            "relative border-r border-b border-l border-border",
             styles?.borderBottom
           )}
+          ref={gridRef}
         >
-          {DAYS.map((day) => (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            ref={leavingRef}
+          />
+          {visibleDays.map((day) => (
             <div
               className={cn(
                 "grid border-b border-border last:border-b-0",
@@ -815,8 +826,9 @@ export function Schedule({ sessions, term, styles }: ScheduleProps) {
               }}
             >
               <div
-                className="sticky left-0 z-40 flex items-center justify-center border-r border-border bg-muted text-xs font-medium text-muted-foreground"
+                className="sticky left-0 z-40 flex items-center justify-center border-r border-border bg-muted text-xs font-medium text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
                 data-day-label
+                tabIndex={-1}
               >
                 {t(`days_short.${day.toLowerCase()}`)}
               </div>

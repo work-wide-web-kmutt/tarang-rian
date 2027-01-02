@@ -8,6 +8,7 @@ import { NotFound } from "@/components/not-found";
 import { Schedule } from "@/components/schedule";
 import { ScheduleExportDialog } from "@/components/schedule/export/export-dialog";
 import { ScheduleImportDialog } from "@/components/schedule/export/import-dialog";
+import { HiddenDaysNotice } from "@/components/schedule/hidden-days-notice";
 import { SelectedCourseCard } from "@/components/schedule/selected-course-card";
 import { ScheduleSettings } from "@/components/schedule/settings";
 import { useSelectedCourseFilters } from "@/hooks/use-course-filters";
@@ -60,8 +61,10 @@ function SelectedCoursesPage() {
         </div>
       </div>
 
+      <HiddenDaysNotice sessions={selected} />
+
       <div className="relative flex w-full items-center justify-center px-2 after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-screen after:-translate-x-1/2 after:border-b-2 after:border-dashed after:border-border">
-        <div className="min-w-0 overflow-x-auto">
+        <div className="min-w-0 overflow-x-auto overflow-y-hidden">
           <Schedule
             key={`${activeTerm.year}-${activeTerm.semester}`}
             sessions={selected}

@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { ColorModeSelector } from "@/components/schedule/settings/color-mode-selector";
 import { SizeSelector } from "@/components/schedule/settings/size-selector";
 import { TimeRangeSelector } from "@/components/schedule/settings/time-range-selector";
+import { VisibleDaysSelector } from "@/components/schedule/settings/visible-days-selector";
+import { DAYS } from "@/constants/times";
 
 export interface SettingItem {
   id: string;
@@ -48,6 +50,23 @@ export function getSettingsRegistry(
           keywords: ["time", "range", "hour", "hours", "schedule", "grid"],
           label: t("settings.time_range"),
           render: () => <TimeRangeSelector />,
+        },
+        {
+          id: "visible-days",
+          keywords: [
+            "day",
+            "days",
+            "week",
+            "weekday",
+            "weekend",
+            "hide",
+            "show",
+            "schedule",
+            "grid",
+            ...DAYS.map((day) => t(`days_time.${day.toLowerCase()}`)),
+          ],
+          label: t("settings.visible_days"),
+          render: () => <VisibleDaysSelector />,
         },
       ],
     },

@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { getSessionColorClasses } from "@/components/schedule/utils";
+import {
+  getHiddenDaysWithClasses,
+  getSessionColorClasses,
+} from "@/components/schedule/utils";
 import { COURSE_COLORS } from "@/constants/schedule";
 import type { SelectedClassSession } from "@/stores/selected";
 
@@ -60,5 +63,24 @@ describe(getSessionColorClasses, () => {
       getSessionColorClasses(session("GEN101"), courseColors, "single", true)
         .block
     ).toBe("border-destructive bg-destructive/40");
+  });
+});
+
+describe(getHiddenDaysWithClasses, () => {
+  const monday = session("GEN101");
+  const saturday = { ...session("GEN102"), day: "Saturday" as const };
+  const sunday = { ...session("GEN103"), day: "Sunday" as const };
+  const sundayOverlap = { ...sunday, id: "overlap" };
+  const sessions = [sunday, monday, saturday, sundayOverlap];
+
+  it("counts classes on hidden days in week order", () => {
+    expect(getHiddenDaysWithClasses(sessions, ["Monday"])).toStrictEqual([
+      { count: 1, day: "Saturday" },
+      { count: 2, day: "Sunday" },
+    ]);
+  });
+
+  it("reports nothing when every class is on a visible day", () => {
+    expect(getHiddenDaysWithClasses([monday], ["Monday"])).toStrictEqual([]);
   });
 });
