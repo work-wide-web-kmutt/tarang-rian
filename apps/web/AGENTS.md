@@ -34,6 +34,7 @@ Keep domain logic in the closest domain module. Keep route components focused on
 
 - Forms use TanStack Form, Zod, and `Field` components.
 - Stores use Zustand selectors, grouped actions, persistence, and migrations where state must survive reloads.
+- Saved data must survive updates: when the shape of a store's saved data changes, raise its `version` and handle the old shape in `migrate`; never rename a store's storage `name`.
 - Context providers are component-scoped when state needs isolated instances.
 - Drag interactions use dnd-kit; schedule-specific creation and resizing may use pointer handlers plus existing schedule utilities.
 - User-facing text belongs in `src/locales/en` and `src/locales/th`.
@@ -49,11 +50,3 @@ bun run build
 ```
 
 `check` generates content collections first, because the type check reads them. After changing `src/course/schema.ts` or `content-collections.ts`, run `bun run check` rather than `vp check` so the types are current. Run the focused web test or type check first during iteration, then the relevant root checks before handoff.
-
-## Task Skills
-
-- `$keyboard-shortcuts` for `@reecelucas/react-use-hotkeys` work.
-- `$forms` for TanStack Form, Zod, and Field component work.
-- `$dnd-kit` for drag, drop, drag-to-create, and resize work.
-- `$zustand` for stores, selectors, persistence, and migrations.
-- `$react-context` for typed providers and custom context hooks.
