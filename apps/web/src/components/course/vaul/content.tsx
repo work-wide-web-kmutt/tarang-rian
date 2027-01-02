@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { DrawerTitle } from "@/components/ui/drawer";
 import { findSessionCourse } from "@/course/find-course";
 
 export function CourseVaulContent() {
@@ -54,7 +55,9 @@ export function CourseVaulContent() {
       <div>
         <div className="flex items-start gap-2">
           <div className="flex flex-col gap-2">
-            <h2 className="text-2xl font-semibold">{session.courseName}</h2>
+            <DrawerTitle className="text-2xl font-semibold">
+              {session.courseName}
+            </DrawerTitle>
             <Badge>{session.courseCode}</Badge>
             <p className="mt-1 flex gap-2 text-muted-foreground">
               {t("academic.year")}{" "}

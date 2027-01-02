@@ -8,17 +8,17 @@ import {
 } from "@/components/schedule/settings/settings-registry";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
+  Drawer,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer";
+import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
 interface ScheduleSettingsProps {
@@ -55,8 +55,8 @@ export function ScheduleSettings({
   const hasQuery = searchQuery.trim() !== "";
 
   return (
-    <Sheet onOpenChange={handleOpenChange} open={open}>
-      <SheetTrigger
+    <Drawer onOpenChange={handleOpenChange} open={open}>
+      <DrawerTrigger
         aria-label={t("settings.title")}
         className={cn(
           buttonVariants({ size: "sm", variant: "outline" }),
@@ -65,17 +65,14 @@ export function ScheduleSettings({
       >
         <Settings className="size-5 sm:size-4" />
         <span className="hidden sm:inline">{t("settings.title")}</span>
-      </SheetTrigger>
+      </DrawerTrigger>
 
-      <SheetContent
-        className="flex h-full w-[80vw] flex-col overflow-x-hidden rounded-l-lg border-l p-6 text-foreground sm:w-[60vw] lg:w-[40vw] xl:w-[20vw]"
-        side="right"
-      >
-        <SheetHeader className="p-0 pr-10">
-          <SheetTitle>{t("settings.title")}</SheetTitle>
-        </SheetHeader>
+      <DrawerContent>
+        <DrawerHeader className="pr-10">
+          <DrawerTitle>{t("settings.title")}</DrawerTitle>
+        </DrawerHeader>
 
-        <div className="mt-6 flex flex-1 flex-col gap-4 overflow-x-hidden overflow-y-auto">
+        <div className="mt-6 flex flex-1 flex-col gap-4 overflow-x-hidden overflow-y-auto overscroll-contain">
           <InputGroup>
             <InputGroupAddon align="inline-start">
               <Search className="size-4" />
@@ -143,7 +140,7 @@ export function ScheduleSettings({
             );
           })()}
         </div>
-      </SheetContent>
-    </Sheet>
+      </DrawerContent>
+    </Drawer>
   );
 }

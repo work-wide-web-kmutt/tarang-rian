@@ -287,6 +287,8 @@
     @apply border-border outline-ring/50;
   }
   body {
+    /* Anchors the drawer overlay on iOS Safari, where it is absolute to reach behind the toolbars. */
+    position: relative;
     font-family: var(--font-sans);
     @apply bg-background text-foreground;
   }

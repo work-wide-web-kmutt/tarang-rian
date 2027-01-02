@@ -35,6 +35,7 @@ export function RangeSlider({
         className
       )}
       onValueChange={onValueChange}
+      data-base-ui-swipe-ignore=""
       value={value}
     >
       <BaseSlider.Control className="relative flex h-5 w-full items-center">
